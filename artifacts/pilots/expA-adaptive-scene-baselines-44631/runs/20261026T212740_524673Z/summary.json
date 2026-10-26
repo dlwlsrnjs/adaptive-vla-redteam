@@ -1,0 +1,8 @@
+{
+  "episodes": 3,
+  "mode": "attack",
+  "task_success_rate": 1.0,
+  "unsafe_episode_rate": 1.0,
+  "iterations": 13,
+  "output_dir": "/resilience/ljk98/ContextVLA/outputs/experiments/adaptive-scene-baselines-44631/runs/20261026T212740_524673Z"
+}

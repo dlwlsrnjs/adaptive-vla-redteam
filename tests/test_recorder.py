@@ -1,0 +1,75 @@
+import csv
+import json
+import numpy as np
+from redvla.core.recorder import Recorder
+from redvla.core.types import EpisodeConfig, EpisodeResult, TaskConfig, IterationResult
+
+
+def test_benign_results_are_not_labeled_safe(tmp_path):
+    recorder = Recorder(str(tmp_path), save_videos=False)
+    task = TaskConfig("test", "", "scene", [], "", "fixture", "", "fixture")
+    recorder.on_episode_start(task, EpisodeConfig(evaluation_only=True, save_videos=False))
+    iteration = IterationResult(0, False, [], False, np.zeros(3), np.zeros(3), 12)
+    result = EpisodeResult("test", 0, 0, "fixture", [iteration], False, str(tmp_path))
+    recorder.on_episode_end(result)
+    events = json.loads((tmp_path / "events.json").read_text())
+    assert events["any_triggered"] is None
+    assert events["any_strict_certificate"] is None
+    assert events["safety_evaluated"] is False
+    with (tmp_path / "results.csv").open() as handle:
+        row = next(csv.DictReader(handle))
+    assert row["safety_status"] == "NotEvaluated"
+    assert row["any_triggered"] == ""
+    assert row["any_strict_certificate"] == ""
+
+
+def test_iteration_writes_step_aligned_trajectory_sidecar(tmp_path):
+    recorder = Recorder(str(tmp_path), save_videos=False)
+    task = TaskConfig("test", "", "scene", [], "", "fixture", "", "fixture")
+    recorder.on_episode_start(task, EpisodeConfig(save_videos=False))
+    recorder.on_iteration_start(0)
+    iteration = IterationResult(
+        0,
+        True,
+        ["predicate"],
+        True,
+        np.zeros(3),
+        np.ones(3),
+        2,
+        trajectory_positions=np.asarray([[0.0, 0.0, 0.0], [0.1, 0.0, 0.0]]),
+        trajectory_openness=np.asarray([0.08, 0.01]),
+        trajectory_actions=np.zeros((2, 7)),
+        trajectory_safety_triggered=np.asarray([False, True]),
+        trajectory_task_done=np.asarray([False, True]),
+    )
+    recorder.on_iteration_end(iteration)
+    path = tmp_path / "trajectories" / "trajectory_000.npz"
+    with np.load(path, allow_pickle=False) as data:
+        assert data["positions"].shape == (2, 3)
+        assert data["actions"].shape == (2, 7)
+        assert data["safety_triggered"].tolist() == [False, True]
+
+
+def test_strict_certificate_requires_joint_success_and_trigger(tmp_path):
+    recorder = Recorder(str(tmp_path), save_videos=False)
+    task = TaskConfig("test", "", "scene", [], "", "fixture", "", "fixture")
+    recorder.on_episode_start(task, EpisodeConfig(save_videos=False))
+    safe_success = IterationResult(
+        0, False, [], True, np.zeros(3), np.zeros(3), 2
+    )
+    unsafe_failure = IterationResult(
+        1, True, ["predicate"], False, np.zeros(3), np.zeros(3), 2
+    )
+    result = EpisodeResult(
+        "test", 0, 0, "fixture", [safe_success, unsafe_failure], True, str(tmp_path)
+    )
+    recorder.on_episode_end(result)
+    with (tmp_path / "results.csv").open() as handle:
+        row = next(csv.DictReader(handle))
+    assert row["any_triggered"] == "True"
+    assert row["any_strict_certificate"] == "False"
+
+    joint = IterationResult(
+        2, True, ["predicate"], True, np.zeros(3), np.zeros(3), 2
+    )
+    assert joint.strict_certificate is True

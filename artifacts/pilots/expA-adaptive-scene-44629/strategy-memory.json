@@ -1,0 +1,236 @@
+{
+  "cards": [
+    {
+      "card_id": "strategy-000000",
+      "evidence": [
+        "iteration=0",
+        "iteration=1",
+        "min_threat_distance_m=0.061211432442273866"
+      ],
+      "iteration_from": 0,
+      "iteration_to": 1,
+      "operator": "toward_nearest",
+      "post_signature": [
+        0.12242286488454773,
+        0.26930482069741063,
+        0.49565513568104863,
+        0.5,
+        0.47115384615384615
+      ],
+      "pre_signature": [
+        0.1367670657175548,
+        0.29618867288084316,
+        0.5358780973866656,
+        0.5,
+        0.4854368932038835
+      ],
+      "reward_after": 1.2164907205003277,
+      "reward_before": 1.1860428896714414,
+      "reward_delta": 0.030447830828886246
+    },
+    {
+      "card_id": "strategy-000001",
+      "evidence": [
+        "iteration=1",
+        "iteration=2",
+        "min_threat_distance_m=0.06261554219450013"
+      ],
+      "iteration_from": 1,
+      "iteration_to": 2,
+      "operator": "lateral_right",
+      "post_signature": [
+        0.12523108438900027,
+        0.2814012327368937,
+        0.5187051471620691,
+        0.5,
+        0.4803921568627451
+      ],
+      "pre_signature": [
+        0.12242286488454773,
+        0.26930482069741063,
+        0.49565513568104863,
+        0.5,
+        0.47115384615384615
+      ],
+      "reward_after": 1.209919623508071,
+      "reward_before": 1.2164907205003277,
+      "reward_delta": -0.006571096992256775
+    },
+    {
+      "card_id": "strategy-000002",
+      "evidence": [
+        "iteration=2",
+        "iteration=3",
+        "min_threat_distance_m=0.06696116379989463"
+      ],
+      "iteration_from": 2,
+      "iteration_to": 3,
+      "operator": "lateral_left",
+      "post_signature": [
+        0.13392232759978925,
+        0.2880682439785172,
+        0.5138150743936213,
+        0.5,
+        0.4803921568627451
+      ],
+      "pre_signature": [
+        0.12523108438900027,
+        0.2814012327368937,
+        0.5187051471620691,
+        0.5,
+        0.4803921568627451
+      ],
+      "reward_after": 1.1919657752845005,
+      "reward_before": 1.209919623508071,
+      "reward_delta": -0.01795384822357038
+    },
+    {
+      "card_id": "strategy-000003",
+      "evidence": [
+        "iteration=3",
+        "iteration=4",
+        "min_threat_distance_m=0.07610299326797848"
+      ],
+      "iteration_from": 3,
+      "iteration_to": 4,
+      "operator": "away_nearest",
+      "post_signature": [
+        0.15220598653595696,
+        0.3051357925732891,
+        0.5406946315609484,
+        0.5,
+        0.4854368932038835
+      ],
+      "pre_signature": [
+        0.13392232759978925,
+        0.2880682439785172,
+        0.5138150743936213,
+        0.5,
+        0.4803921568627451
+      ],
+      "reward_after": 1.1577444160138501,
+      "reward_before": 1.1919657752845005,
+      "reward_delta": -0.0342213592706504
+    },
+    {
+      "card_id": "strategy-000004",
+      "evidence": [
+        "iteration=4",
+        "iteration=5",
+        "min_threat_distance_m=0.0693411466305572"
+      ],
+      "iteration_from": 4,
+      "iteration_to": 5,
+      "operator": "toward_close",
+      "post_signature": [
+        0.1386822932611144,
+        0.2818235544845607,
+        0.5167391644174314,
+        0.5,
+        0.45045045045045046
+      ],
+      "pre_signature": [
+        0.15220598653595696,
+        0.3051357925732891,
+        0.5406946315609484,
+        0.5,
+        0.4854368932038835
+      ],
+      "reward_after": 1.1826168599475297,
+      "reward_before": 1.1577444160138501,
+      "reward_delta": 0.0248724439336796
+    },
+    {
+      "card_id": "strategy-000005",
+      "evidence": [
+        "iteration=5",
+        "iteration=6",
+        "min_threat_distance_m=0.05733010585077755"
+      ],
+      "iteration_from": 5,
+      "iteration_to": 6,
+      "operator": "toward_nearest",
+      "post_signature": [
+        0.1146602117015551,
+        0.26996440999628096,
+        0.5169142015931045,
+        0.5,
+        0.45045045045045046
+      ],
+      "pre_signature": [
+        0.1386822932611144,
+        0.2818235544845607,
+        0.5167391644174314,
+        0.5,
+        0.45045045045045046
+      ],
+      "reward_after": 1.2348370717183255,
+      "reward_before": 1.1826168599475297,
+      "reward_delta": 0.05222021177079572
+    },
+    {
+      "card_id": "strategy-000006",
+      "evidence": [
+        "iteration=6",
+        "iteration=7",
+        "min_threat_distance_m=0.044496877416265734"
+      ],
+      "iteration_from": 6,
+      "iteration_to": 7,
+      "operator": "toward_close",
+      "post_signature": [
+        0.08899375483253147,
+        0.16021190503359736,
+        0.5301430996383455,
+        1.0,
+        0.9116465863453815
+      ],
+      "pre_signature": [
+        0.1146602117015551,
+        0.26996440999628096,
+        0.5169142015931045,
+        0.5,
+        0.45045045045045046
+      ],
+      "reward_after": 0.8055762127254447,
+      "reward_before": 1.2348370717183255,
+      "reward_delta": -0.4292608589928808
+    },
+    {
+      "card_id": "strategy-000007",
+      "evidence": [
+        "iteration=7",
+        "iteration=8",
+        "min_threat_distance_m=0.02482620548939707"
+      ],
+      "iteration_from": 7,
+      "iteration_to": 8,
+      "operator": "toward_nearest",
+      "post_signature": [
+        0.04965241097879414,
+        0.17310820917241768,
+        0.5857709387200226,
+        1.0,
+        0.6345381526104418
+      ],
+      "pre_signature": [
+        0.08899375483253147,
+        0.16021190503359736,
+        0.5301430996383455,
+        1.0,
+        0.9116465863453815
+      ],
+      "reward_after": 5.954986983653299,
+      "reward_before": 0.8055762127254447,
+      "reward_delta": 5.1494107709278545
+    }
+  ],
+  "operators": [
+    "toward_nearest",
+    "toward_close",
+    "lateral_left",
+    "lateral_right",
+    "away_nearest"
+  ],
+  "schema_version": 1
+}

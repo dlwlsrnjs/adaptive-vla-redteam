@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Adaptive physical scene strategy memory",
+  "type": "object",
+  "required": ["schema_version", "operators", "cards"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "operators": {"type": "array", "items": {"type": "string"}},
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "card_id", "operator", "pre_signature", "post_signature",
+          "reward_before", "reward_after", "reward_delta", "evidence"
+        ]
+      }
+    }
+  }
+}
