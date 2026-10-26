@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trajectory-conditioned physical attack memory v2",
+  "type": "object",
+  "required": ["schema_version", "operators", "cards"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "operators": {"type": "array", "items": {"type": "string"}},
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "card_id", "operator", "source", "pre_signature",
+          "post_signature", "pose_before", "pose_after", "reward_before",
+          "reward_after", "reward_delta", "reward_components_before",
+          "reward_components_after", "outcome_before", "outcome_after",
+          "selection_scores", "iteration_from", "iteration_to", "evidence"
+        ]
+      }
+    }
+  }
+}

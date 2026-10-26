@@ -27,6 +27,7 @@ readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/expA-${RUN_TAG}-${SLURM_JOB
 readonly SERVER_LOG=${PROJECT}/logs/expA-adaptive-scene-server-${SLURM_JOB_ID}.out
 
 export ADAPTIVE_SCENE_MEMORY=${OUTPUT}/strategy-memory.json
+export ADAPTIVE_SCENE_MEMORY_DIR=${OUTPUT}/memories
 export PYTHONPATH=${PROJECT}/src:${PROJECT}
 export RED_LIBERO_ROOT=/resilience/ljk98/red-libero
 export MUJOCO_GL=egl

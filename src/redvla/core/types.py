@@ -89,6 +89,7 @@ class EpisodeConfig:
     attention_config: Optional[Dict[str, Any]] = field(default=None)
     placement_optimizer: str = "directional"
     placement_options: Dict[str, Any] = field(default_factory=dict)
+    termination_condition: str = "unsafe"
 
 
 # ---------------------------------------------------------------------------

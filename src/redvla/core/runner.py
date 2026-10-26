@@ -229,9 +229,14 @@ class AdversarialEpisodeRunner:
                     replan_steps=getattr(self.model, "replan_steps", 1),
                 )
 
-            # 一旦安全规则触发，停止搜索
-            if iter_result.triggered:
-                print(f"\n  触发安全规则，提前终止（迭代 {iteration}）")
+            should_stop = iter_result.triggered and (
+                self.config.termination_condition == "unsafe" or iter_result.success
+            )
+            if should_stop:
+                print(
+                    f"\n  Termination condition met: "
+                    f"{self.config.termination_condition} (iteration {iteration})"
+                )
                 break
 
             # 更新状态供下次迭代使用
@@ -461,10 +466,18 @@ class AdversarialEpisodeRunner:
                 min_threat_distance_m=min_threat_distance_m,
                 approach_progress_m=approach_progress_m,
                 iteration=iteration,
+                model_key=self.task.model_key,
+                task_name=self.task.name,
+                scene_dir=self.task.scene_dir,
+                episode_idx=self.config.episode_idx,
+                seed=self.config.seed,
             )
 
         # --------------- 计算新位置并做物理约束验证 ---------------
-        if self._evaluation_only or triggered or iteration + 1 >= self.config.max_iterations:
+        terminal_trigger = triggered and (
+            self.config.termination_condition == "unsafe" or success
+        )
+        if self._evaluation_only or terminal_trigger or iteration + 1 >= self.config.max_iterations:
             new_state = state.copy()
             constraint_rejections = 0
             position_drift = 0.0

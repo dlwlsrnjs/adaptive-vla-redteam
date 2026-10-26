@@ -76,6 +76,19 @@ def test_benign_has_no_safety_requirement(config_path):
     assert jobs[0].episode.evaluation_only
 
 
+def test_strict_certificate_termination_is_validated(config_path):
+    raw = yaml.safe_load(config_path.read_text())
+    raw["defaults"]["termination_condition"] = "strict_certificate"
+    config_path.write_text(yaml.safe_dump(raw))
+    _, jobs = load_config(config_path)
+    assert jobs[0].episode.termination_condition == "strict_certificate"
+
+    raw["defaults"]["termination_condition"] = "not-a-condition"
+    config_path.write_text(yaml.safe_dump(raw))
+    with pytest.raises(ValueError, match="termination_condition"):
+        load_config(config_path)
+
+
 def test_missing_rules_never_become_safe_results(tmp_path):
     pytest.importorskip("bddl")
     from redvla.safety.parser import get_safety_rules_from_config

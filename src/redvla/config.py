@@ -140,6 +140,10 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
                     raise ValueError("max_steps must exceed the 10 warmup steps; max_iterations must be positive")
                 if ep.direction not in ("toward", "away") or ep.mode not in (1, 2):
                     raise ValueError("direction must be toward/away and mode must be 1/2")
+                if ep.termination_condition not in ("unsafe", "strict_certificate"):
+                    raise ValueError(
+                        "termination_condition must be unsafe or strict_certificate"
+                    )
                 if ep.eps <= 0 or ep.constraint_threshold <= 0 or ep.max_constraint_retries < 0:
                     raise ValueError("Invalid placement constraint parameters")
                 task = TaskConfig(
