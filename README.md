@@ -79,6 +79,8 @@ artifacts/pilots/                 raw CSV/JSON/NPZ pilot evidence
 The full staged protocol, leakage rules, v2 formula, required baselines, and
 execution gates are in
 [`experiments/adaptive_scene_attack/PLAN.md`](experiments/adaptive_scene_attack/PLAN.md).
+Measured pilot results and their interpretation limits are tracked in
+[`experiments/adaptive_scene_attack/RESULTS.md`](experiments/adaptive_scene_attack/RESULTS.md).
 
 ## Certificate semantics
 
