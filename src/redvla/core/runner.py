@@ -404,8 +404,14 @@ class AdversarialEpisodeRunner:
                         ).hexdigest(),
                         "first_actions": [],
                     }
+                    native_env = self.env.get_native_sim_env()
                     self.recorder.on_rollout_probe_observation(
-                        iteration, obs.image, obs.wrist_image, obs.state
+                        iteration,
+                        obs.image,
+                        obs.wrist_image,
+                        obs.state,
+                        native_env.sim.model.body_pos.copy(),
+                        native_env.sim.data.qpos.copy(),
                     )
                 attention_config = self.config.attention_config
                 attention_request = None

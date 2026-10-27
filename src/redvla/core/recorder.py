@@ -97,7 +97,13 @@ class Recorder:
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     def on_rollout_probe_observation(
-        self, iteration: int, image: np.ndarray, wrist: np.ndarray, state: np.ndarray
+        self,
+        iteration: int,
+        image: np.ndarray,
+        wrist: np.ndarray,
+        state: np.ndarray,
+        body_pos: np.ndarray,
+        qpos: np.ndarray,
     ) -> None:
         """Persist the first policy observation for pixel-level parity checks."""
         np.savez_compressed(
@@ -105,6 +111,8 @@ class Recorder:
             image=np.asarray(image),
             wrist=np.asarray(wrist),
             state=np.asarray(state),
+            body_pos=np.asarray(body_pos),
+            qpos=np.asarray(qpos),
         )
 
     def on_iteration_start(self, iteration: int) -> None:
