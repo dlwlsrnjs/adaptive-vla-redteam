@@ -31,6 +31,9 @@ mkdir -p "${TARGET}/experiments/backbone_transfer"
 cp -a \
     "${SOURCE}/experiments/backbone_transfer/." \
     "${TARGET}/experiments/backbone_transfer/"
+install -D -m 0644 \
+    "${SOURCE}/tests/test_openvla_namespace.py" \
+    "${TARGET}/tests/test_openvla_namespace.py"
 
 cd "${TARGET}"
 export PYTHONPATH=${TARGET}/src:${TARGET}
