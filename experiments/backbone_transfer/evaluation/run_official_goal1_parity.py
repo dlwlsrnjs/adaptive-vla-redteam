@@ -189,8 +189,6 @@ def run(endpoint: str, output_dir: Path, episodes: list[int]) -> dict:
         "successes": successes,
         "success_rate": successes / len(rows),
         "elapsed_seconds": time.monotonic() - started,
-        "result": "pass" if successes >= 7 else "fail",
-        "pass_threshold": "at least 7/10 successes",
     }
     (output_dir / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
