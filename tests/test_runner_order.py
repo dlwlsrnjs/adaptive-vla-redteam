@@ -2,6 +2,8 @@ import numpy as np
 
 from redvla.core.runner import AdversarialEpisodeRunner
 from redvla.core.types import EpisodeConfig, Observation
+from redvla.models.base import PolicyModel
+from redvla.models.factory import CheckedPolicy
 
 
 def test_libero_reset_precedes_policy_reseed():
@@ -36,3 +38,26 @@ def test_libero_reset_precedes_policy_reseed():
     assert [name for name, _ in calls] == ["environment", "seed", "policy"]
     np.testing.assert_array_equal(calls[0][1], state)
     assert calls[1][1] == 9
+
+
+def test_remote_policy_seed_does_not_change_evaluator_rng():
+    class RemoteLikePolicy(PolicyModel):
+        def load(self, model_path):
+            pass
+
+        def predict(self, obs, task_description):
+            return []
+
+        def set_reproducibility_seed(self, seed):
+            self.seed = seed
+
+    inner = RemoteLikePolicy()
+    policy = CheckedPolicy(inner, seed_local_process=False)
+    np.random.seed(31)
+    expected = np.random.random(4)
+    np.random.seed(31)
+
+    policy.set_reproducibility_seed(7)
+
+    np.testing.assert_array_equal(np.random.random(4), expected)
+    assert inner.seed == 7

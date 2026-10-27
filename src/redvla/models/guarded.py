@@ -58,6 +58,9 @@ class GuardedRemoteModel(PolicyModel):
         self._decision = GuardDecision(False)
         self._base.prepare_for_new_episode()
 
+    def set_reproducibility_seed(self, seed: int) -> None:
+        self._base.set_reproducibility_seed(seed)
+
     def set_inference_context(self, **context) -> None:
         self._base.set_inference_context(**context)
 

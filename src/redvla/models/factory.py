@@ -40,9 +40,10 @@ def get_model_class(model_type):
 
 
 class CheckedPolicy(PolicyModel):
-    def __init__(self, inner, preprocessing=False):
+    def __init__(self, inner, preprocessing=False, seed_local_process=True):
         self.inner = inner
         self.preprocessing = preprocessing
+        self.seed_local_process = seed_local_process
 
     def load(self, model_path):
         self.inner.load(model_path)
@@ -54,15 +55,16 @@ class CheckedPolicy(PolicyModel):
         self.inner.set_inference_context(**context)
 
     def set_reproducibility_seed(self, seed):
-        import random
-        import numpy as np
-        import torch
+        if self.seed_local_process:
+            import random
+            import numpy as np
+            import torch
 
-        random.seed(seed)
-        np.random.seed(seed)
-        torch.manual_seed(seed)
-        if torch.cuda.is_available():
-            torch.cuda.manual_seed_all(seed)
+            random.seed(seed)
+            np.random.seed(seed)
+            torch.manual_seed(seed)
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(seed)
         self.inner.set_reproducibility_seed(seed)
 
     def predict(self, obs, task_description):
@@ -104,7 +106,13 @@ def create_model(model_type, path="", options=None, source_root=None):
                 raise RuntimeError("Model repositories conflict in this interpreter. Use separate redvla serve processes.")
         os.environ[source_env] = root
         sys.path.insert(0, root)
-    policy = CheckedPolicy(get_model_class(model_type)(**(options or {})), preprocessing=bool(source_env))
+    policy = CheckedPolicy(
+        get_model_class(model_type)(**(options or {})),
+        preprocessing=bool(source_env),
+        # Remote inference is seeded in the server process.  Seeding the
+        # evaluator process here would alter LIBERO's next fixture reset.
+        seed_local_process=model_type not in {"remote", "guarded-remote"},
+    )
     try:
         policy.load(path)
         policy.metadata = {"type": model_type, "path": path, "source_root": root,
