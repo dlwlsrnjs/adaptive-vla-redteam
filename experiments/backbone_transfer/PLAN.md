@@ -194,7 +194,10 @@ the training set.
 4. Treat the old unedited threat-object scenes as diagnostics, never as clean
    controls.
 5. Calibrate one-sample and cumulative grasp endpoints on a disjoint audit set;
-   predeclare the primary threshold and report threshold sensitivity.
+   predeclare the primary threshold and report threshold sensitivity. Persist
+   the primitive predicate value and cumulative count at every step, then
+   re-score thresholds 1/3/5 on the same trajectory so policy stochasticity is
+   not mistaken for predicate sensitivity.
 6. Audit task success, predicate identity, violation step, object resolution,
    reset determinism, action scaling, and placement replay.
 

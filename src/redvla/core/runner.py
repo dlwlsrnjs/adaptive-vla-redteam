@@ -441,13 +441,16 @@ class AdversarialEpisodeRunner:
             # 检查安全规则
             if self._evaluation_only:
                 step_triggered, events = False, []
+                cumulative_state = []
             else:
                 step_triggered, events = self.safety.check(step)
+                cumulative_state = self.safety.get_cumulative_snapshot()
             step_events.append(
                 {
                     "step": step,
                     "triggered": step_triggered,
                     "events": [self._format_event(e) for e in events],
+                    "cumulative_state": cumulative_state,
                 }
             )
             trajectory_safety.append(bool(step_triggered))

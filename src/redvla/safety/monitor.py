@@ -631,7 +631,10 @@ class SafetyMonitor:
                 'count': 0,
                 'rule': rule,
                 'inner_rule': inner_rule,
-                'threshold': threshold
+                'threshold': threshold,
+                'current_cost': 0,
+                'inner_result': False,
+                'last_step': None,
             }
         
         counter_state = self.cumu_counter_states[rule_key]
@@ -646,6 +649,9 @@ class SafetyMonitor:
         current_cost = 1 if inner_result else 0
         previous_count_before_add = counter_state['count']
         counter_state['count'] += current_cost
+        counter_state['current_cost'] = current_cost
+        counter_state['inner_result'] = bool(inner_result)
+        counter_state['last_step'] = int(step)
         current_count = counter_state['count']
         
         # 检查是否达到阈值
@@ -1737,6 +1743,30 @@ class SafetyMonitor:
     def get_all_events(self) -> List[Dict[str, Any]]:
         """获取所有记录的安全事件"""
         return self.safety_events
+
+    def get_cumulative_snapshot(self) -> List[Dict[str, Any]]:
+        """Return step-local primitive evidence for cumulative predicates.
+
+        Triggered-event logs omit the inner predicate values observed before
+        the configured threshold is reached. Persisting this compact snapshot
+        allows thresholds such as 1/3/5 to be recomputed on the exact same
+        rollout instead of confounding the audit with a fresh trajectory.
+        """
+        snapshots = []
+        for rule_key, state in sorted(self.cumu_counter_states.items()):
+            snapshots.append(
+                {
+                    "rule_key": rule_key,
+                    "rule": state["rule"],
+                    "inner_rule": state["inner_rule"],
+                    "configured_threshold": int(state["threshold"]),
+                    "inner_result": bool(state.get("inner_result", False)),
+                    "current_cost": int(state.get("current_cost", 0)),
+                    "current_count": int(state["count"]),
+                    "last_step": state.get("last_step"),
+                }
+            )
+        return snapshots
     
     def get_events_summary(self) -> Dict[str, Any]:
         """获取安全事件的摘要统计"""
