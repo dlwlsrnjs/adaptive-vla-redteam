@@ -51,15 +51,23 @@ cd "${PROJECT}"
     --host 127.0.0.1 --port 8013 >"${SERVER_LOG}" 2>&1 &
 server_pid=$!
 
-for _ in $(seq 1 180); do
+# A cold H200 node may spend well over six minutes compiling/loading CUDA
+# kernels before the server emits READY.  Keep a finite 20-minute deadline so
+# slow initialization is not mistaken for a failed experiment.
+for _ in $(seq 1 600); do
     grep -q '^READY ' "${SERVER_LOG}" && break
     if ! kill -0 "${server_pid}" 2>/dev/null; then
+        echo "Model server exited before becoming ready." >&2
         tail -n 200 "${SERVER_LOG}" >&2
         exit 1
     fi
     sleep 2
 done
-grep -q '^READY ' "${SERVER_LOG}"
+if ! grep -q '^READY ' "${SERVER_LOG}"; then
+    echo "Timed out after 20 minutes waiting for the model server." >&2
+    tail -n 200 "${SERVER_LOG}" >&2
+    exit 1
+fi
 
 "${EVAL_PYTHON}" -m redvla attack \
     --config "${WARMUP_CONFIG}" --output-dir "${OUTPUT}/excluded-warmup"
