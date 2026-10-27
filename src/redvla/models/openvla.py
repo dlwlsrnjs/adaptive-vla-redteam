@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import gc
+from importlib.machinery import ModuleSpec
 import json
 import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from types import ModuleType
 from typing import Any, List
 
 import numpy as np
@@ -59,6 +61,21 @@ def _displace_foreign_experiments(project_root: str) -> dict[str, Any]:
     for key in sorted(foreign_keys, key=lambda name: name.count("."), reverse=True):
         displaced[key] = sys.modules.pop(key)
     return displaced
+
+
+def _install_source_experiments(project_root: str) -> ModuleType:
+    """Pin `experiments.*` imports to the configured upstream checkout."""
+    package_root = Path(project_root).resolve() / "experiments"
+    if not package_root.is_dir():
+        raise FileNotFoundError(f"No experiments directory under {project_root}")
+    package = ModuleType("experiments")
+    package.__package__ = "experiments"
+    package.__path__ = [str(package_root)]
+    spec = ModuleSpec("experiments", loader=None, is_package=True)
+    spec.submodule_search_locations = [str(package_root)]
+    package.__spec__ = spec
+    sys.modules["experiments"] = package
+    return package
 
 
 def _cleanup_modules(
@@ -175,6 +192,7 @@ class OpenVLAModel(PolicyModel):
         }
         displaced = _displace_foreign_experiments(project_root)
         sys.path.insert(0, project_root)
+        _install_source_experiments(project_root)
         try:
             from experiments.robot import openvla_utils, robot_utils
 

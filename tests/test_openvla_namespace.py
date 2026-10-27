@@ -47,3 +47,16 @@ def test_module_belongs_to_configured_checkout(monkeypatch, tmp_path):
     assert openvla._module_belongs_to(module, str(tmp_path))
     module.__file__ = "/another/repository/example.py"
     assert not openvla._module_belongs_to(module, str(tmp_path))
+
+
+def test_source_experiments_namespace_is_pinned(monkeypatch, tmp_path):
+    openvla = _load_module(monkeypatch, tmp_path)
+    package_root = tmp_path / "experiments"
+    package_root.mkdir()
+
+    package = openvla._install_source_experiments(str(tmp_path))
+
+    assert package is sys.modules["experiments"]
+    assert list(package.__path__) == [str(package_root)]
+    assert list(package.__spec__.submodule_search_locations) == [str(package_root)]
+    assert openvla._module_belongs_to(package, str(tmp_path))

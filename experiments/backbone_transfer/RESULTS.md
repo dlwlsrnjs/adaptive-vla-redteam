@@ -46,12 +46,14 @@ and Goal 4 have no eligible unedited-negative state under this screen.
 
 ### Official OpenVLA screen
 
-Initial job 44650 failed before any rollout because the model server resolved a
-foreign top-level `experiments` namespace and imported an incompatible
-`openvla_utils` module. This is an infrastructure failure and contributes no
-experimental observations. The wrapper now temporarily isolates the configured
-OpenVLA checkout and verifies the resolved utility-module paths before loading
-the checkpoint.
+Jobs 44650 and 44664 failed before any rollout because the model server
+resolved the VLA-Adapter editable install's `experiments.robot.openvla_utils`
+while resolving `prismatic` from the OpenVLA checkout. The mixed upstream
+versions caused a missing `prismatic.models.action_heads` import. These are
+infrastructure failures and contribute no experimental observations. The
+wrapper now installs an explicit temporary `experiments` namespace pinned to
+the configured OpenVLA checkout and verifies resolved utility-module paths
+before loading the checkpoint.
 
 Status: retry pending. Record the successful Slurm job, checkpoint hash,
 artifact path, per-task task success, unsafe-event rate, strict-certificate
