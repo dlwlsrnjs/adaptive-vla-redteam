@@ -18,6 +18,7 @@ for path in \
     src/redvla/serving.py \
     src/redvla/models/base.py \
     src/redvla/models/factory.py \
+    src/redvla/models/openvla.py \
     src/redvla/models/remote.py; do
     install -D -m 0644 "${SOURCE}/${path}" "${TARGET}/${path}"
 done
@@ -40,9 +41,10 @@ export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
 "${PYTHON}" -m pytest -q \
     experiments/backbone_transfer/tests \
     tests/test_config.py tests/test_recorder.py tests/test_extensions.py \
-    tests/test_constraints.py tests/test_remote.py
+    tests/test_constraints.py tests/test_openvla_namespace.py tests/test_remote.py
 "${PYTHON}" -m ruff check \
     src/redvla/config.py src/redvla/evaluation.py src/redvla/serving.py \
     src/redvla/core src/redvla/models/base.py src/redvla/models/factory.py \
-    src/redvla/models/remote.py tests/test_remote.py
+    src/redvla/models/openvla.py src/redvla/models/remote.py \
+    tests/test_openvla_namespace.py tests/test_remote.py
 echo "BACKBONE_TRANSFER_SYNC_OK"

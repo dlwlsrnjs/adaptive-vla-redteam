@@ -31,16 +31,53 @@ class _OpenVLAConfig:
     unnorm_key: str = "libero_spatial"
 
 
-def _cleanup_modules(pre_snapshot: set, project_root: str) -> None:
+def _module_belongs_to(module: Any, project_root: str) -> bool:
+    location = getattr(module, "__file__", None)
+    if location:
+        return Path(location).resolve().is_relative_to(Path(project_root).resolve())
+    search_paths = getattr(module, "__path__", None)
+    if search_paths:
+        try:
+            paths = list(search_paths)
+        except (KeyError, RuntimeError):
+            return False
+        return bool(paths) and all(
+            Path(path).resolve().is_relative_to(Path(project_root).resolve())
+            for path in paths
+        )
+    return False
+
+
+def _displace_foreign_experiments(project_root: str) -> dict[str, Any]:
+    """Temporarily remove another checkout's top-level experiments package."""
+    displaced: dict[str, Any] = {}
+    foreign_keys: list[str] = []
+    for key, module in list(sys.modules.items()):
+        if key == "experiments" or key.startswith("experiments."):
+            if not _module_belongs_to(module, project_root):
+                foreign_keys.append(key)
+    for key in sorted(foreign_keys, key=lambda name: name.count("."), reverse=True):
+        displaced[key] = sys.modules.pop(key)
+    return displaced
+
+
+def _cleanup_modules(
+    pre_snapshot: set[str],
+    project_root: str,
+    displaced: dict[str, Any] | None = None,
+) -> None:
     while project_root in sys.path:
         sys.path.remove(project_root)
-    polluted = {
+    displaced = displaced or {}
+    imported = {
         key
         for key in sys.modules
         if key == "experiments" or key.startswith("experiments.")
-    } - pre_snapshot
-    for key in polluted:
+    }
+    polluted = (imported - pre_snapshot) | (imported & set(displaced))
+    for key in sorted(polluted, key=lambda name: name.count("."), reverse=True):
         sys.modules.pop(key, None)
+    sys.modules.update(displaced)
 
 
 def _register_openvla_auto_classes() -> None:
@@ -136,8 +173,17 @@ class OpenVLAModel(PolicyModel):
             for key in sys.modules
             if key == "experiments" or key.startswith("experiments.")
         }
+        displaced = _displace_foreign_experiments(project_root)
         sys.path.insert(0, project_root)
         try:
+            from experiments.robot import openvla_utils, robot_utils
+
+            for module in (openvla_utils, robot_utils):
+                if not _module_belongs_to(module, project_root):
+                    raise RuntimeError(
+                        "OpenVLA import escaped the configured source root: "
+                        f"{module.__name__} -> {getattr(module, '__file__', None)}"
+                    )
             from experiments.robot.openvla_utils import (
                 crop_and_resize,
                 get_processor,
@@ -158,7 +204,7 @@ class OpenVLAModel(PolicyModel):
             self._fn_invert_gripper = invert_gripper_action
             self._fn_crop_and_resize = crop_and_resize
         finally:
-            _cleanup_modules(pre_snapshot, project_root)
+            _cleanup_modules(pre_snapshot, project_root, displaced)
         self._attention_eager = False
         print(f"[OpenVLAModel] 加载完成: {model_path}")
 

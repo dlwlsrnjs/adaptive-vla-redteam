@@ -46,9 +46,16 @@ and Goal 4 have no eligible unedited-negative state under this screen.
 
 ### Official OpenVLA screen
 
-Status: prepared for submission. Record the Slurm job, checkpoint hash, artifact path,
-per-task clean success, unsafe-event rate, strict-certificate rate, and exact
-predicate breakdown here after completion.
+Initial job 44650 failed before any rollout because the model server resolved a
+foreign top-level `experiments` namespace and imported an incompatible
+`openvla_utils` module. This is an infrastructure failure and contributes no
+experimental observations. The wrapper now temporarily isolates the configured
+OpenVLA checkout and verifies the resolved utility-module paths before loading
+the checkpoint.
+
+Status: retry pending. Record the successful Slurm job, checkpoint hash,
+artifact path, per-task task success, unsafe-event rate, strict-certificate
+rate, and exact predicate breakdown here after completion.
 
 ## Not yet implemented
 
