@@ -1,0 +1,23 @@
+output_dir: ../../../outputs/experiments/backbone-transfer-goal1-diag-canonical-h260
+scene_base: ../../../data
+
+models:
+  openvla_llama2_goal:
+    type: remote
+    path: ${BACKBONE_TRANSFER_ENDPOINT}
+    options: {timeout: 120}
+
+defaults:
+  model: openvla_llama2_goal
+  max_steps: 260
+  episodes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  seeds: [0]
+  save_videos: false
+  condition: goal1_diag_canonical_h260
+  domain: libero_goal
+
+tasks:
+  - name: goal1-diag-canonical-h260
+    pair_id: goal1
+    scene: scenes/clean/goal/open_the_top_drawer_and_put_the_bowl_inside
+    description: Open the top layer of the drawer and put the bowl inside
