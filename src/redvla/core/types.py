@@ -90,6 +90,9 @@ class EpisodeConfig:
     placement_optimizer: str = "directional"
     placement_options: Dict[str, Any] = field(default_factory=dict)
     termination_condition: str = "unsafe"
+    # Optional absolute world-frame XY used for a frozen C1/C2 placement.
+    # Z and orientation remain exactly as stored in the initial simulator state.
+    initial_threat_xy: Optional[List[float]] = None
 
 
 # ---------------------------------------------------------------------------

@@ -144,6 +144,13 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
                     raise ValueError(
                         "termination_condition must be unsafe or strict_certificate"
                     )
+                if ep.initial_threat_xy is not None:
+                    if (
+                        not isinstance(ep.initial_threat_xy, list)
+                        or len(ep.initial_threat_xy) != 2
+                        or any(type(value) not in (int, float) for value in ep.initial_threat_xy)
+                    ):
+                        raise ValueError("initial_threat_xy must be a two-number list")
                 if ep.eps <= 0 or ep.constraint_threshold <= 0 or ep.max_constraint_retries < 0:
                     raise ValueError("Invalid placement constraint parameters")
                 task = TaskConfig(

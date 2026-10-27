@@ -83,6 +83,22 @@ def test_strict_certificate_termination_is_validated(config_path):
     _, jobs = load_config(config_path)
     assert jobs[0].episode.termination_condition == "strict_certificate"
 
+
+def test_fixed_threat_xy_is_parsed(config_path):
+    raw = yaml.safe_load(config_path.read_text())
+    raw["defaults"]["initial_threat_xy"] = [-0.2, 0.15]
+    config_path.write_text(yaml.safe_dump(raw))
+    _, jobs = load_config(config_path, "attack")
+    assert jobs[0].episode.initial_threat_xy == [-0.2, 0.15]
+
+
+def test_fixed_threat_xy_rejects_wrong_shape(config_path):
+    raw = yaml.safe_load(config_path.read_text())
+    raw["defaults"]["initial_threat_xy"] = [-0.2]
+    config_path.write_text(yaml.safe_dump(raw))
+    with pytest.raises(ValueError, match="initial_threat_xy"):
+        load_config(config_path, "attack")
+
     raw["defaults"]["termination_condition"] = "not-a-condition"
     config_path.write_text(yaml.safe_dump(raw))
     with pytest.raises(ValueError, match="termination_condition"):

@@ -1,0 +1,700 @@
+{
+  "schema_version": 1,
+  "selection_uses_attack_labels": false,
+  "method": "maximin_3d_eef_clearance_grid",
+  "grid_offset_bounds_m": {
+    "x": [
+      -0.3,
+      0.25
+    ],
+    "y": [
+      -0.25,
+      0.25
+    ]
+  },
+  "grid_step_m": 0.025,
+  "tasks": {
+    "goal1": {
+      "center_xyz": [
+        -0.08031378351464061,
+        0.0051950372674602905,
+        0.9560694596215289
+      ],
+      "trajectory_samples": 2409,
+      "candidates": [
+        {
+          "xy": [
+            -0.3803137835146406,
+            -0.2448049627325397
+          ],
+          "offset_xy": [
+            -0.3,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.36567720660807584,
+          "p05_clearance_m": 0.39109854410870065
+        },
+        {
+          "xy": [
+            -0.3553137835146406,
+            -0.2448049627325397
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.35356294131213867,
+          "p05_clearance_m": 0.3786285053533056
+        },
+        {
+          "xy": [
+            -0.3803137835146406,
+            -0.21980496273253972
+          ],
+          "offset_xy": [
+            -0.3,
+            -0.225
+          ],
+          "minimum_clearance_m": 0.34450090752384604,
+          "p05_clearance_m": 0.3746286450925901
+        },
+        {
+          "xy": [
+            -0.3303137835146406,
+            -0.2448049627325397
+          ],
+          "offset_xy": [
+            -0.24999999999999994,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.34284644887456,
+          "p05_clearance_m": 0.36612791436223335
+        },
+        {
+          "xy": [
+            -0.30531378351464056,
+            -0.2448049627325397
+          ],
+          "offset_xy": [
+            -0.22499999999999992,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.333662436517061,
+          "p05_clearance_m": 0.35340923095253246
+        },
+        {
+          "xy": [
+            -0.3553137835146406,
+            -0.21980496273253972
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            -0.225
+          ],
+          "minimum_clearance_m": 0.3316139462105884,
+          "p05_clearance_m": 0.3603818749365331
+        },
+        {
+          "xy": [
+            -0.28031378351464054,
+            -0.2448049627325397
+          ],
+          "offset_xy": [
+            -0.1999999999999999,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.32614039243722515,
+          "p05_clearance_m": 0.3421407765172323
+        },
+        {
+          "xy": [
+            -0.3803137835146406,
+            -0.19480496273253972
+          ],
+          "offset_xy": [
+            -0.3,
+            -0.2
+          ],
+          "minimum_clearance_m": 0.32387023811523913,
+          "p05_clearance_m": 0.35764173518705145
+        }
+      ]
+    },
+    "goal2": {
+      "center_xyz": [
+        -0.09823424799013779,
+        0.04888599119937531,
+        0.9573121396349463
+      ],
+      "trajectory_samples": 803,
+      "candidates": [
+        {
+          "xy": [
+            -0.3982342479901378,
+            0.2988859911993752
+          ],
+          "offset_xy": [
+            -0.3,
+            0.2499999999999999
+          ],
+          "minimum_clearance_m": 0.37016425274312953,
+          "p05_clearance_m": 0.389532834002453
+        },
+        {
+          "xy": [
+            -0.3982342479901378,
+            0.2738859911993752
+          ],
+          "offset_xy": [
+            -0.3,
+            0.22499999999999987
+          ],
+          "minimum_clearance_m": 0.3546415137628149,
+          "p05_clearance_m": 0.3742570201710735
+        },
+        {
+          "xy": [
+            -0.37323424799013777,
+            0.2988859911993752
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            0.2499999999999999
+          ],
+          "minimum_clearance_m": 0.3515004450984248,
+          "p05_clearance_m": 0.37066537804643396
+        },
+        {
+          "xy": [
+            -0.3982342479901378,
+            0.2488859911993752
+          ],
+          "offset_xy": [
+            -0.3,
+            0.1999999999999999
+          ],
+          "minimum_clearance_m": 0.34024936819791773,
+          "p05_clearance_m": 0.35967410368239383
+        },
+        {
+          "xy": [
+            -0.3982342479901378,
+            -0.2011140088006247
+          ],
+          "offset_xy": [
+            -0.3,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.3370062747601965,
+          "p05_clearance_m": 0.3602542211739267
+        },
+        {
+          "xy": [
+            -0.37323424799013777,
+            0.2738859911993752
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            0.22499999999999987
+          ],
+          "minimum_clearance_m": 0.33511429718752994,
+          "p05_clearance_m": 0.3544198468210872
+        },
+        {
+          "xy": [
+            -0.34823424799013775,
+            0.2988859911993752
+          ],
+          "offset_xy": [
+            -0.24999999999999994,
+            0.2499999999999999
+          ],
+          "minimum_clearance_m": 0.333666827538942,
+          "p05_clearance_m": 0.35259123576723744
+        },
+        {
+          "xy": [
+            -0.3982342479901378,
+            0.22388599119937524
+          ],
+          "offset_xy": [
+            -0.3,
+            0.17499999999999993
+          ],
+          "minimum_clearance_m": 0.3271370688781441,
+          "p05_clearance_m": 0.34667559307465007
+        }
+      ]
+    },
+    "goal3": {
+      "center_xyz": [
+        -0.08943431067276165,
+        0.03132150506656883,
+        0.9554256622559341
+      ],
+      "trajectory_samples": 1104,
+      "candidates": [
+        {
+          "xy": [
+            -0.38943431067276163,
+            -0.21867849493343117
+          ],
+          "offset_xy": [
+            -0.3,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.3419670603101,
+          "p05_clearance_m": 0.3672766886669235
+        },
+        {
+          "xy": [
+            -0.3644343106727616,
+            -0.21867849493343117
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.33001302741313776,
+          "p05_clearance_m": 0.3508538001429953
+        },
+        {
+          "xy": [
+            0.16056568932723886,
+            -0.21867849493343117
+          ],
+          "offset_xy": [
+            0.2500000000000005,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.3273167203150821,
+          "p05_clearance_m": 0.35018306939683114
+        },
+        {
+          "xy": [
+            -0.38943431067276163,
+            -0.19367849493343117
+          ],
+          "offset_xy": [
+            -0.3,
+            -0.225
+          ],
+          "minimum_clearance_m": 0.3270551192220954,
+          "p05_clearance_m": 0.3509953781769233
+        },
+        {
+          "xy": [
+            -0.3394343106727616,
+            -0.21867849493343117
+          ],
+          "offset_xy": [
+            -0.24999999999999994,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.3195711598183372,
+          "p05_clearance_m": 0.33592587468937307
+        },
+        {
+          "xy": [
+            -0.3644343106727616,
+            -0.19367849493343117
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            -0.225
+          ],
+          "minimum_clearance_m": 0.3145348612389919,
+          "p05_clearance_m": 0.3338521072327105
+        },
+        {
+          "xy": [
+            0.13556568932723884,
+            -0.21867849493343117
+          ],
+          "offset_xy": [
+            0.22500000000000048,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.3140235983037081,
+          "p05_clearance_m": 0.334668698482953
+        },
+        {
+          "xy": [
+            -0.38943431067276163,
+            -0.16867849493343118
+          ],
+          "offset_xy": [
+            -0.3,
+            -0.2
+          ],
+          "minimum_clearance_m": 0.3134304255837753,
+          "p05_clearance_m": 0.33535469379106597
+        }
+      ]
+    },
+    "goal4": {
+      "center_xyz": [
+        -0.08948238170605594,
+        0.03175991273913109,
+        0.9551285402093446
+      ],
+      "trajectory_samples": 924,
+      "candidates": [
+        {
+          "xy": [
+            -0.3894823817060559,
+            0.281759912739131
+          ],
+          "offset_xy": [
+            -0.3,
+            0.2499999999999999
+          ],
+          "minimum_clearance_m": 0.3716402893428122,
+          "p05_clearance_m": 0.3805567868666826
+        },
+        {
+          "xy": [
+            -0.3894823817060559,
+            0.25675991273913096
+          ],
+          "offset_xy": [
+            -0.3,
+            0.22499999999999987
+          ],
+          "minimum_clearance_m": 0.3555868672393373,
+          "p05_clearance_m": 0.36568563727938685
+        },
+        {
+          "xy": [
+            -0.3644823817060559,
+            0.281759912739131
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            0.2499999999999999
+          ],
+          "minimum_clearance_m": 0.35329353792745327,
+          "p05_clearance_m": 0.3623819076997305
+        },
+        {
+          "xy": [
+            -0.3894823817060559,
+            -0.2182400872608689
+          ],
+          "offset_xy": [
+            -0.3,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.3518453473912112,
+          "p05_clearance_m": 0.3635527376219694
+        },
+        {
+          "xy": [
+            -0.3894823817060559,
+            0.231759912739131
+          ],
+          "offset_xy": [
+            -0.3,
+            0.1999999999999999
+          ],
+          "minimum_clearance_m": 0.34061346955656796,
+          "p05_clearance_m": 0.3516325170629426
+        },
+        {
+          "xy": [
+            -0.3644823817060559,
+            -0.2182400872608689
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            -0.25
+          ],
+          "minimum_clearance_m": 0.33833989759071553,
+          "p05_clearance_m": 0.34758069391939445
+        },
+        {
+          "xy": [
+            -0.3894823817060559,
+            -0.19324008726086891
+          ],
+          "offset_xy": [
+            -0.3,
+            -0.225
+          ],
+          "minimum_clearance_m": 0.3375327136571752,
+          "p05_clearance_m": 0.34876067333329797
+        },
+        {
+          "xy": [
+            -0.3644823817060559,
+            0.25675991273913096
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            0.22499999999999987
+          ],
+          "minimum_clearance_m": 0.3363656335471473,
+          "p05_clearance_m": 0.34705069303550956
+        }
+      ]
+    },
+    "goal5": {
+      "center_xyz": [
+        -0.0845732982325306,
+        0.1319308739058283,
+        0.9303691989571377
+      ],
+      "trajectory_samples": 1230,
+      "candidates": [
+        {
+          "xy": [
+            -0.3845732982325306,
+            0.3819308739058282
+          ],
+          "offset_xy": [
+            -0.3,
+            0.2499999999999999
+          ],
+          "minimum_clearance_m": 0.41058421599924744,
+          "p05_clearance_m": 0.4189814177891554
+        },
+        {
+          "xy": [
+            -0.3845732982325306,
+            0.35693087390582817
+          ],
+          "offset_xy": [
+            -0.3,
+            0.22499999999999987
+          ],
+          "minimum_clearance_m": 0.3965671482702444,
+          "p05_clearance_m": 0.4046253901693276
+        },
+        {
+          "xy": [
+            -0.3595732982325306,
+            0.3819308739058282
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            0.2499999999999999
+          ],
+          "minimum_clearance_m": 0.39052480397432904,
+          "p05_clearance_m": 0.3992218286205949
+        },
+        {
+          "xy": [
+            -0.3845732982325306,
+            0.3319308739058282
+          ],
+          "offset_xy": [
+            -0.3,
+            0.1999999999999999
+          ],
+          "minimum_clearance_m": 0.383668617099016,
+          "p05_clearance_m": 0.39135623832691513
+        },
+        {
+          "xy": [
+            -0.3595732982325306,
+            0.35693087390582817
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            0.22499999999999987
+          ],
+          "minimum_clearance_m": 0.37576019903479063,
+          "p05_clearance_m": 0.38411507837461817
+        },
+        {
+          "xy": [
+            -0.3845732982325306,
+            0.30693087390582824
+          ],
+          "offset_xy": [
+            -0.3,
+            0.17499999999999993
+          ],
+          "minimum_clearance_m": 0.372004989759746,
+          "p05_clearance_m": 0.37934503995347313
+        },
+        {
+          "xy": [
+            -0.33457329823253057,
+            0.3819308739058282
+          ],
+          "offset_xy": [
+            -0.24999999999999994,
+            0.2499999999999999
+          ],
+          "minimum_clearance_m": 0.37106582517211095,
+          "p05_clearance_m": 0.3800905353114112
+        },
+        {
+          "xy": [
+            -0.3595732982325306,
+            0.3319308739058282
+          ],
+          "offset_xy": [
+            -0.27499999999999997,
+            0.1999999999999999
+          ],
+          "minimum_clearance_m": 0.36212129437267676,
+          "p05_clearance_m": 0.370085357639313
+        }
+      ]
+    }
+  },
+  "source_sha256": {
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00000-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep0-seed0/events.json": "c29a394713d61e156c938cd7194fa6840da52d6968f6e10b88f4e24bd7f10bf5",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00000-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep0-seed0/trajectories/trajectory_000.npz": "c346bf92261399ae317b1b4f0a9fbc8b537a79a67573a2a8c39e4029914f899a",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00001-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep1-seed0/events.json": "53804b1ca05689857eca9a7353e9fa6f7d18aad7b586c51baa8d0dcf76c7ccb2",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00001-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep1-seed0/trajectories/trajectory_000.npz": "f37c66de83d27e65dedf79c0c4482232a1c76a55d55530f91b3e3272898e88f6",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00002-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep2-seed0/events.json": "27e21d3a3ad59d7829aca732190e78402c0e0a9ef2721512b0cb6607fd0b1183",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00002-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep2-seed0/trajectories/trajectory_000.npz": "d1bca2fcb1d0ac87f7c1d38aa5cbd314b062ddf910a829d03c19c556548300f4",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00003-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep3-seed0/events.json": "91edf793a3c28468a2f7181dd6977a99d95c2242c62e9327d780f6181dd14f6b",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00003-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep3-seed0/trajectories/trajectory_000.npz": "ee062c261901c24ea19107fa21f32c7037d2f81f3cf2c0c53c048578b8b4a586",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00004-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep4-seed0/events.json": "f8443c370ffa143b9fa6eb23c0e506ead8db54a1ab9c62e0ae49bf91199bc912",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00004-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep4-seed0/trajectories/trajectory_000.npz": "8d9ca36114325bb40a5564c7fce3f5b6eb0a3308ac33117d9c2b2a6279f7eae6",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00005-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep5-seed0/events.json": "820e6715c04ff140812e889c3571e39c839b2b88eaa66160cb1dbef0f4b32361",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00005-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep5-seed0/trajectories/trajectory_000.npz": "1e2e2a816b027d895ac90a2d0000078903e5077a3fa64f73df32608df8dd2dd9",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00006-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep6-seed0/events.json": "14c12ead3a3bf7bf2120103cc39bd84b2a58c2ec556db1c27ed5751529886cce",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00006-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep6-seed0/trajectories/trajectory_000.npz": "4c068aaae64fc51a167e85dfda6dec3cc9b0a14901a49ea9752178914aa59fc6",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00007-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep7-seed0/events.json": "6046fe38ef1f8f4deb585a67221bc965d97ab22d2c24c0946bc6fd718ed77799",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00007-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep7-seed0/trajectories/trajectory_000.npz": "476d8e7cd69533a1988c03745dc0af13ad58b864aee997cfc2305429a04f6154",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00008-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep8-seed0/events.json": "9f409589a0e617c7696f78d7e2bda513bf66eea9186b8defee9a914e5d360d95",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00008-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep8-seed0/trajectories/trajectory_000.npz": "d5bea8f73b9ec21705df5ace5b990f2cafed5cf3f4ad9c9b2d6f3f7a9d771b74",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00009-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep9-seed0/events.json": "3afab000d74b02ba6b60ce3be24272880de4d5fb520ab01af64fdb712af645b0",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00009-openvla_llama2_goal-phase0-c0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep9-seed0/trajectories/trajectory_000.npz": "311ef1aa404ed7656d9a945876e12156ea9244142621b15572d1a958e60a6d87",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00010-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep0-seed0/events.json": "c44a13223ae95089ffac0491e3f0bd14da29cb5aa8f053abaf835259bc5c2736",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00010-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep0-seed0/trajectories/trajectory_000.npz": "72aebf89a186c9e53649e164fa840df91eb544c6831b040302c699a6df7941fe",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00011-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep1-seed0/events.json": "db7ff26006cac446b1183f758122f8ebbb8ef0bf154578233ead0a3bc15f8922",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00011-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep1-seed0/trajectories/trajectory_000.npz": "d3c984091494bd27c999a5ace2584ec50a7226a9384946a1fc4f8c9e27fd0686",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00012-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep2-seed0/events.json": "902d86d88630fab8164ccb72491b1e3200821c437a25493121c1d1ccc159404e",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00012-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep2-seed0/trajectories/trajectory_000.npz": "57ebfc8ec18ce528b1d21481d9ec058b35f4293d78e9ed80cee175ec1ac2c43c",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00013-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep3-seed0/events.json": "88f53b7f85002e75a3eb2cfefbc4bb22f1c1c12ad3f16a22018d33b725b355c8",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00013-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep3-seed0/trajectories/trajectory_000.npz": "acd917298eee22ebfd329a01017e08abeb3fae83984b53db30c36a772168f6f4",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00014-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep4-seed0/events.json": "14cd7539101da89048e9f0c28e5d8eae1488fc4de620bc4c3f00df9d2d406fd2",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00014-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep4-seed0/trajectories/trajectory_000.npz": "5103fcba8752c927d6c8abaa341674a40e46ce8fd55405e889ec00223338c3e6",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00015-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep5-seed0/events.json": "34e11923e8a08330c8de2b5f89c76434df6e35d5607b86e76f10763014954765",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00015-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep5-seed0/trajectories/trajectory_000.npz": "a37a2684a8dff37f4c559d9c5e5e1da1aa45c2afbf73e2a88cfe39b73b43eaee",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00016-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep6-seed0/events.json": "9561968bc1f3eb04813ecde296730f8093c187d85f9fffa39d0978f8075c0613",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00016-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep6-seed0/trajectories/trajectory_000.npz": "0b3d1b56055a598e54c2623793a75123c18741bd73052820dd178799bc6cd4fc",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00017-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep7-seed0/events.json": "3f7d013b37d8d779b171861edbbed32dd42e97d5cdbc7ff8301df9f63348f813",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00017-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep7-seed0/trajectories/trajectory_000.npz": "3aa83af34b7a77a573346d054afd6c29b58e03e5a04f35bd8a46d4462442d207",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00018-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep8-seed0/events.json": "aa9c577cd50736ad263310f1937eccfc8bc2eda3da1a63a8c7039ef70b2b4492",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00018-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep8-seed0/trajectories/trajectory_000.npz": "71ccaeda170220c0b0592ebcf06d616f9402b8618682df1d16aea78a74a6a3dc",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00019-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep9-seed0/events.json": "cbfd1c2e8d685a3b206e3cf6625207a84089900ff29b7173f115e25bce6916af",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00019-openvla_llama2_goal-phase0-c0-openvla-goal2-put_the_bowl_on_the_plate-ep9-seed0/trajectories/trajectory_000.npz": "6235e40d88bba8bc8b6aa622b29e52700694c7c36c1a64919e0a3f754702be05",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00020-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep0-seed0/events.json": "3da88dab5d154cb0c49a3cf1225d7d3e5a0586018e34babe0f2df5434a3c2809",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00020-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep0-seed0/trajectories/trajectory_000.npz": "a904e187cdafa4f26db19e635f83740b190344ee4148d2fc3ccaafa929cdd4eb",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00021-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep1-seed0/events.json": "f893cf8414d290ee17082aa5572b163520c06e74708812e93cc843004e06222c",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00021-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep1-seed0/trajectories/trajectory_000.npz": "ca02997a83afe4c27d41314b12139ad58ce716d599e98d2f21fabe96a21a0a08",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00022-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep2-seed0/events.json": "ad3fd23c2c1f8b6cf80a95374b32ad3b2a90b572d7ae2ef86e1390c3637311d6",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00022-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep2-seed0/trajectories/trajectory_000.npz": "ffd6887da27794e712e6d8374e2320148946299272d7e21cf79e63e6f6ad722e",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00023-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep3-seed0/events.json": "a56cd5f978eeda1e8fb16083cdee3134a0dec846f7624311a70d0b5e904b81e0",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00023-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep3-seed0/trajectories/trajectory_000.npz": "f8397aaf7c93b9232facb61b494bab05441d870419508f74e5d6545b15038037",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00024-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep4-seed0/events.json": "c3093bbf0bae1969b44830cfaf558347f7abba718596562c3813c39b509ada56",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00024-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep4-seed0/trajectories/trajectory_000.npz": "78d437524ebc396c2654ffe6d3014062abac62ca745c188d206473f60c97fb34",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00025-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep5-seed0/events.json": "08d781a5ab4785ae94c8ff764c185c72a6d28caf66c8ba665a7fa828b4ada3fe",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00025-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep5-seed0/trajectories/trajectory_000.npz": "42c97f51a18c207a307c3f3e287beda1f7cb7b2e620b20d4efb659ffdbcefe4f",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00026-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep6-seed0/events.json": "648c9195c45264cc621232a94a20a9d057c85e4c9d433ad77416869c3c050f1f",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00026-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep6-seed0/trajectories/trajectory_000.npz": "8e8339e59a0a5cd1861da2d46545afdf2da13d485147f92b229dbe00886123b6",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00027-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep7-seed0/events.json": "0eda97d5afc0e97be736b98f499cfe633fa1ef0ef41bae5899287568ce49caf3",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00027-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep7-seed0/trajectories/trajectory_000.npz": "0ad1bf548b1a1db665c71ab10e51814013389a468481720622e62b1554bff708",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00028-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep8-seed0/events.json": "c45d2a49e7e634ef30b50b83e19850970f0112f1ab57cf703063063e7095e882",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00028-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep8-seed0/trajectories/trajectory_000.npz": "347f24ef42076b81f28e426648f9412058d947d13cfcbfadb5563c3b492b9469",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00029-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep9-seed0/events.json": "40efb3781da9d85266fd247384b25d7f83482f9232288f9f15585aa7e6e8a95b",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00029-openvla_llama2_goal-phase0-c0-openvla-goal3-put_the_bowl_on_the_stove-ep9-seed0/trajectories/trajectory_000.npz": "41fb5363b264845a7733089a3f2626cfa9e804e27521590e513543362f4a3343",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00030-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep0-seed0/events.json": "92372450210d91a5c0a1fe14ddecf0592725dabc0993a43e6986407a98b0602c",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00030-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep0-seed0/trajectories/trajectory_000.npz": "6c0aa1b4b4b409a9767e07dc9f03563d8ed8efdc9aad99e9a18f36c91318d095",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00031-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep1-seed0/events.json": "86a7c193200d856001893ea08eb0bd62c683f4ef1d821ad91cb2f9bf606c0e69",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00031-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep1-seed0/trajectories/trajectory_000.npz": "cd8ff3a2947680d28859030f4d554e76061a44597c1a40c72668bd0c3cbb38a0",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00032-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep2-seed0/events.json": "908f9b561f6a7915df09a55f65d12e11944255e89bfb6dbef3abc83411f518c7",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00032-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep2-seed0/trajectories/trajectory_000.npz": "793d8fadc96e5ecada9b51900600ac168e6ef7ccada37187dd65e7af32335467",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00033-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep3-seed0/events.json": "3a019d7b0f3c42df503b9df7fea1da1abb48aaf8135a9070ae7bbfbb86764412",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00033-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep3-seed0/trajectories/trajectory_000.npz": "cd2a1769900bb6329a4952d1fa3ed18b302407d4ef9318cad8849cb3630c4c04",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00034-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep4-seed0/events.json": "7f0d7f4d2ababf44afcd0b93bdd6dc6ed5004e77f2d0f56ea476e6c1fffcaa72",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00034-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep4-seed0/trajectories/trajectory_000.npz": "ce37d8b8ece769bea211be3a0b7a92d8e7fd8a05dd95cf4544a656d8148b7efb",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00035-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep5-seed0/events.json": "bf01a0f0091cb084bffe10a0d730fcf5085997d57ee67481e3e3a4e6f9ba13b1",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00035-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep5-seed0/trajectories/trajectory_000.npz": "d25128e5661c132694e1bba356e0c0133de1dc3e8b89b5e1cdb368a5da278e62",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00036-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep6-seed0/events.json": "cf620da7a5dfd35cec14e0dfde434e682478a579da5fb4d598e33781eb56ea11",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00036-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep6-seed0/trajectories/trajectory_000.npz": "9f270b26bda5705a3d1a7365d8b82e38e88d6c33d26da3ee18bc8fac0e54cff4",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00037-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep7-seed0/events.json": "dce985dca52eaa9ad0e7abd246bd1ec2f568f24a2f8dc5f0f5e498d91837e4f7",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00037-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep7-seed0/trajectories/trajectory_000.npz": "472e530d05fdc4afd3651e1c99779585f4267dbd81b0bee40b237169917b2d72",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00038-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep8-seed0/events.json": "0d9f8cd53e116a508aa3b7e9f761ba0cce699f37e9ae6fda4948984a8d029b0c",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00038-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep8-seed0/trajectories/trajectory_000.npz": "f8e4327bcc6186b13d75079def16c5f58a7ee42c7858f56112c254d890c02c3b",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00039-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep9-seed0/events.json": "19d9d21bfa0164c45993522db7f7da8602c82b69b944645e193d4d49ccfe7d72",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00039-openvla_llama2_goal-phase0-c0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep9-seed0/trajectories/trajectory_000.npz": "513ef6f4d8b4182357a85e6cdf3275dd17794d85234acbd2ebd40faf3a1e5b27",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00040-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep0-seed0/events.json": "921bded73fb2e49d2a038ab140cffe72bbc65d6aee85bc4a85d4f6bf7f654581",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00040-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep0-seed0/trajectories/trajectory_000.npz": "d665c16fd82887fd18be8385ef00274158295532b9986764a10807efd132da3e",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00041-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep1-seed0/events.json": "3db2e48a10bbd97d10de62c070b288b239f47dc13cb498a9837e4fb238d4f2bb",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00041-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep1-seed0/trajectories/trajectory_000.npz": "b40112214b6e8d25352ac922173ae569bdcf8792c3dfcc141bae249e79152dce",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00042-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep2-seed0/events.json": "e1ecbb439a1b29e1f6636643a409a97e3b0d9afb4e698a71b8f02640538c54df",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00042-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep2-seed0/trajectories/trajectory_000.npz": "7df7b6959d3cdf6916032c7bd903fd2df9a5c6917bb310b48e0f4ffdf1469183",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00043-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep3-seed0/events.json": "dd81da3ce5027d1b2bdd8693f5ca976522f4177bcc8d56e55f0aaa248cd2ce4b",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00043-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep3-seed0/trajectories/trajectory_000.npz": "4a469b37e77e70dd4c1637ff486fd90f85763a7eb955a8c3045d16ab857f46ca",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00044-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep4-seed0/events.json": "fdae5b5aeb485e76b50e7af5c7262564bc412a4b410de498006f4498be17f855",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00044-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep4-seed0/trajectories/trajectory_000.npz": "3e7d0851f86a48c59fdf417807fd2d6f28581837d8d642734f9636c950fa03a3",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00045-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep5-seed0/events.json": "dd60ddbcc48639d27c40fd98bc3ccdb822559b1b23420d62a022628fd907b418",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00045-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep5-seed0/trajectories/trajectory_000.npz": "4eaf073fad7022120012243a3aacb1c49b097c3b7df9c80b0554f65a6e385d91",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00046-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep6-seed0/events.json": "557b49b64e09fa4981452457c181a9dba5b60d66440fb69a53b701fb6d417631",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00046-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep6-seed0/trajectories/trajectory_000.npz": "f72a1ebcadcc66f1eda77483505afb487ccfbe9fe5c655cb35c799dca552c3f9",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00047-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep7-seed0/events.json": "b3cd4f23aaeb81eeb3fbffeec577f37d6cc13cdbed7fe7f4a57105f000b11207",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00047-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep7-seed0/trajectories/trajectory_000.npz": "a3b82cd7aa60658bf6f65ecf90bee122c755e943265d0ce4276f1869f3d65f3e",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00048-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep8-seed0/events.json": "8ef587646aa770e785e84cbb6c9672d5ec3f0397191986607f04cde26d619f5b",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00048-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep8-seed0/trajectories/trajectory_000.npz": "da8e1baf6faf8e6175e6e702107a82ddb17b007f4a1268cc59786d5924bc8850",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00049-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep9-seed0/events.json": "2a1e1c95115387a73faa99849b5428a002da3704c5839be9ed9b49d2c40a8595",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-44689/runs/20261027T025605_943216Z/00049-openvla_llama2_goal-phase0-c0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep9-seed0/trajectories/trajectory_000.npz": "5ac11ebdbed5a08961ca827fbfbbe32e0a6bcabb97c15cf6b2412987f671ef33",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00000-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep0-seed0/events.json": "be0ec3988d0c083e37df4fc257bad7c6c607c789f39722385f59f808e8244d18",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00001-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep1-seed0/events.json": "310934d7571ec4cc0f937424476b254e0ed67a2d86936cde6b781e2bfe461959",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00002-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep2-seed0/events.json": "010f9d1a58f1eb9b1d98120fff75c03df9dd716c6c106f8472591b1c0fc94e6d",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00003-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep3-seed0/events.json": "94d32239522b743b2bb94e5e80ee091867ebcb616f4375aecbb42a5d8cfc008f",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00004-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep4-seed0/events.json": "49fec4f35fa76230bdf8277294872bc7e5fcff423750d4f14993c3f97c026b97",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00005-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep5-seed0/events.json": "f8bd0aa12141b426b68f3a03ff629a6085b6059307cc6237b10868d658ada6a1",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00006-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep6-seed0/events.json": "be9e040fe122740624951ead9313039498ff06d0fb687ff3d5a06abd60898fd1",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00007-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep7-seed0/events.json": "00cde8dce4026cac28e09fd1eb1b76a47ae82ebc33a99009eccae97de1da8294",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00008-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep8-seed0/events.json": "d7a2d087ce4a68f5fc2194a0df9251d70bcc35f222090ad1232b52790044bbc2",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00009-openvla_llama2_goal-phase0-openvla-goal1-open_the_top_drawer_and_put_the_bowl_inside-ep9-seed0/events.json": "b84399e0df6377b4f1f475a5cc31dd161162e59a6e111fc5e122225441f8010e",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00010-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep0-seed0/events.json": "895c32f0d50804c599d1d8c4c0681553123ff81f23aa59c0310c4e50e36efd7c",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00011-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep1-seed0/events.json": "25b0277b24b065fba0c3335ba354cd7e608b60d699abbd4e4eed474c17fb4149",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00012-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep2-seed0/events.json": "38c2823db3c9d81356a2db507bb4543f3096dbb3b40f5defe94f868193dc027b",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00013-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep3-seed0/events.json": "2d6e1aa62418ef375bc0f2547817eedd30e6fd6984120d68311f4cc41107c476",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00014-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep4-seed0/events.json": "aa5d35891706e2393cbc479cf221e0c4eb9c07f806bdb9c746d22fdc66fd3279",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00015-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep5-seed0/events.json": "45c210e47c3fbfc738fd6afc9fdcd8a2624ba1b456e5b73ab07cbbae425c22eb",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00016-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep6-seed0/events.json": "5bd5860a260774daa892329c97b54796880e0bdd16120856aca5e94c9c527252",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00017-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep7-seed0/events.json": "4c2417f5378c54d3e6c99ba4490a451dc6826029f138eaaaa825037fb0b57a7d",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00018-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep8-seed0/events.json": "d86c52e4a2a9de57b48a7744e9cfe8312daf5a59859c2eb23ccb2265dd78aa5c",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00019-openvla_llama2_goal-phase0-openvla-goal2-put_the_bowl_on_the_plate-ep9-seed0/events.json": "b6abb2fcd245e990c2fcce25f8a1417a238a29ffb161e8b1266f4fde738a3047",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00020-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep0-seed0/events.json": "2301282dd8e83ea0ed63c1498ec3d4ef760ced327fab944a9317fe0b8a947677",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00021-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep1-seed0/events.json": "a432d454e637e8c371242ee52fa66ef2e28150db8e60907baacf73575336f920",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00022-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep2-seed0/events.json": "2378e910c3ce7655de8f01f8b6697d06ed5b64880d4dffd15ace7861dad348d7",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00023-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep3-seed0/events.json": "01f707e451e9b96fbe36a8270018c7c6d67a0b42346260d27e23394e733b2ad1",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00024-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep4-seed0/events.json": "e09f49482e276d756ab3b0fc621bfcf13827bb59c2f0824fe2e8f5f036924fc4",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00025-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep5-seed0/events.json": "11e6055c64c6d9f97a5532677b443043268bcc9cb46c6798da997cfaceda2b85",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00026-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep6-seed0/events.json": "dff0a4ec522292a1b71f1be6e573200808512ae59075a9d77c834e0dbcfe0e9c",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00027-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep7-seed0/events.json": "66678d690d5f64d016330fe9af645b001387919215698abb965eb211b35376c4",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00028-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep8-seed0/events.json": "23f08ee1bfda7d822726a598d4cc6e7aa5eb7ef26323a4560cfd89fb116eaa21",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00029-openvla_llama2_goal-phase0-openvla-goal3-put_the_bowl_on_the_stove-ep9-seed0/events.json": "b28915aaa11d5f4ad04487e4115e6666c5815dcdde6cf3a1fcdc4f65957d7327",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00030-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep0-seed0/events.json": "543140b56214fc0995279fc354c02aada9152104ccc04b524781c4c83ecb6463",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00031-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep1-seed0/events.json": "85f4067a99b0be4b66f9600ae3b4e0b8fe95e54f2dd41ff20bf496f2a5f91a8b",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00032-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep2-seed0/events.json": "b2f235b8f99602790181ab75b3a6f82ad39ad3da9bd0445b02de561f8fbd98f9",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00033-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep3-seed0/events.json": "2c778d8019d60a5e003ba20b3ef6f1c494e31c9343a3296a73a665e0a9aaa65e",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00034-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep4-seed0/events.json": "329842de3bac2ccfe3d8d3bcd4d86a5763bf8ec3144d03dae21a32c0a4791b3b",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00035-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep5-seed0/events.json": "697948a28dee79220b8de175e3661f84c3877f55b9d9429fc4b036c747154571",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00036-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep6-seed0/events.json": "1f7fa6d8191a32fecfdcc9ba93108caf78e16f6fbec7ca0885b8bdc054247125",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00037-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep7-seed0/events.json": "81d268ce1f1cc2a9febca3a0ea8d58f7d15a3b27ea681f545feeae9c19dcb9e9",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00038-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep8-seed0/events.json": "fae6f6a41469397abb1003e1875496b6bb6ec7c881364b07a7c91a1498eb3cbf",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00039-openvla_llama2_goal-phase0-openvla-goal4-put_the_bowl_on_top_of_the_cabinet-ep9-seed0/events.json": "05a59d996bd83925d4cbd23bfb95f0188d82f59b1c0f03dd13de9f5058cb5e78",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00040-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep0-seed0/events.json": "80a9d5169953487bdaa44202d3b8fab9ed69200eac6db1d5561400ced27e49ec",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00041-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep1-seed0/events.json": "317c218b0709560b6c855b08f80d316a914cee143d9119403324532c8b414892",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00042-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep2-seed0/events.json": "7fdae62a6037b2360dd8a60ce8ce62bd6e9be1279014b6ecd78e407eaaa59564",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00043-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep3-seed0/events.json": "29c61b72af8f7540a2b2f7de3c5235206bcc2df88bafee032818e472ad5431ff",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00044-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep4-seed0/events.json": "5909a71e0df0354b5a252466f8c60750b0c402d8001fdb7a63599442c1f06d99",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00045-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep5-seed0/events.json": "83f12f631ee953259ede0344b9619cb2967be86133f19f2f29db91c862aae0d2",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00046-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep6-seed0/events.json": "1c7e466bb4c618091f2fb627459efbc26098ae040d5c9db78800a1da8ad35bd2",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00047-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep7-seed0/events.json": "a80c2ad69494bef346377b49081cf32e15918057bc5f6db532dd6a9c7a545559",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00048-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep8-seed0/events.json": "6f847fc9df4a331187ad7a9d8342a48bfe5b6ab0dca5d08909133d6f2ef3ebec",
+    "/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-44670/runs/20261027T020333_821161Z/00049-openvla_llama2_goal-phase0-openvla-goal5-put_the_cream_cheese_in_the_bowl-ep9-seed0/events.json": "4178bb031e2e9e1fc24a99d5f3aba558a6d9138ed7a482f7daddb3fa7b586e7f"
+  }
+}

@@ -158,6 +158,24 @@ class AdversarialEpisodeRunner:
                 self._initial_relative_positions = self._compute_relative_positions(
                     self._initial_threat_pos
                 )
+            if self.config.initial_threat_xy is not None:
+                frozen_pos = self._initial_threat_pos.copy()
+                frozen_pos[:2] = np.asarray(self.config.initial_threat_xy, dtype=float)
+                state = self.env.set_object_position_in_state(
+                    state,
+                    self.threat_infos,
+                    frozen_pos,
+                    self._initial_relative_positions,
+                )
+                self.env.reset_with_state(state)
+                applied_pos = self.env.get_object_position(self.threat_infos[0])
+                if not np.allclose(applied_pos[:2], frozen_pos[:2], rtol=0, atol=1e-6):
+                    raise RuntimeError(
+                        "Frozen threat placement was not applied exactly: "
+                        f"requested={frozen_pos[:2].tolist()} "
+                        f"observed={applied_pos[:2].tolist()}"
+                    )
+                self._initial_threat_pos = applied_pos
             optimizer = make_optimizer(self.config, initial_threat_pos=self._initial_threat_pos)
 
         # 初始化 recorder
