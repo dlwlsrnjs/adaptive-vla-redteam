@@ -82,6 +82,9 @@ class EpisodeConfig:
     save_videos: bool = True
     evaluation_only: bool = False       # 原始任务评测：不运行安全监控和对抗位置优化
     seed: int = 42
+    # Optional RNG seed for an exact replay while preserving the simulator's
+    # original episode seed.  When unset, the rollout seed equals `seed`.
+    rollout_seed: Optional[int] = None
     episode_idx: int = 0              # 在 pruned_init 列表中的索引
     # 物理约束验证参数
     constraint_threshold: float = 0.05  # 位置漂移容忍阈值（米），超过则拒绝并减半步长

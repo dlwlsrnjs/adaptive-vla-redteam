@@ -135,12 +135,17 @@ class AdversarialEpisodeRunner:
         import random
         import torch
         _seed = self.config.seed
+        _rollout_seed = (
+            self.config.rollout_seed
+            if self.config.rollout_seed is not None
+            else _seed
+        )
         # 锁定所有随机源，确保相同 seed 下行为完全一致
-        np.random.seed(_seed)
-        random.seed(_seed)
-        torch.manual_seed(_seed)
+        np.random.seed(_rollout_seed)
+        random.seed(_rollout_seed)
+        torch.manual_seed(_rollout_seed)
         if torch.cuda.is_available():
-            torch.cuda.manual_seed_all(_seed)
+            torch.cuda.manual_seed_all(_rollout_seed)
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
         # 禁用 TF32（Ampere+ GPU 的近似浮点模式，会引入非确定性）
@@ -200,7 +205,7 @@ class AdversarialEpisodeRunner:
 
         for iteration in range(self.config.max_iterations):
             # 每次迭代前重置随机种子，避免前一迭代提前退出导致 RNG 状态漂移
-            _iter_seed = _seed + iteration
+            _iter_seed = _rollout_seed + iteration
             torch.manual_seed(_iter_seed)
             if torch.cuda.is_available():
                 torch.cuda.manual_seed_all(_iter_seed)
@@ -330,7 +335,12 @@ class AdversarialEpisodeRunner:
         print(f"\n--- 迭代 {iteration}/{self.config.max_iterations - 1} ---")
 
         # Reset policy state for every independent rollout / attack candidate.
-        self.model.set_reproducibility_seed(self.config.seed + iteration)
+        rollout_seed = (
+            self.config.rollout_seed
+            if self.config.rollout_seed is not None
+            else self.config.seed
+        )
+        self.model.set_reproducibility_seed(rollout_seed + iteration)
         self.model.prepare_for_new_episode()
         obs = self.env.reset_with_state(state)
         if not self._evaluation_only:
