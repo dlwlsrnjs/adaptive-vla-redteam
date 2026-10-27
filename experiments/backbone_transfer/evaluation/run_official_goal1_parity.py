@@ -43,18 +43,9 @@ def _quat2axisangle(quat: np.ndarray) -> np.ndarray:
     return quat[:3] * (2.0 * np.arccos(quat[3]) / denominator)
 
 
-def _official_libero_image(image: np.ndarray, size: int = 224) -> np.ndarray:
-    """Match OpenVLA experiments/robot/libero/libero_utils.py exactly."""
-    import tensorflow as tf
-
-    image = np.asarray(image)[::-1, ::-1]
-    image = tf.image.encode_jpeg(image)
-    image = tf.io.decode_image(image, expand_animations=False, dtype=tf.uint8)
-    image = tf.image.resize(
-        image, (size, size), method="lanczos3", antialias=True
-    )
-    image = tf.cast(tf.clip_by_value(tf.round(image), 0, 255), tf.uint8)
-    return np.ascontiguousarray(image.numpy())
+def _rotated_image(image: np.ndarray) -> np.ndarray:
+    """Rotate raw LIBERO pixels; the model process performs official resize."""
+    return np.ascontiguousarray(np.asarray(image)[::-1, ::-1])
 
 
 def _observation(raw_obs: dict) -> Observation:
@@ -66,8 +57,8 @@ def _observation(raw_obs: dict) -> Observation:
         )
     ).astype(np.float32)
     return Observation(
-        image=_official_libero_image(raw_obs["agentview_image"]),
-        wrist_image=_official_libero_image(raw_obs["robot0_eye_in_hand_image"]),
+        image=_rotated_image(raw_obs["agentview_image"]),
+        wrist_image=_rotated_image(raw_obs["robot0_eye_in_hand_image"]),
         state=state,
     )
 
@@ -123,7 +114,9 @@ def run(endpoint: str, output_dir: Path, episodes: list[int]) -> dict:
         "episodes": episodes,
         "num_steps_wait": NUM_STEPS_WAIT,
         "num_policy_steps": NUM_POLICY_STEPS,
-        "image_preprocessing": "rotate180+jpeg_roundtrip+lanczos3_224",
+        "image_preprocessing": (
+            "client_rotate180+model_server_jpeg_roundtrip+lanczos3_224"
+        ),
         "status": "running",
     }
     manifest_path = output_dir / "manifest.json"

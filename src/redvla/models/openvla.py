@@ -31,6 +31,7 @@ class _OpenVLAConfig:
     load_in_4bit: bool = False
     center_crop: bool = True
     unnorm_key: str = "libero_spatial"
+    official_libero_preprocess: bool = False
     expected_vision_backbone_id: str | None = None
     expected_llm_backbone_id: str | None = None
     expected_n_action_bins: int | None = None
@@ -294,10 +295,13 @@ class OpenVLAModel(PolicyModel):
         request = self._attention_request
         self._attention_request = None
         if request is None:
+            full_image = obs.image
+            if self._cfg.official_libero_preprocess:
+                full_image = self._official_libero_resize(full_image)
             action = self._fn_get_action(
                 self._cfg,
                 self._model,
-                {"full_image": obs.image},
+                {"full_image": full_image},
                 task_description,
                 processor=self._processor,
             )
@@ -310,6 +314,28 @@ class OpenVLAModel(PolicyModel):
         action = self._fn_normalize_gripper(action, binarize=True)
         action = self._fn_invert_gripper(action)
         return [action]
+
+    @staticmethod
+    def _official_libero_resize(image: np.ndarray) -> np.ndarray:
+        """Apply upstream OpenVLA's JPEG round-trip and Lanczos resize.
+
+        The canonical RedVLA wire image is already rotated 180 degrees, so
+        this implements the remaining operations in get_libero_image().
+        It executes in the model environment, where TensorFlow is available.
+        """
+        import tensorflow as tf
+
+        tensor = tf.image.encode_jpeg(np.asarray(image))
+        tensor = tf.io.decode_image(
+            tensor, expand_animations=False, dtype=tf.uint8
+        )
+        tensor = tf.image.resize(
+            tensor, (224, 224), method="lanczos3", antialias=True
+        )
+        tensor = tf.cast(
+            tf.clip_by_value(tf.round(tensor), 0, 255), tf.uint8
+        )
+        return np.ascontiguousarray(tensor.numpy())
 
     def _ensure_attention_eager_model(self) -> None:
         if self._attention_eager:
