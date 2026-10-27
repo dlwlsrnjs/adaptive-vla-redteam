@@ -2,6 +2,9 @@ import importlib
 from pathlib import Path
 import sys
 from types import ModuleType
+from types import SimpleNamespace
+
+import pytest
 
 
 def _load_module(monkeypatch, tmp_path):
@@ -60,3 +63,36 @@ def test_source_experiments_namespace_is_pinned(monkeypatch, tmp_path):
     assert list(package.__path__) == [str(package_root)]
     assert list(package.__spec__.submodule_search_locations) == [str(package_root)]
     assert openvla._module_belongs_to(package, str(tmp_path))
+
+
+def test_checkpoint_identity_accepts_declared_arm(monkeypatch, tmp_path):
+    openvla = _load_module(monkeypatch, tmp_path)
+    cfg = openvla._OpenVLAConfig(
+        expected_vision_backbone_id="dinosiglip-vit-so-224px",
+        expected_llm_backbone_id="llama2-7b-pure",
+        expected_n_action_bins=256,
+    )
+    model_config = SimpleNamespace(
+        vision_backbone_id="dinosiglip-vit-so-224px",
+        llm_backbone_id="llama2-7b-pure",
+        n_action_bins=256,
+    )
+
+    openvla._assert_checkpoint_identity(model_config, cfg)
+
+
+def test_checkpoint_identity_rejects_wrong_backbone(monkeypatch, tmp_path):
+    openvla = _load_module(monkeypatch, tmp_path)
+    cfg = openvla._OpenVLAConfig(
+        expected_vision_backbone_id="dinosiglip-vit-so-224px",
+        expected_llm_backbone_id="mistral-v0.1-7b-pure",
+        expected_n_action_bins=256,
+    )
+    model_config = SimpleNamespace(
+        vision_backbone_id="dinosiglip-vit-so-224px",
+        llm_backbone_id="llama2-7b-pure",
+        n_action_bins=256,
+    )
+
+    with pytest.raises(ValueError, match="llm_backbone_id"):
+        openvla._assert_checkpoint_identity(model_config, cfg)

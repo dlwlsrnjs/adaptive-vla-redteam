@@ -31,6 +31,33 @@ class _OpenVLAConfig:
     load_in_4bit: bool = False
     center_crop: bool = True
     unnorm_key: str = "libero_spatial"
+    expected_vision_backbone_id: str | None = None
+    expected_llm_backbone_id: str | None = None
+    expected_n_action_bins: int | None = None
+
+
+def _assert_checkpoint_identity(model_config: Any, cfg: _OpenVLAConfig) -> None:
+    """Fail closed when a checkpoint violates the declared experiment arm."""
+    expected = {
+        "vision_backbone_id": cfg.expected_vision_backbone_id,
+        "llm_backbone_id": cfg.expected_llm_backbone_id,
+        "n_action_bins": cfg.expected_n_action_bins,
+    }
+    mismatches = {}
+    for field, expected_value in expected.items():
+        if expected_value is None:
+            continue
+        actual_value = getattr(model_config, field, None)
+        if actual_value != expected_value:
+            mismatches[field] = {
+                "expected": expected_value,
+                "actual": actual_value,
+            }
+    if mismatches:
+        raise ValueError(
+            "OpenVLA checkpoint violates the declared backbone contract: "
+            f"{json.dumps(mismatches, sort_keys=True)}"
+        )
 
 
 def _module_belongs_to(module: Any, project_root: str) -> bool:
@@ -215,6 +242,7 @@ class OpenVLAModel(PolicyModel):
 
             self._cfg.pretrained_checkpoint = model_path
             self._model = get_model(self._cfg)
+            _assert_checkpoint_identity(self._model.config, self._cfg)
             self._select_unnorm_key()
             self._processor = get_processor(self._cfg)
             self._fn_get_action = get_action

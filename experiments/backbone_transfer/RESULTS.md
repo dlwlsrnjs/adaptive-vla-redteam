@@ -182,3 +182,44 @@ original threat-object-free LIBERO scenes.
 - attack-disjoint representation extraction for every layer family
 - directional transfer predictor
 - predictor-routed BCVT target evaluation
+
+## Phase 1: controlled-backbone readiness
+
+The controlled panel is now encoded in
+`configs/phase1_backbone_panel.json`. It fixes DINOv2+SigLIP at 224 pixels,
+the fused GELU projector topology, naive resize, 256 action bins, 7D action
+semantics, the `libero_goal` normalization/data target, prompt family, and
+training seed. The first two declared variants are Llama 2 7B and Mistral v0.1
+7B. Only the existing Llama checkpoint is currently marked ready and eligible
+for primary transfer evaluation.
+
+- asset-inventory jobs: `44970`, `44971`, and `44972`
+- Mistral config/tokenizer preflight: job `44975`, completed in 9 seconds
+- preflight artifact:
+  `contextvla-artifacts/backbone-transfer-phase1-mistral-probe-44975`
+- Mistral model type and hidden width: `mistral`, 4096
+- tokenizer vocabulary before PAD: 32,000
+- tokenizer length after PAD: 32,001; padded embedding size: 32,064
+- action-token boundary: 31,743, matching the Llama arm's 256-bin convention
+- BOS-prefix and pure-prompt tokenizer contract: passed
+
+This establishes interface compatibility, not VLA capability. No public
+Mistral checkpoint was found that simultaneously preserves the flagship
+OpenVLA DINOv2+SigLIP vision stack. The public Prismatic Mistral VLM changes
+the visual encoder and therefore is not used as a controlled target.
+
+The storage audit found approximately 4.5 TB free on `/resilience`, but no
+local RLDS/OXE/LIBERO training records. The repository contained simulator
+code and evaluation assets rather than the demonstrations required for
+matched fine-tuning. The official `openvla/modified_libero_rlds` dataset is
+therefore downloaded with its repository revision frozen and an inventory
+manifest written before training. It contains the four no-op-filtered LIBERO
+suites; Phase 1 uses `libero_goal_no_noops` first.
+
+The next checkpoint is deliberately an **engineering pilot**, not primary
+CVPR evidence: it may reuse the official OpenVLA vision encoder/projector while
+initializing a raw Mistral language model, then fine-tune on LIBERO Goal. That
+arm is confounded by unmatched OXE/VLM pretraining. It can validate the loader,
+action decoding, and clean-capability gate, but cross-backbone numbers from it
+must remain pilot results until Llama and Mistral receive matched pretraining
+or a defensible matched initialization protocol.

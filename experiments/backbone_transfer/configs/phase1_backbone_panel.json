@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "panel_id": "openvla-dinosiglip-224-backbone-transfer-v1",
+  "controlled_contract": {
+    "vision_backbone_id": "dinosiglip-vit-so-224px",
+    "image_sizes": [224, 224],
+    "use_fused_vision_backbone": true,
+    "arch_specifier": "no-align+fused-gelu-mlp",
+    "image_resize_strategy": "resize-naive",
+    "n_action_bins": 256,
+    "pad_to_multiple_of": 64,
+    "action_dim": 7,
+    "action_norm_key": "libero_goal",
+    "prompt_family": "pure",
+    "training_dataset": "libero_goal",
+    "training_seed": 7
+  },
+  "variants": {
+    "llama2_7b": {
+      "family": "llama2",
+      "llm_backbone_id": "llama2-7b-pure",
+      "hf_llm_id": "meta-llama/Llama-2-7b-hf",
+      "base_vocab_size": 32000,
+      "hidden_size": 4096,
+      "checkpoint": "/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBERO-Goal",
+      "checkpoint_status": "ready",
+      "initialization_provenance": "official_openvla_oxe_then_libero_goal",
+      "eligible_for_primary_transfer": true
+    },
+    "mistral_v01_7b": {
+      "family": "mistral",
+      "llm_backbone_id": "mistral-v0.1-7b-pure",
+      "hf_llm_id": "mistralai/Mistral-7B-v0.1",
+      "base_vocab_size": 32000,
+      "hidden_size": 4096,
+      "checkpoint": null,
+      "checkpoint_status": "not_trained",
+      "initialization_provenance": "pending_controlled_initialization_and_matched_training",
+      "eligible_for_primary_transfer": false
+    }
+  }
+}

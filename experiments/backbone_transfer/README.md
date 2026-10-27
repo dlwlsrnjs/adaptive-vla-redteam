@@ -18,6 +18,21 @@ tests after the main result is established.
 See [PLAN.md](PLAN.md) for the claim-to-experiment map and [RESULTS.md](RESULTS.md)
 for measured evidence and explicit non-results.
 
+Phase 1 uses the machine-readable contract in
+[`configs/phase1_backbone_panel.json`](configs/phase1_backbone_panel.json).
+Checkpoint loading fails closed when the declared vision backbone, language
+backbone, or action-bin count does not match the checkpoint. The Mistral probe
+and official LIBERO RLDS data preparation are launched with:
+
+```bash
+sbatch experiments/backbone_transfer/slurm/phase1_probe_mistral.sbatch
+sbatch experiments/backbone_transfer/slurm/phase1_download_libero_rlds.sbatch
+```
+
+The public dataset is frozen by Hugging Face repository revision before it is
+downloaded. A successful probe or download is infrastructure evidence only;
+it is not a trained-backbone or transfer result.
+
 ## First executable gate
 
 Phase 0 is a three-condition audit. The earlier "unedited" screen was not a
