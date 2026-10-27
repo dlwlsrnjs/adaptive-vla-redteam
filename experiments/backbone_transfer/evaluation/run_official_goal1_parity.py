@@ -23,7 +23,9 @@ from redvla.models.remote import RemoteModel
 
 
 GOAL1_BDDL_STEM = "open_the_top_drawer_and_put_the_bowl_inside"
-GOAL1_LANGUAGE = "Open the top layer of the drawer and put the bowl inside"
+# OpenVLA's evaluator uses task.language from the LIBERO benchmark metadata,
+# not the differently worded (:language ...) field in the BDDL file.
+GOAL1_LANGUAGE = "open the top drawer and put the bowl inside"
 NUM_STEPS_WAIT = 10
 NUM_POLICY_STEPS = 300
 
