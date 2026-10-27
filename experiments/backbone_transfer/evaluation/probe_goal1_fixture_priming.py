@@ -22,12 +22,12 @@ from redvla.envs.backend import configure_red_libero
 
 def run(mode: str, scene_dir: Path) -> dict:
     configure_red_libero()
-    from libero.libero import benchmark, get_libero_path
-    from libero.libero.envs import OffScreenRenderEnv
     from redvla.envs.libero import LiberoEnv
 
     suite = task = official_state = official_bddl = None
     if mode != "none":
+        from libero.libero import benchmark, get_libero_path
+
         _set_seed_everywhere(OFFICIAL_GLOBAL_SEED)
         suite = benchmark.get_benchmark_dict()["libero_goal"]()
         task_id, task = _find_goal1(suite)
@@ -38,6 +38,8 @@ def run(mode: str, scene_dir: Path) -> dict:
             / task.bddl_file
         )
     if mode in {"env_construct", "env_reset"}:
+        from libero.libero.envs import OffScreenRenderEnv
+
         official_env = OffScreenRenderEnv(
             bddl_file_name=str(official_bddl),
             camera_heights=256,
