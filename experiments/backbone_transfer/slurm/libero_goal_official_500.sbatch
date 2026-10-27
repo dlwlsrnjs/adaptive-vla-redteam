@@ -3,7 +3,7 @@
 #SBATCH --partition=h200
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=64G
+#SBATCH --mem=48G
 #SBATCH --time=08:00:00
 #SBATCH --output=/resilience/ljk98/ContextVLA/logs/bt-goal-upstream-%j.out
 
