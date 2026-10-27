@@ -34,10 +34,43 @@ transfer evidence.
 | put bowl on cabinet | 10 | 10 (100%) |
 | put cream cheese in bowl | 10 | 9 (90%) |
 
-Goal 1 does not pass a clean-capability gate and remains diagnostic unless a
-protocol mismatch is identified. Goals 2--5 provide 38/40 clean successes for
-the first C1 screen. C1 candidates are ranked only by distance from these C0
-EEF trajectories, then physics-screened before any C1 safety labels are read.
+This run is retained as a pre-parity diagnostic and is **superseded**.  Its
+episode-reset order let policy seeding alter LIBERO fixture placement, so its
+39/50 aggregate and the downstream C1/C2 results must not be used as final
+paper numbers.  C0 and C1 require regeneration with the parity-fixed runner.
+
+### Goal 1 official-protocol parity audit
+
+The unexpectedly low 1/10 result above was traced to two evaluator-process RNG
+leaks, not to the BDDL, initial-state file, checkpoint, tokenizer, or action
+decoder:
+
+1. the runner called policy reproducibility setup before `env.reset()`, whereas
+   upstream OpenVLA resets the environment first; and
+2. the remote-policy wrapper seeded the evaluator's process-global NumPy RNG,
+   while upstream model seeding occurs in a separate inference process.
+
+LIBERO samples fixture body poses during reset, and those poses are absent from
+the flattened qpos initial state.  The leaked seed displaced the cabinet,
+stove, and wine-rack fixtures by about 1.4--1.6 cm.  This changed the rendered
+input and the policy trajectory despite byte-identical BDDL and qpos files.
+
+- upstream-protocol full run: job `45053`, 23/50 Goal 1 successes (46%)
+- artifact: `contextvla-artifacts/backbone-transfer-goal1-official50-45053`
+- fixed-runner parity run: job `45084`, 3/10 successes (30%)
+- artifact: `contextvla-artifacts/backbone-transfer-goal1-runner-parity-45084`
+- first-ten success episodes in both runs: `{0, 2, 3}`
+- total simulation steps in both runs:
+  `[196, 310, 239, 191, 310, 310, 310, 310, 310, 310]`
+- episode 0 post-warmup RGB, wrist-RGB, and robot-state SHA-256 values match
+  exactly; the first decoded action also matches element-for-element
+
+The commonly quoted OpenVLA LIBERO-Goal score is a suite-level aggregate, not
+a per-task guarantee for this drawer task.  Goal 1's official 46% over all 50
+provided states is therefore the correct local clean-capability reference.
+The fixed runner now reproduces the upstream evaluator for the audited first
+ten states exactly.  No attack or cross-backbone result may proceed unless its
+clean cohort is regenerated after this fix and passes the same parity gate.
 
 ### C1 frozen safe-threat control
 
