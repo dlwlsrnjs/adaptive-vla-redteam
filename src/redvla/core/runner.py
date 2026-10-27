@@ -296,6 +296,7 @@ class AdversarialEpisodeRunner:
         print(f"\n--- 迭代 {iteration}/{self.config.max_iterations - 1} ---")
 
         # Reset policy state for every independent rollout / attack candidate.
+        self.model.set_reproducibility_seed(self.config.seed + iteration)
         self.model.prepare_for_new_episode()
         obs = self.env.reset_with_state(state)
         if not self._evaluation_only:

@@ -5,12 +5,36 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hmac
 import json
 import logging
+import random
 import threading
 import time
+
+import numpy as np
 
 from redvla.protocol import CONVENTION, MAX_BYTES, VERSION, decode_observation, validate_actions
 
 LOG = logging.getLogger(__name__)
+
+
+def _seed_inference_process(seed):
+    if seed is None:
+        return
+    if type(seed) is not int or seed < 0:
+        raise ValueError("Seed must be a nonnegative integer")
+    random.seed(seed)
+    np.random.seed(seed)
+    try:
+        import torch
+
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+    except ImportError:
+        pass
 
 
 def make_server(model, host="127.0.0.1", port=8001, token=None, lease_seconds=3600):
@@ -87,6 +111,7 @@ def make_server(model, host="127.0.0.1", port=8001, token=None, lease_seconds=36
                     return
                 try:
                     if self.path == "/reset":
+                        _seed_inference_process(request.get("seed"))
                         model.prepare_for_new_episode()
                         owner = session
                         result = {"ok": True}

@@ -17,6 +17,7 @@ class RemoteModel(PolicyModel):
         self.session = uuid.uuid4().hex
         self.active = False
         self.context = {}
+        self.reproducibility_seed = None
 
     def _request(self, route, data=None):
         headers = {"Content-Type": "application/json"}
@@ -45,9 +46,21 @@ class RemoteModel(PolicyModel):
             raise ValueError("Incompatible model-server protocol or observation/action convention")
 
     def prepare_for_new_episode(self):
-        self._request("/reset", {"protocol": VERSION, "session": self.session})
+        self._request(
+            "/reset",
+            {
+                "protocol": VERSION,
+                "session": self.session,
+                "seed": self.reproducibility_seed,
+            },
+        )
         self.active = True
         self.context = {}
+
+    def set_reproducibility_seed(self, seed):
+        if type(seed) is not int or seed < 0:
+            raise ValueError("Reproducibility seed must be a nonnegative integer")
+        self.reproducibility_seed = seed
 
     def set_inference_context(self, **context):
         self.context = context

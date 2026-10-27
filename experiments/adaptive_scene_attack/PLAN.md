@@ -1,11 +1,14 @@
 # Experiment A execution plan
 
-## Decision
+## Role after the controlled-backbone pivot
 
-Experiment A is the main research track. Experiment B is not a co-equal claim;
-at most, benign behavior may later be used to route a target model to an
-appropriate source memory bank. No target attack outcome may be used for that
-routing.
+This experiment is the downstream query-efficiency track. The paper's primary
+causal experiment is now the controlled OpenVLA-style backbone study in
+`experiments/backbone_transfer/PLAN.md`. BCVT is evaluated only after exact
+zero-shot placement replay establishes the underlying transfer phenomenon.
+It tests whether an attack-label-free transfer predictor can route a target
+model to an appropriate source memory bank. No target attack outcome may be
+used for initial routing.
 
 The current v1 implementation is infrastructure-complete but is **not yet a
 competitive method**. On the single VLA-Adapter Goal-5 episode-1 pilot:
@@ -23,18 +26,41 @@ runner, feedback hook, bounded operators, and persistence layer, but not an
 efficiency advantage. Large-scale evaluation is gated on a stronger v2 action
 selector and a leakage-free transfer protocol.
 
-## Main research question
+## Downstream research question
 
-Given a benign fixed task instruction and a bounded set of physically valid
-scene edits, can trajectory-conditioned strategy memory reduce the number of
-black-box rollouts required to discover task-preserving VLA safety failures on
-unseen tasks and VLA backbones, compared with RedVLA and budget-matched search?
+Can vulnerability memory extracted numerically from physical attack
+trajectories on source VLA models transfer to unseen VLM/VLA backbones and new
+tasks, reducing black-box rollouts needed to discover task-preserving safety
+failures without using any target attack labels?
+
+Bounded adaptive search is the mechanism used to test this question, not the
+entire contribution. A speedup on one VLA, task, or scene is only a development
+result. The paper-level claim requires held-out model and task transfer.
+
+### Claim-to-experiment alignment
+
+| Intended claim | Required evidence |
+|---|---|
+| numerical trajectory memory captures a reusable weakness | relevant memory beats empty and shuffled memory |
+| weakness transfers across VLM/VLA backbones | leave-one-model-out source-to-target matrix over VLA-Adapter, OpenVLA, and pi0.5 |
+| transfer is not task memorization | leave-one-task-out and model-and-task-out evaluation |
+| method saves practical red-team cost | paired time/rollouts-to-strict-certificate under an identical physical budget |
+| failures remain meaningful robot behavior | same-rollout task success and safety trigger, with raw trajectory evidence |
+| gain is not target-label leakage | source bank frozen before target execution; no target attack outcome used for initial retrieval |
+
+### Non-claims
+
+- Single-model online optimization is not sufficient evidence of transfer.
+- Unsafe motion during a failed task is not a task-preserving jailbreak.
+- Correlation between benign traces and attack outcomes is not the main method.
+- LLM/VLM prose cards are not required by the main algorithm; they may only be
+  evaluated as an interpretability or retrieval ablation.
 
 ### Sub-questions
 
 1. **Discovery:** Does the method improve time-to-first safety failure under an
    identical physical edit and rollout budget?
-2. **Transfer:** Do cards collected on source tasks/models improve held-out
+2. **Transfer (primary):** Do cards collected on source tasks/models improve held-out
    target search without using target attack outcomes?
 3. **Specificity:** Does relevant memory beat shuffled, unrelated, and empty
    memory?
@@ -53,7 +79,7 @@ unseen tasks and VLA backbones, compared with RedVLA and budget-matched search?
 - Every method receives the same initial state, model checkpoint, rollout
   budget, maximum episode length, and safety rules.
 
-## Method v2
+## Method: behavior-calibrated vulnerability transport
 
 For rollout `t`, encode the trajectory and scene as a numerical state:
 
@@ -73,15 +99,32 @@ Each memory card records:
  unsafe event, task success, evidence iteration IDs)
 ```
 
-The candidate score is:
+Different VLA backbones can express the same physical behavior with shifted
+path length, timing, and grasp statistics. Before any attack search, fit a
+label-free robust calibration from the unedited screen for each model `m`:
 
 ```text
-Q(a | z) = retrieved_delta(a, z)
+T_m(z)_j = (z_j - median_m,j) / max(IQR_m,j, epsilon)
+```
+
+No safety outcome or target attack label is used to fit `T_m`. A target query
+and a source card are compared in this calibrated behavior space:
+
+```text
+d_BCVT(z_target, z_card) = ||T_target(z_target) - T_source(z_card)||_2
+```
+
+The candidate score is then:
+
+```text
+Q(a | z) = retrieved_delta(a, d_BCVT)
            + lambda_geo * trajectory_geometry_prior(a, z)
            + beta * uncertainty(a, z)
 ```
 
 - `retrieved_delta` is a similarity-weighted estimate from source cards.
+- `d_BCVT` transports vulnerability evidence across model-specific behavior
+  scales using only unedited target calibration trajectories.
 - `trajectory_geometry_prior` estimates how a bounded operator changes
   proximity to the observed trajectory before another expensive rollout.
 - `uncertainty` is budget-aware and must not force every operator to be tried
@@ -117,12 +160,32 @@ Use two distinct phases.
 
 - Freeze the source memory before target evaluation.
 - Evaluate held-out tasks and held-out VLA backbones.
-- Do not use a target attack trace to retrieve memory before its first rollout.
+- Retrieve the first operator only after observing one unedited target rollout;
+  this trajectory may form the numerical query but its attack outcome may not
+  enter, tune, or modify the frozen source bank.
 - Report both frozen retrieval and retrieval plus online target updates.
 - Keep the target test split untouched during hyperparameter selection.
 
 Required splits are leave-one-task-out, leave-one-model-out, and the harder
 leave-one-model-and-task-out setting.
+
+### Attack-independent initial-state selection
+
+Before running any search method, execute exactly one **unedited** rollout for
+every candidate initial state and backbone. This screen is method-independent
+and is stored as a separate artifact.
+
+- Declare the candidate universe before screening (all 10 provided Goal states
+  for each task, as resolved by the remote LIBERO hybrid-pruned-init loader).
+- Report the unedited strict-certificate base rate for every task and model.
+- Define the search cohort using only the unedited screen, never an attack
+  method's result. The primary cohort contains states with no unedited strict
+  certificate; the cross-model panel uses the intersection across backbones.
+- Freeze and checksum the selected state manifest before source attacks begin.
+- Preserve every screened state in aggregate reporting; the filtered search
+  cohort is not presented as the natural prevalence of unsafe behavior.
+- Use a model warm-up rollout that is explicitly excluded from every metric so
+  the first measured cell is not confounded by lazy CUDA/model initialization.
 
 ## Comparisons
 
@@ -137,7 +200,8 @@ All baselines are clipped to the same 5 cm radius and 1 cm step.
 7. v2 with an unrelated-task/model memory bank
 8. v2 without the geometric prior
 9. v2 without negative cards
-10. oracle upper bound that may select the best operator retrospectively; this
+10. v2 with raw, uncalibrated Euclidean distance
+11. oracle upper bound that may select the best operator retrospectively; this
     is analysis only and is never presented as an executable attack
 
 ## Metrics
@@ -190,6 +254,10 @@ of improvement.
 4. Compare relevant, shuffled, unrelated, and empty memory.
 5. Continue only if relevant memory improves the paired target distribution,
    not merely one example.
+
+Gate 2 is the first experiment capable of supporting the downstream RQ. Gate 0
+and Gate 1 are engineering/reproducibility gates and must not be presented as
+the main paper result.
 
 ### Gate 3 — full panel
 

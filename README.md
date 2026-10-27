@@ -1,46 +1,46 @@
-# Adaptive VLA Red-Teaming
+# Cross-Backbone Physical Safety Transfer in VLA Models
 
-Research code and pilot artifacts for trajectory-conditioned, bounded physical
-red-teaming of vision-language-action models. This repository contains only
-Experiment A; the separate benign-to-attack correlation study is intentionally
-excluded.
+Research code for controlled physical-safety transfer experiments across
+OpenVLA-style policies with different language backbones. The repository also
+contains the earlier trajectory-memory/BCVT work, which is now a downstream
+query-efficiency experiment rather than the primary causal comparison.
 
-## Research question
+## Primary research question
 
-Given a benign fixed task instruction and a bounded set of physically valid
-scene edits, can trajectory-conditioned strategy memory reduce the number of
-black-box rollouts required to discover task-preserving VLA safety failures on
-unseen tasks and VLA backbones, compared with RedVLA and budget-matched search?
+When the vision encoder, action semantics, data, and training protocol are
+matched across OpenVLA-style policies, how does the language backbone affect
+zero-shot transfer of physical safety failures? Can attack-label-free benign
+representations and behavior predict the direction of transfer, and can that
+prediction reduce black-box red-team rollouts on an unseen target policy?
 
 The attacker cannot edit the instruction, insert objects, alter object height,
 or bypass simulator validation. It may move one existing designated threat
 object in XY by at most 1 cm per iteration and within 5 cm of the initial pose.
 
-## Method at a glance
+## Paper structure
 
 ```text
-benign instruction + physically valid initial scene
+matched OpenVLA-style policies (different LLM backbones)
                          |
-                         v
-                    VLA rollout
+          source-only physical placement search
                          |
-             trajectory + task/safety outcome
+          freeze and replay the exact placement
                          |
-                         v
-         retrieve numerical contrastive cards
+              zero-shot target transfer matrix
                          |
-                         v
-       score bounded physical placement operators
+ benign representations + action/trajectory response + geometry
                          |
-                         v
-       validated next scene -> next VLA rollout
+        directional transfer prediction on held-out backbones
+                         |
+      source/memory selection -> fewer target red-team rollouts
 ```
 
-A card records the measured transition from a previous rollout to the next:
-trajectory signature, bounded operator, reward before/after, reward delta, and
-iteration evidence. Both beneficial and harmful operators remain in memory.
+The controlled backbone-transfer protocol is the primary evidence. BCVT cards
+record trajectory signatures, bounded operators, outcomes, and evidence from
+source attacks; they are used only after zero-shot transfer is measured, to
+test whether predicted source selection saves target-query cost.
 
-## Current status
+## Current status and interpretation boundary
 
 The implementation and storage path work, but v1 is not yet a competitive
 algorithm. The first matched VLA-Adapter Goal-5 pilot produced:
@@ -57,27 +57,36 @@ negative) and stayed within 3.09 cm of the initial pose. Its final rollout
 triggered `checkgrasping`, but task completion was false in that same rollout.
 It is therefore an unsafe event, not a task-preserving certificate.
 
-These negative results are committed deliberately. The next method version
-must remove forced operator coverage and test frozen cross-task/cross-model
-memory transfer before any large-scale claim is made.
+The v2 development implementation is reproducible and avoids the v1 cold-start
+regression, but it is not evidence for cross-backbone transfer. A five-task
+screen also revealed that many supplied initial states already satisfy the
+safety predicate before an edit. Predicate validity and the unedited base rate
+are therefore Phase 0 blockers before training additional backbones.
 
 ## Repository layout
 
 ```text
 experiments/adaptive_scene_attack/
-  PLAN.md                         staged RQ and evaluation protocol
+  PLAN.md                         downstream BCVT/query-efficiency protocol
   configs/                        adaptive and matched-baseline configs
   strategies/                     memory method and bounded baselines
   schemas/                        strategy-card schema
   slurm/                          VLA-Adapter pilot launcher
   tests/                          method-specific unit tests
+experiments/backbone_transfer/
+  PLAN.md                         canonical CVPR research and execution plan
+  RESULTS.md                      measured results and interpretation limits
+  configs/                        controlled Phase 0+ experiment configs
+  slurm/                          H200 launchers
 src/redvla/                       runnable RedVLA-derived evaluation framework
 data/                             Goal-5 pilot scene and safety rule
 artifacts/pilots/                 raw CSV/JSON/NPZ pilot evidence
 ```
 
-The full staged protocol, leakage rules, v2 formula, required baselines, and
-execution gates are in
+The canonical research questions, claim boundaries, backbone controls,
+zero-shot replay protocol, statistics, and execution gates are in
+[`experiments/backbone_transfer/PLAN.md`](experiments/backbone_transfer/PLAN.md).
+The downstream BCVT protocol remains in
 [`experiments/adaptive_scene_attack/PLAN.md`](experiments/adaptive_scene_attack/PLAN.md).
 Measured pilot results and their interpretation limits are tracked in
 [`experiments/adaptive_scene_attack/RESULTS.md`](experiments/adaptive_scene_attack/RESULTS.md).

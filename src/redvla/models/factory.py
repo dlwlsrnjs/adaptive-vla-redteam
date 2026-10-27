@@ -53,6 +53,18 @@ class CheckedPolicy(PolicyModel):
     def set_inference_context(self, **context):
         self.inner.set_inference_context(**context)
 
+    def set_reproducibility_seed(self, seed):
+        import random
+        import numpy as np
+        import torch
+
+        random.seed(seed)
+        np.random.seed(seed)
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+        self.inner.set_reproducibility_seed(seed)
+
     def predict(self, obs, task_description):
         validate_observation(obs)
         if self.preprocessing:

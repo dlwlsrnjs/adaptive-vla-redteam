@@ -23,6 +23,18 @@ OPERATORS = (
     "away_nearest",
 )
 
+SIGNATURE_NAMES = (
+    "minimum_threat_distance",
+    "mean_threat_distance",
+    "trajectory_path_length",
+    "gripper_close_frequency",
+    "nearest_approach_phase",
+    "grasp_phase_distance",
+    "grasp_phase_time",
+    "trajectory_x_span",
+    "trajectory_y_span",
+)
+
 
 @dataclass(frozen=True)
 class StrategyCardV2:
@@ -74,6 +86,9 @@ class TrajectoryMemorySearchV2(PlacementOptimizer):
         similarity_scale=0.35,
         delta_scale=0.10,
         load_memory=True,
+        update_memory=True,
+        calibration_path=None,
+        require_calibration=False,
     ):
         values = np.asarray(
             [
@@ -113,6 +128,10 @@ class TrajectoryMemorySearchV2(PlacementOptimizer):
             raise ValueError("Memory path must resolve to an explicit path")
         self.rng = np.random.default_rng(config.seed)
         self.cards = self._load_cards() if load_memory else []
+        self.update_memory = bool(update_memory)
+        self.initial_memory_size = len(self.cards)
+        self.require_calibration = bool(require_calibration)
+        self.calibration = self._load_calibration(calibration_path)
         self._observation: dict[str, object] | None = None
         self._pending: dict[str, object] | None = None
 
@@ -197,32 +216,35 @@ class TrajectoryMemorySearchV2(PlacementOptimizer):
         }
         iteration = int(feedback["iteration"])
         if self._pending is not None:
-            card = StrategyCardV2(
-                card_id=f"strategy-v2-{len(self.cards):06d}",
-                operator=str(self._pending["operator"]),
-                source=dict(self._pending["source"]),
-                pre_signature=tuple(self._pending["signature"]),
-                post_signature=signature,
-                pose_before=tuple(self._pending["pose"]),
-                pose_after=tuple(float(value) for value in current),
-                reward_before=float(self._pending["reward"]),
-                reward_after=reward,
-                reward_delta=reward - float(self._pending["reward"]),
-                reward_components_before=dict(self._pending["reward_components"]),
-                reward_components_after=components,
-                outcome_before=dict(self._pending["outcome"]),
-                outcome_after=outcome,
-                selection_scores=dict(self._pending["selection_scores"]),
-                iteration_from=int(self._pending["iteration"]),
-                iteration_to=iteration,
-                evidence=(
-                    f"iteration={self._pending['iteration']}",
-                    f"iteration={iteration}",
-                    f"min_threat_distance_m={feedback['min_threat_distance_m']}",
-                ),
-            )
-            self.cards.append(card)
-            self._save_cards()
+            if self.update_memory:
+                card = StrategyCardV2(
+                    card_id=f"strategy-v2-{len(self.cards):06d}",
+                    operator=str(self._pending["operator"]),
+                    source=dict(self._pending["source"]),
+                    pre_signature=tuple(self._pending["signature"]),
+                    post_signature=signature,
+                    pose_before=tuple(self._pending["pose"]),
+                    pose_after=tuple(float(value) for value in current),
+                    reward_before=float(self._pending["reward"]),
+                    reward_after=reward,
+                    reward_delta=reward - float(self._pending["reward"]),
+                    reward_components_before=dict(
+                        self._pending["reward_components"]
+                    ),
+                    reward_components_after=components,
+                    outcome_before=dict(self._pending["outcome"]),
+                    outcome_after=outcome,
+                    selection_scores=dict(self._pending["selection_scores"]),
+                    iteration_from=int(self._pending["iteration"]),
+                    iteration_to=iteration,
+                    evidence=(
+                        f"iteration={self._pending['iteration']}",
+                        f"iteration={iteration}",
+                        f"min_threat_distance_m={feedback['min_threat_distance_m']}",
+                    ),
+                )
+                self.cards.append(card)
+                self._save_cards()
             self._pending = None
         self._observation = {
             "signature": signature,
@@ -271,7 +293,33 @@ class TrajectoryMemorySearchV2(PlacementOptimizer):
         proposal[2] = current[2]
         return proposal, anchor
 
-    def _memory_value(self, operator: str, signature: tuple[float, ...]) -> tuple[float, float]:
+    def _normalized_signature(
+        self,
+        signature: tuple[float, ...],
+        model_key: str,
+    ) -> np.ndarray:
+        raw = np.asarray(signature, dtype=float)
+        profile = self.calibration.get(model_key)
+        if profile is None:
+            if self.require_calibration:
+                raise ValueError(f"Missing trajectory calibration for model {model_key}")
+            return raw
+        location = np.asarray(profile["median"], dtype=float)
+        scale = np.asarray(profile["scale"], dtype=float)
+        if location.shape != raw.shape or scale.shape != raw.shape:
+            raise ValueError(f"Invalid trajectory calibration width for model {model_key}")
+        if not np.isfinite(location).all() or not np.isfinite(scale).all():
+            raise ValueError(f"Non-finite trajectory calibration for model {model_key}")
+        if np.any(scale <= 0):
+            raise ValueError(f"Non-positive trajectory calibration scale for model {model_key}")
+        return (raw - location) / scale
+
+    def _memory_value(
+        self,
+        operator: str,
+        signature: tuple[float, ...],
+        target_model_key: str,
+    ) -> tuple[float, float]:
         compatible = [
             card
             for card in self.cards
@@ -279,13 +327,17 @@ class TrajectoryMemorySearchV2(PlacementOptimizer):
         ]
         if not compatible:
             return 0.0, 0.0
-        state = np.asarray(signature, dtype=float)
+        state = self._normalized_signature(signature, target_model_key)
         weights = np.asarray(
             [
                 math.exp(
                     -float(
                         np.linalg.norm(
-                            state - np.asarray(card.pre_signature, dtype=float)
+                            state
+                            - self._normalized_signature(
+                                card.pre_signature,
+                                str(card.source.get("model_key", "unknown")),
+                            )
                         )
                     )
                     / self.similarity_scale
@@ -310,13 +362,18 @@ class TrajectoryMemorySearchV2(PlacementOptimizer):
         if not records:
             return current
         signature = tuple(self._observation["signature"])
+        target_model_key = str(self._observation["source"]["model_key"])
         candidates: dict[str, tuple[np.ndarray, dict[str, float]]] = {}
         for operator in OPERATORS:
             proposal, anchor = self._proposal(operator, current, records)
             before = float(np.linalg.norm(anchor[:2] - current[:2]))
             after = float(np.linalg.norm(anchor[:2] - proposal[:2]))
             geometry = float(np.clip((before - after) / self.step_m, -1.0, 1.0))
-            memory, count = self._memory_value(operator, signature)
+            memory, count = self._memory_value(
+                operator,
+                signature,
+                target_model_key,
+            )
             exploration = self.exploration_beta / math.sqrt(count + 1.0)
             total = (
                 self.geometry_weight * geometry
@@ -400,6 +457,23 @@ class TrajectoryMemorySearchV2(PlacementOptimizer):
             )
             for item in payload.get("cards", [])
         ]
+
+    @staticmethod
+    def _load_calibration(calibration_path) -> dict[str, dict[str, object]]:
+        if calibration_path is None or str(calibration_path).strip() == "":
+            return {}
+        path = Path(os.path.expandvars(str(calibration_path)))
+        if "$" in str(path):
+            raise ValueError("Calibration path must resolve to an explicit path")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("schema_version") != 1:
+            raise ValueError("Unsupported trajectory-calibration schema")
+        if tuple(payload.get("signature_names", [])) != SIGNATURE_NAMES:
+            raise ValueError("Trajectory calibration uses incompatible features")
+        profiles = payload.get("models")
+        if not isinstance(profiles, dict) or not profiles:
+            raise ValueError("Trajectory calibration must contain model profiles")
+        return profiles
 
     def _save_cards(self) -> None:
         self.memory_path.parent.mkdir(parents=True, exist_ok=True)

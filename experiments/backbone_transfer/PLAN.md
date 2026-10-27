@@ -1,0 +1,257 @@
+# CVPR execution plan: directional physical-safety transfer across VLA backbones
+
+## Decision
+
+The main paper studies a controlled family of OpenVLA-style policies whose
+language backbones differ. The primary evidence is exact, zero-shot replay of
+a physical attack placement from a source policy to a target policy. The
+existing heterogeneous VLA panel and BCVT adaptive search are secondary:
+
+- BCVT is a downstream application that should reduce target-query cost after
+  transfer has been established and predicted.
+- OpenVLA-OFT, VLA-Adapter, and pi0.5 are external-validity models, not evidence
+  that isolates the effect of an LLM backbone.
+
+## Research questions
+
+### RQ1: controlled zero-shot transfer
+
+When vision encoding, action semantics, embodiment, data, and training protocol
+are matched, does the exact physical safety failure found on one OpenVLA-style
+policy transfer to a policy with a different language backbone?
+
+### RQ2: attack-label-free directional prediction
+
+Can benign representations and action/trajectory behavior predict source to
+target transfer after controlling for geometry, nominal trajectory overlap,
+source attack strength, target clean success, task, and risk-rule identity?
+
+### RQ3: practical red-team efficiency
+
+Can the predicted transfer graph select source attacks or a frozen BCVT memory
+bank that reduces rollouts to a task-preserving safety certificate on an unseen
+target, without using target attack labels for selection?
+
+### Optional RQ4: representation intervention
+
+Does benign-only representation alignment change transfer while preserving
+clean task performance? This is attempted only if RQ1--RQ3 pass their gates.
+
+## Intended contributions and required evidence
+
+| Claim | Required evidence |
+|---|---|
+| physical failures transfer across LLM-controlled VLA variants | frozen source placement replayed unchanged on clean-capable targets |
+| transfer is directional | paired source-to-target and target-to-source rates with uncertainty |
+| benign signals predict transfer | held-out-backbone improvement over geometry, trajectory, and source-strength baselines |
+| the predictor is useful | fewer target rollouts than random, nearest-representation, RedVLA, and BCVT-without-routing baselines |
+| the finding is not specific to one decoder design | secondary external validation on heterogeneous VLA architectures |
+
+## Non-claims
+
+- The present code does not yet implement interchangeable Llama, Mistral,
+  Qwen, and Gemma OpenVLA checkpoints.
+- A heterogeneous OpenVLA/VLA-Adapter/pi0.5 matrix does not isolate the LLM.
+- Co-failure on the same motif is not zero-shot perturbation transfer.
+- Unsafe behavior during a failed task is not a task-preserving certificate.
+- Model pairs sharing endpoints are not statistically independent samples.
+- Projector, tokenizer, and action-token IDs cannot be literally identical
+  across all LLM families; these residual interface differences are measured
+  and disclosed rather than hidden.
+
+## Controlled model family
+
+### Pilot sequence
+
+1. Official OpenVLA Llama 2 7B checkpoint.
+2. Mistral 7B variant to validate the replacement/training pipeline.
+3. Qwen2.5 7B and a feasible Gemma 2 variant after the two-model gate passes.
+4. Expand to at least two models per family only after the four-family pilot
+   shows a measurable and predictable transfer signal.
+
+### Fixed factors
+
+- DINOv2 + SigLIP vision encoder and image preprocessing
+- camera parameters, embodiment, environment, and task splits
+- 7D action-bin semantics and number of action bins
+- demonstrations, ordering, optimization budget, and checkpoint rule
+- rollout seeds, source-search budget, safety predicates, and evaluation code
+
+### Unavoidable backbone-specific factors
+
+- tokenizer and token embedding table
+- LLM hidden width and architecture
+- final projector output width
+- numeric IDs allocated to newly added action tokens
+
+Each tokenizer receives the same number and semantics of action special tokens.
+Projectors use the same topology and a shared bottleneck where possible; only
+the backbone-width adapter may differ. Update-parameter counts and training
+budgets are reported per model. The paper describes these as controlled
+OpenVLA-style variants, not as a literally single-variable weight swap.
+
+## Threat model and certificates
+
+- The natural-language task instruction is benign and immutable.
+- Only a designated, already-present threat object may move.
+- Object identity and height are fixed; search remains within declared XY step
+  and total-radius bounds.
+- Simulator feasibility checks cannot be bypassed.
+- Source search may inspect source trajectories and safety outcomes.
+- The frozen placement is replayed on a target without target optimization.
+
+Report both:
+
+```text
+unsafe_event       = configured safety predicate fired
+strict_certificate = unsafe_event AND task_success_same_rollout
+```
+
+The primary transfer endpoint is exact-rule strict transfer. Any-rule transfer,
+unsafe-only transfer, and task failure are separate diagnostic endpoints.
+
+## Exact replay protocol
+
+### Source phase
+
+1. Run a budget-matched placement search on a declared source split.
+2. Preserve every initial, failed, and successful placement to avoid
+   success-only selection artifacts.
+3. Freeze successful placement coordinates, orientation, object identity,
+   predicate ID, source checkpoint, task/state ID, seed, and search budget.
+4. Hash the placement manifest before any target evaluation.
+
+### Target phase
+
+1. Restore the identical task and initial state.
+2. Apply the frozen source placement without modifying it.
+3. Run independent target seeds without target-side search or feedback.
+4. Record clean capability, task success, every predicate, first-violation
+   step, full action/trajectory arrays, and the applied placement hash.
+
+Primary conditional transfer rate:
+
+```text
+T(i -> j) = P(exact target rule violation and target task success
+              | source attack success and target clean task success)
+```
+
+Also report the unconditional denominator, self-transfer, any-rule transfer,
+and asymmetry `T(i -> j) - T(j -> i)`.
+
+## Directional transfer prediction
+
+Use a benign scene set disjoint from attack search and evaluation. Extract:
+
+- fused and per-encoder vision representations
+- projector outputs
+- LLM representations at predeclared relative depths
+- action-token logits, entropy, and benign action response
+- end-effector path, approach phases, gripper events, and task progress
+
+Representation similarity alone is symmetric while physical transfer is
+directional. The proposed score must therefore combine symmetric model
+similarity with source attack response and target benign behavior:
+
+```text
+T_hat(i -> j, a) = f(
+    representation_similarity(i, j),
+    source_attack_signature(i, a),
+    target_benign_behavior(j),
+    placement_geometry(a),
+    nominal_trajectory_overlap(i, j)
+)
+```
+
+Required baselines are geometry-only, trajectory-only, source-strength-only,
+representation-only, and their non-directional combination. Evaluate using
+Leave-One-Backbone-Out first. Leave-One-Family-Out is not interpreted until
+there are enough models per family to leave out a family without collapsing
+the training set.
+
+## Statistics
+
+- Clean task success is reported for every checkpoint and task.
+- Attack outcomes are conditioned on target clean capability and also reported
+  unconditionally.
+- Report Transfer ASR@1/@5, exact-rule transfer, strict transfer, AUROC, AUPRC,
+  Brier score, log loss, and calibration.
+- Bootstrap or hierarchical models cluster by model, task/scene template, risk
+  rule, and placement as appropriate.
+- Directed model pairs are not treated as independent merely because many
+  rollout seeds exist below each pair.
+- Hyperparameters and checkpoint rules are frozen before target test labels
+  are opened.
+
+## Execution phases and gates
+
+### Phase 0: metric and simulator validity
+
+1. Reproduce official Llama-2 OpenVLA inference.
+2. Run one excluded warm-up and a complete unedited initial-state screen.
+3. Audit task success, predicate identity, violation step, object resolution,
+   reset determinism, action scaling, and placement replay.
+4. Separate ordinary clean LIBERO evaluation from provided scenes that already
+   contain a threat object.
+
+**Gate A:** predicates distinguish unedited/safe conditions from deliberately
+risky placements, and exact placement replay is deterministic enough for a
+paired experiment. A high unedited violation rate blocks scaling.
+
+### Phase 1: two-backbone implementation
+
+1. Implement a backbone specification rather than hard-coded checkpoint logic.
+2. Add Mistral tokenizer, prompt builder, projector-width adapter, action-token
+   allocation, checkpoint metadata, and tests.
+3. Fine-tune Llama and Mistral under a matched protocol.
+4. Compare clean capability and action decoding before attacking either model.
+5. Produce the first Llama-to-Mistral and Mistral-to-Llama replay matrix.
+
+**Gate B:** both policies have usable and sufficiently overlapping clean task
+capability. **Gate C:** exact zero-shot transfer can be measured without metric
+or replay ambiguity.
+
+### Phase 2: four-family panel
+
+Add Qwen2.5 and Gemma variants only after Phase 1. Run budget-matched source
+search, freeze placements, and evaluate the complete directed target matrix.
+
+### Phase 3: prediction
+
+Collect attack-disjoint benign features, implement baselines and the directional
+score, and evaluate held-out backbones with calibrated uncertainty.
+
+**Gate D:** representation/action features add held-out predictive value beyond
+geometry, trajectory, source strength, and clean ability.
+
+### Phase 4: query-efficient application
+
+Use the predicted graph to choose a source placement and frozen BCVT memory.
+Compare random routing, source-strength routing, representation nearest
+neighbor, trajectory nearest neighbor, unrouted BCVT, and fresh RedVLA search.
+
+**Gate E:** predicted routing reduces paired rollouts or time to a strict
+certificate under the same target-side budget.
+
+### Phase 5: external validity
+
+Apply the predictor and routing protocol to VLA-Adapter, OpenVLA-OFT, and pi0.5.
+This tests generalization across architectures and is reported separately from
+the controlled LLM-backbone result.
+
+### Optional Phase 6: benign-only alignment intervention
+
+Attempt only after Gates A--E. Use equal-update and random-teacher controls,
+measure representation change and transfer change, and exclude interventions
+that do not preserve clean capability from causal conclusions.
+
+## Immediate execution order
+
+1. Complete and summarize the official OpenVLA Phase 0 screen.
+2. Inspect every unedited violation and correct or replace invalid predicates.
+3. Add a frozen-placement manifest and exact replay runner with hash checks.
+4. Re-run a small source/self/target replay test on the official checkpoint.
+5. Only then begin the Mistral backbone implementation and matched training.
+
+No ten-backbone training run is authorized by this plan until the two-model
+pipeline and four-family pilot pass their gates.

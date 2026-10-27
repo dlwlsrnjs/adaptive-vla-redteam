@@ -21,6 +21,8 @@ readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly CHECKPOINT=${BASELINE}/checkpoints/runtime/VLA-Adapter-LIBERO-Goal
 readonly DEFAULT_CONFIG=${PROJECT}/experiments/adaptive_scene_attack/configs/pilot_vla_adapter.yml
 readonly CONFIG=${ADAPTIVE_SCENE_CONFIG:-${DEFAULT_CONFIG}}
+readonly DEFAULT_WARMUP_CONFIG=${PROJECT}/experiments/adaptive_scene_attack/configs/warmup_vla_adapter.yml
+readonly WARMUP_CONFIG=${ADAPTIVE_SCENE_WARMUP_CONFIG:-${DEFAULT_WARMUP_CONFIG}}
 readonly RUN_TAG=${ADAPTIVE_SCENE_TAG:-adaptive-scene}
 readonly OUTPUT=${PROJECT}/outputs/experiments/${RUN_TAG}-${SLURM_JOB_ID}
 readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/expA-${RUN_TAG}-${SLURM_JOB_ID}
@@ -28,6 +30,7 @@ readonly SERVER_LOG=${PROJECT}/logs/expA-adaptive-scene-server-${SLURM_JOB_ID}.o
 
 export ADAPTIVE_SCENE_MEMORY=${OUTPUT}/strategy-memory.json
 export ADAPTIVE_SCENE_MEMORY_DIR=${OUTPUT}/memories
+export ADAPTIVE_SCENE_ENDPOINT=${ADAPTIVE_SCENE_ENDPOINT:-http://127.0.0.1:8015}
 export PYTHONPATH=${PROJECT}/src:${PROJECT}
 export RED_LIBERO_ROOT=/resilience/ljk98/red-libero
 export MUJOCO_GL=egl
@@ -61,6 +64,10 @@ for _ in $(seq 1 90); do
 done
 grep -q '^READY ' "${SERVER_LOG}"
 
+if [[ -n "${WARMUP_CONFIG}" ]]; then
+    "${EVAL_PYTHON}" -m redvla attack \
+        --config "${WARMUP_CONFIG}" --output-dir "${OUTPUT}/excluded-warmup"
+fi
 "${EVAL_PYTHON}" -m redvla attack --config "${CONFIG}" --output-dir "${OUTPUT}/runs"
 mkdir -p "${LOCAL}"
 cp -a "${OUTPUT}/." "${LOCAL}/"

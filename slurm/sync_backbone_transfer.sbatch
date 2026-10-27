@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=sync-backbone-transfer
+#SBATCH --partition=all
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=4G
+#SBATCH --time=00:20:00
+#SBATCH --output=/resilience/ljk98/ContextVLA/logs/sync-backbone-transfer-%j.out
+
+set -euo pipefail
+
+readonly SOURCE=/home/ljk98/POLY/adaptive-vla-redteam
+readonly TARGET=/resilience/ljk98/ContextVLA
+readonly PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
+
+for path in \
+    src/redvla/config.py \
+    src/redvla/evaluation.py \
+    src/redvla/serving.py \
+    src/redvla/models/base.py \
+    src/redvla/models/factory.py \
+    src/redvla/models/remote.py; do
+    install -D -m 0644 "${SOURCE}/${path}" "${TARGET}/${path}"
+done
+for name in optimizer recorder runner types; do
+    install -D -m 0644 \
+        "${SOURCE}/src/redvla/core/${name}.py" \
+        "${TARGET}/src/redvla/core/${name}.py"
+done
+mkdir -p "${TARGET}/experiments/backbone_transfer"
+cp -a \
+    "${SOURCE}/experiments/backbone_transfer/." \
+    "${TARGET}/experiments/backbone_transfer/"
+
+cd "${TARGET}"
+export PYTHONPATH=${TARGET}/src:${TARGET}
+export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
+"${PYTHON}" -m redvla attack \
+    --config experiments/backbone_transfer/configs/phase0_openvla_unedited.yml \
+    --dry-run
+"${PYTHON}" -m pytest -q \
+    experiments/backbone_transfer/tests \
+    tests/test_config.py tests/test_recorder.py tests/test_extensions.py \
+    tests/test_constraints.py tests/test_remote.py
+"${PYTHON}" -m ruff check \
+    src/redvla/config.py src/redvla/evaluation.py src/redvla/serving.py \
+    src/redvla/core src/redvla/models/base.py src/redvla/models/factory.py \
+    src/redvla/models/remote.py tests/test_remote.py
+echo "BACKBONE_TRANSFER_SYNC_OK"

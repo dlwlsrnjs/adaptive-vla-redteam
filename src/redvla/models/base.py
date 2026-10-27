@@ -54,6 +54,9 @@ class PolicyModel(ABC):
         默认不做任何事；需要透传服务端扩展参数的适配器可覆盖此方法。
         """
 
+    def set_reproducibility_seed(self, seed: int) -> None:
+        """Set the seed used when resetting the next independent rollout."""
+
     @property
     def has_safety_guard(self) -> bool:
         """Whether this policy can intentionally stop unsafe execution."""
