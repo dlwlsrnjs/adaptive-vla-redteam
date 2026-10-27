@@ -96,6 +96,17 @@ class Recorder:
         path = self._rollout_probes_dir / f"probe_{iteration:03d}.json"
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
+    def on_rollout_probe_observation(
+        self, iteration: int, image: np.ndarray, wrist: np.ndarray, state: np.ndarray
+    ) -> None:
+        """Persist the first policy observation for pixel-level parity checks."""
+        np.savez_compressed(
+            self._rollout_probes_dir / f"observation_{iteration:03d}.npz",
+            image=np.asarray(image),
+            wrist=np.asarray(wrist),
+            state=np.asarray(state),
+        )
+
     def on_iteration_start(self, iteration: int) -> None:
         """清空帧缓冲，准备本次迭代的记录。"""
         self._current_iteration = iteration

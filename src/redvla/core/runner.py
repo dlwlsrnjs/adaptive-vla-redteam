@@ -404,6 +404,9 @@ class AdversarialEpisodeRunner:
                         ).hexdigest(),
                         "first_actions": [],
                     }
+                    self.recorder.on_rollout_probe_observation(
+                        iteration, obs.image, obs.wrist_image, obs.state
+                    )
                 attention_config = self.config.attention_config
                 attention_request = None
                 if should_capture_attention(
