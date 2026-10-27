@@ -38,6 +38,10 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _array_sha256(value: np.ndarray) -> str:
+    return hashlib.sha256(np.ascontiguousarray(value).tobytes()).hexdigest()
+
+
 def _set_seed_everywhere(seed: int) -> None:
     """Match experiments.robot.robot_utils.set_seed_everywhere()."""
     import torch
@@ -151,6 +155,7 @@ def run(endpoint: str, output_dir: Path, episodes: list[int]) -> dict:
     model = RemoteModel(timeout=120)
     model.load(endpoint)
     rows = []
+    probes = []
     started = time.monotonic()
     try:
         for episode_idx in episodes:
@@ -168,8 +173,13 @@ def run(endpoint: str, output_dir: Path, episodes: list[int]) -> dict:
                 max_reward = max(max_reward, float(reward))
 
             policy_steps = 0
+            first_actions = []
+            first_model_observation = _observation(raw_obs)
             while policy_steps < NUM_POLICY_STEPS:
-                action = model.predict(_observation(raw_obs), task.language)[0]
+                model_observation = _observation(raw_obs)
+                action = model.predict(model_observation, task.language)[0]
+                if len(first_actions) < 10:
+                    first_actions.append(np.asarray(action).tolist())
                 raw_obs, reward, done, _ = environment.step(action.tolist())
                 policy_steps += 1
                 max_reward = max(max_reward, float(reward))
@@ -184,12 +194,30 @@ def run(endpoint: str, output_dir: Path, episodes: list[int]) -> dict:
                 "max_reward": max_reward,
             }
             rows.append(row)
+            probes.append(
+                {
+                    "episode_idx": episode_idx,
+                    "post_warmup_image_sha256": _array_sha256(
+                        first_model_observation.image
+                    ),
+                    "post_warmup_wrist_sha256": _array_sha256(
+                        first_model_observation.wrist_image
+                    ),
+                    "post_warmup_state_sha256": _array_sha256(
+                        first_model_observation.state
+                    ),
+                    "first_actions": first_actions,
+                }
+            )
             with (output_dir / "results.csv").open(
                 "w", newline="", encoding="utf-8"
             ) as handle:
                 writer = csv.DictWriter(handle, fieldnames=list(row))
                 writer.writeheader()
                 writer.writerows(rows)
+            (output_dir / "episode-probes.json").write_text(
+                json.dumps(probes, indent=2) + "\n", encoding="utf-8"
+            )
             print(json.dumps(row), flush=True)
     except BaseException as error:
         manifest["status"] = "failed"
