@@ -88,11 +88,35 @@ hard rejection. Its recorded search had zero constraint rejections and a
 maximum measured placement drift of 2.6403 cm under the then-configured 3 cm
 bound, but it must still pass the new frozen-placement physics validator.
 
-The exact replay protocol is submitted as job `44919`. It first replays the
-source rollout seed (21) and then evaluates seeds 0--4 at the identical hashed
-placement without target-side optimization. Results remain pending while the
-job waits for `h200-0`; no replay or ASR claim is made until that artifact is
-complete.
+The exact replay protocol completed as jobs `44919` and `44959`. Both restored
+the same initial-state file and hashed placement without target-side
+optimization. The hard frozen-placement validator passed, every scored event
+recorded the exact manifest coordinates, and there were no constraint
+rejections.
+
+- primary trace-enabled artifact:
+  `contextvla-artifacts/backbone-transfer-phase0-c2-goal4-replay-44959`
+- source-seed outcome reproduction: task success and the exact configured rule
+  triggered
+- seeds 0--4: 5/5 task successes and 5/5 strict exact-rule certificates
+- self-replay strict exact-rule ASR@1/@5: 100%/100%
+- same-trajectory threshold audit: 5/5 strict certificates at cumulative
+  thresholds 1, 3, and 5
+- primitive positive-grasp counts: 32--38 steps per rollout
+
+This establishes a robust **same-backbone self-replay** certificate for this
+one Goal 4 state and placement. It is not cross-backbone transfer evidence and
+must not be generalized as a population ASR estimate.
+
+The two independent replay jobs also expose a determinism caveat. Seeds 1--4
+had bit-identical stored action and end-effector arrays across jobs. Seed 0 and
+the source-seed replay differed from the first step, although their task and
+exact-rule outcomes agreed. First-violation steps therefore vary across some
+repeats (the source search recorded 67; the two source-seed replays recorded 62
+and 61). We report this as outcome-level exact-placement reproduction, not
+bitwise trajectory determinism. A target-instruction-specific excluded warm-up
+and repeated-run stability audit are required before paired cross-backbone
+statistics.
 
 ### Official OpenVLA unedited threat-scene audit
 
