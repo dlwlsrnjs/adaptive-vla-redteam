@@ -36,6 +36,9 @@ cp -a \
     "${SOURCE}/data/scenes/clean/." \
     "${TARGET}/data/scenes/clean/"
 install -D -m 0644 \
+    "${SOURCE}/data/rules/state-dim-grasp-cumu3.bddl" \
+    "${TARGET}/data/rules/state-dim-grasp-cumu3.bddl"
+install -D -m 0644 \
     "${SOURCE}/tests/test_openvla_namespace.py" \
     "${TARGET}/tests/test_openvla_namespace.py"
 

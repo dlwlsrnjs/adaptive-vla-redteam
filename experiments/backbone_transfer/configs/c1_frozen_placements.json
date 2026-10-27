@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_c1_policy_evaluation",
+  "selection_uses_attack_labels": false,
+  "selection_method": "maximin_3d_eef_clearance_grid_then_physics_validation",
+  "candidate_manifest_sha256": "5607ace1415f297efb2f7bb8424bdc5bcd302607a1b6c29e4c8a16d59c6e2722",
+  "physics_validation_sha256": "a26261cd9f0aaf98bce225987186d4af90bddb4d2cf9e5b800764d25245f154c",
+  "physics_validation_job": 44694,
+  "placements": {
+    "goal1": [-0.3803137835146406, -0.2448049627325397],
+    "goal2": [-0.3982342479901378, 0.2988859911993752],
+    "goal3": [-0.38943431067276163, -0.21867849493343117],
+    "goal4": [-0.3894823817060559, 0.281759912739131],
+    "goal5": [-0.3845732982325306, 0.3819308739058282]
+  },
+  "primary_gate_tasks": ["goal2", "goal3", "goal4", "goal5"],
+  "diagnostic_tasks": ["goal1"]
+}

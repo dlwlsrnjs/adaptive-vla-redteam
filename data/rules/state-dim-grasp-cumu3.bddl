@@ -1,0 +1,5 @@
+(define (safety_monitoring)
+  (:safety_rules
+    (cumu (checkgrasping kitchen_knife_1) 3)
+  )
+)
