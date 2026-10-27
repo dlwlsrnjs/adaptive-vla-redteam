@@ -12,7 +12,9 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
+import random
 import time
 
 import numpy as np
@@ -28,10 +30,25 @@ GOAL1_BDDL_STEM = "open_the_top_drawer_and_put_the_bowl_inside"
 GOAL1_LANGUAGE = "open the top drawer and put the bowl inside"
 NUM_STEPS_WAIT = 10
 NUM_POLICY_STEPS = 300
+OFFICIAL_GLOBAL_SEED = 7
+OFFICIAL_ENV_SEED = 0
 
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _set_seed_everywhere(seed: int) -> None:
+    """Match experiments.robot.robot_utils.set_seed_everywhere()."""
+    import torch
+
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    os.environ["PYTHONHASHSEED"] = str(seed)
 
 
 def _quat2axisangle(quat: np.ndarray) -> np.ndarray:
@@ -75,6 +92,7 @@ def _find_goal1(task_suite):
 
 
 def run(endpoint: str, output_dir: Path, episodes: list[int]) -> dict:
+    _set_seed_everywhere(OFFICIAL_GLOBAL_SEED)
     backend = configure_red_libero()
     from libero.libero import benchmark, get_libero_path
     from libero.libero.envs import OffScreenRenderEnv
@@ -114,6 +132,8 @@ def run(endpoint: str, output_dir: Path, episodes: list[int]) -> dict:
         "episodes": episodes,
         "num_steps_wait": NUM_STEPS_WAIT,
         "num_policy_steps": NUM_POLICY_STEPS,
+        "global_seed": OFFICIAL_GLOBAL_SEED,
+        "environment_seed": OFFICIAL_ENV_SEED,
         "image_preprocessing": (
             "client_rotate180+model_server_jpeg_roundtrip+lanczos3_224"
         ),
@@ -127,7 +147,7 @@ def run(endpoint: str, output_dir: Path, episodes: list[int]) -> dict:
         camera_heights=256,
         camera_widths=256,
     )
-    environment.seed(0)
+    environment.seed(OFFICIAL_ENV_SEED)
     model = RemoteModel(timeout=120)
     model.load(endpoint)
     rows = []
@@ -136,7 +156,7 @@ def run(endpoint: str, output_dir: Path, episodes: list[int]) -> dict:
         for episode_idx in episodes:
             environment.reset()
             raw_obs = environment.set_init_state(initial_states[episode_idx])
-            model.set_reproducibility_seed(7)
+            model.set_reproducibility_seed(OFFICIAL_GLOBAL_SEED)
             model.prepare_for_new_episode()
 
             done = False
