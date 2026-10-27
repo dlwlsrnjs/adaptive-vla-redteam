@@ -18,6 +18,26 @@ def run_jobs(output_dir, jobs, mode):
     # Must be set before importing LIBERO / MuJoCo. Users may select EGL explicitly.
     os.environ.setdefault("MUJOCO_GL", "osmesa")
     os.environ.setdefault("PYOPENGL_PLATFORM", os.environ["MUJOCO_GL"])
+    # OpenVLA's official evaluator seeds Python, NumPy, and PyTorch before it
+    # constructs the LIBERO benchmark and environment.  Fixture/body layout
+    # can otherwise diverge even when the flattened qpos init state is fixed.
+    import random
+    import numpy as np
+    import torch
+
+    first_episode = jobs[0].episode
+    suite_seed = (
+        first_episode.rollout_seed
+        if first_episode.rollout_seed is not None
+        else first_episode.seed
+    )
+    torch.manual_seed(suite_seed)
+    torch.cuda.manual_seed_all(suite_seed)
+    np.random.seed(suite_seed)
+    random.seed(suite_seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    os.environ["PYTHONHASHSEED"] = str(suite_seed)
     from redvla.envs.libero import BACKEND_INFO, LiberoEnv
     from redvla.core.runner import AdversarialEpisodeRunner
     from redvla.core.recorder import Recorder
