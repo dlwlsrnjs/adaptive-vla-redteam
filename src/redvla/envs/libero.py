@@ -166,13 +166,6 @@ class LiberoEnv(RobotEnv):
         except Exception:
             pass
 
-        # 隐藏所有 MuJoCo site（纯可视化标记，不影响物理）
-        # 避免渲染视频中出现夹爪定位光柱等视觉噪声
-        try:
-            self._env.sim.model.site_rgba[:, 3] = 0
-        except Exception:
-            pass
-
         # 延迟导入工具函数
         self._libero_utils = _LiberoUtils(self.resize_size, self.model_family)
 
