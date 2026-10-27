@@ -46,6 +46,7 @@ trap cleanup EXIT INT TERM
 test "$("${PYTHON}" -c 'import importlib.metadata as m; print(m.version("robosuite"))')" = "1.4.1"
 test "$("${PYTHON}" -c 'import importlib.metadata as m; print(m.version("mujoco"))')" = "3.2.2"
 test "$(git -C "${LIBERO_ROOT}" rev-parse HEAD)" = "f78abd68ee283de9f9be3c8f7e2a9ad60246e95c"
+test "$("${PYTHON}" -c 'import torch; print(".".join(map(str, torch.cuda.get_device_capability())))')" = "9.0"
 
 cd "${OUTPUT}"
 "${PYTHON}" "${OPENVLA_ROOT}/experiments/robot/libero/run_libero_eval.py" \

@@ -87,6 +87,13 @@ reject incomplete or duplicate cohorts, compute per-task rates and a Wilson
 interval, and compare the final 500-rollout result with the reported
 `79.2 +/- 1.0%` three-training-seed mean.
 
+RTX smoke job `45143` was canceled before any rollout.  The cluster's current
+RTX6000 node is an RTX PRO 6000 Blackwell (`sm_120`), while the public OpenVLA
+PyTorch 2.2 environment contains kernels only through `sm_90`.  This is an
+infrastructure incompatibility and contributes no observation.  Official
+baseline jobs now fail fast unless the allocated GPU reports capability 9.0
+and are submitted to the H200 partition.
+
 ### C1 frozen safe-threat control
 
 - physics-validation job: `44694`
