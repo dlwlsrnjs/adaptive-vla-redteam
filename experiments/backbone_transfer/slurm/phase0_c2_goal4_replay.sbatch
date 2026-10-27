@@ -79,6 +79,11 @@ fi
     --experiment-root "${OUTPUT}" \
     --placement-manifest "${PLACEMENT}" \
     --output "${OUTPUT}/phase0-c2-goal4-replay-summary.json"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/audit_cumulative_thresholds.py \
+    --experiment-root "${OUTPUT}" \
+    --placement-manifest "${PLACEMENT}" \
+    --thresholds 1 3 5 \
+    --output "${OUTPUT}/phase0-c2-goal4-threshold-audit.json"
 
 mkdir -p "${LOCAL}"
 cp -a "${OUTPUT}/." "${LOCAL}/"

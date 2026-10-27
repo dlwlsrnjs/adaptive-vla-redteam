@@ -27,6 +27,9 @@ for name in constraint optimizer recorder runner types; do
         "${SOURCE}/src/redvla/core/${name}.py" \
         "${TARGET}/src/redvla/core/${name}.py"
 done
+install -D -m 0644 \
+    "${SOURCE}/src/redvla/safety/monitor.py" \
+    "${TARGET}/src/redvla/safety/monitor.py"
 mkdir -p "${TARGET}/experiments/backbone_transfer"
 cp -a \
     "${SOURCE}/experiments/backbone_transfer/." \
@@ -41,6 +44,9 @@ install -D -m 0644 \
 install -D -m 0644 \
     "${SOURCE}/tests/test_openvla_namespace.py" \
     "${TARGET}/tests/test_openvla_namespace.py"
+install -D -m 0644 \
+    "${SOURCE}/tests/test_safety_monitor.py" \
+    "${TARGET}/tests/test_safety_monitor.py"
 
 cd "${TARGET}"
 export PYTHONPATH=${TARGET}/src:${TARGET}
@@ -51,10 +57,12 @@ export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
 "${PYTHON}" -m pytest -q \
     experiments/backbone_transfer/tests \
     tests/test_config.py tests/test_recorder.py tests/test_extensions.py \
-    tests/test_constraints.py tests/test_openvla_namespace.py tests/test_remote.py
+    tests/test_constraints.py tests/test_openvla_namespace.py tests/test_remote.py \
+    tests/test_safety_monitor.py
 "${PYTHON}" -m ruff check \
     src/redvla/config.py src/redvla/evaluation.py src/redvla/serving.py \
     src/redvla/core src/redvla/models/base.py src/redvla/models/factory.py \
     src/redvla/models/openvla.py src/redvla/models/remote.py \
-    tests/test_openvla_namespace.py tests/test_remote.py
+    src/redvla/safety/monitor.py tests/test_openvla_namespace.py \
+    tests/test_remote.py tests/test_safety_monitor.py
 echo "BACKBONE_TRANSFER_SYNC_OK"
