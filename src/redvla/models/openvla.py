@@ -36,10 +36,10 @@ def _module_belongs_to(module: Any, project_root: str) -> bool:
     if location:
         return Path(location).resolve().is_relative_to(Path(project_root).resolve())
     search_paths = getattr(module, "__path__", None)
-    if search_paths:
+    if search_paths is not None:
         try:
             paths = list(search_paths)
-        except (KeyError, RuntimeError):
+        except (AttributeError, KeyError, RuntimeError):
             return False
         return bool(paths) and all(
             Path(path).resolve().is_relative_to(Path(project_root).resolve())

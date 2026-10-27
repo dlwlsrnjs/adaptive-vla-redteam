@@ -24,8 +24,11 @@ def test_foreign_experiments_namespace_is_displaced_and_restored(
     before = {"experiments", "experiments.robot"}
     displaced = openvla._displace_foreign_experiments(str(tmp_path))
 
-    assert set(displaced) == before
-    assert not (before & set(sys.modules))
+    assert before <= set(displaced)
+    assert not any(
+        key == "experiments" or key.startswith("experiments.")
+        for key in sys.modules
+    )
 
     local = ModuleType("experiments")
     local.__file__ = str(tmp_path / "experiments" / "__init__.py")
