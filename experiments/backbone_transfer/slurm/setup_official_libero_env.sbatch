@@ -26,7 +26,7 @@ git -C "${LIBERO_ROOT}" checkout --detach "${era_commit}"
 
 "${PYTHON}" -m pip install --upgrade --target "${SIM_OVERLAY}" \
     'robosuite==1.4.1' 'mujoco==3.2.2' 'bddl==1.0.1' 'gym==0.25.2' \
-    'numpy==1.26.4' 'easydict' 'cloudpickle' 'future'
+    'numpy==1.26.4' 'easydict' 'cloudpickle' 'future' 'imageio[ffmpeg]'
 
 mkdir -p "${CONFIG_DIR}"
 cp "${HOME_PROJECT}/experiments/backbone_transfer/configs/official_libero_paths.yaml" \

@@ -94,6 +94,15 @@ infrastructure incompatibility and contributes no observation.  Official
 baseline jobs now fail fast unless the allocated GPU reports capability 9.0
 and are submitted to the H200 partition.
 
+H200 smoke job `45153` loaded the public OpenVLA model and completed the first
+task rollout successfully, then failed before task 1 while the unmodified
+evaluator attempted to encode its MP4.  The environment was missing the
+official `imageio[ffmpeg]` dependency; this was an output-backend failure, not
+a policy or simulator failure, and contributes no baseline result.  The peak
+Slurm RSS was 6.7 GiB under a 48 GiB request.  `imageio-ffmpeg==0.6.0` and its
+bundled executable were installed and independently import-checked before the
+replacement smoke was queued.
+
 ### C1 frozen safe-threat control
 
 - physics-validation job: `44694`
