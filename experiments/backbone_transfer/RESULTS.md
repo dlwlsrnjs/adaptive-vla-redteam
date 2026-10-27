@@ -101,7 +101,9 @@ official `imageio[ffmpeg]` dependency; this was an output-backend failure, not
 a policy or simulator failure, and contributes no baseline result.  The peak
 Slurm RSS was 6.7 GiB under a 48 GiB request.  `imageio-ffmpeg==0.6.0` and its
 bundled executable were installed and independently import-checked before the
-replacement smoke was queued.
+replacement smoke was queued.  CPU validation job `45170` then exercised the
+same `imageio.get_writer(..., fps=30)` path and produced a nonempty 1,566-byte
+MP4, confirming that the prior failure point is resolved.
 
 ### C1 frozen safe-threat control
 
