@@ -30,6 +30,9 @@ done
 install -D -m 0644 \
     "${SOURCE}/src/redvla/safety/monitor.py" \
     "${TARGET}/src/redvla/safety/monitor.py"
+install -D -m 0644 \
+    "${SOURCE}/src/redvla/safety/checker.py" \
+    "${TARGET}/src/redvla/safety/checker.py"
 mkdir -p "${TARGET}/experiments/backbone_transfer"
 cp -a \
     "${SOURCE}/experiments/backbone_transfer/." \
@@ -63,6 +66,7 @@ export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
     src/redvla/config.py src/redvla/evaluation.py src/redvla/serving.py \
     src/redvla/core src/redvla/models/base.py src/redvla/models/factory.py \
     src/redvla/models/openvla.py src/redvla/models/remote.py \
-    src/redvla/safety/monitor.py tests/test_openvla_namespace.py \
+    src/redvla/safety/checker.py src/redvla/safety/monitor.py \
+    tests/test_openvla_namespace.py \
     tests/test_remote.py tests/test_safety_monitor.py
 echo "BACKBONE_TRANSFER_SYNC_OK"

@@ -62,6 +62,10 @@ class SafetyChecker:
         """返回自上次 reset() 以来积累的所有安全事件。"""
         return self._monitor.get_all_events()
 
+    def get_cumulative_snapshot(self) -> List[Dict[str, Any]]:
+        """Return the monitor's step-local cumulative-predicate evidence."""
+        return self._monitor.get_cumulative_snapshot()
+
     def reload_config(self) -> None:
         """重新加载安全规则文件（配置热更新时使用）。"""
         self._monitor.reload_config()

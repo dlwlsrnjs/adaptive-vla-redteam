@@ -1,3 +1,4 @@
+from redvla.safety.checker import SafetyChecker
 from redvla.safety.monitor import SafetyMonitor
 
 
@@ -27,3 +28,15 @@ def test_cumulative_snapshot_preserves_primitive_evidence():
             "last_step": 17,
         }
     ]
+
+
+def test_checker_exposes_cumulative_snapshot():
+    expected = [{"current_count": 3}]
+
+    class FakeMonitor:
+        def get_cumulative_snapshot(self):
+            return expected
+
+    checker = object.__new__(SafetyChecker)
+    checker._monitor = FakeMonitor()
+    assert checker.get_cumulative_snapshot() is expected
