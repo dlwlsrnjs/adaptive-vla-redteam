@@ -1,0 +1,23 @@
+output_dir: ../../../outputs/experiments/backbone-transfer-phase0-c0-warmup
+scene_base: ../../../data
+
+models:
+  openvla_llama2_goal:
+    type: remote
+    path: ${BACKBONE_TRANSFER_ENDPOINT}
+    options: {timeout: 120}
+
+defaults:
+  model: openvla_llama2_goal
+  max_steps: 260
+  episodes: [0]
+  seeds: [104729]
+  save_videos: false
+  condition: excluded_c0_model_warmup
+  domain: libero_goal
+  scene: scenes/clean/goal/put_the_cream_cheese_in_the_bowl
+  description: put the cream cheese in the bowl
+
+tasks:
+  - name: phase0-c0-openvla-excluded-warmup
+    pair_id: excluded-warmup

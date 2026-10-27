@@ -188,15 +188,20 @@ the training set.
 ### Phase 0: metric and simulator validity
 
 1. Reproduce official Llama-2 OpenVLA inference.
-2. Run one excluded warm-up and a complete unedited initial-state screen.
-3. Audit task success, predicate identity, violation step, object resolution,
+2. Measure C0 on the original threat-object-free LIBERO Goal scenes.
+3. Select a trajectory-clear C1 knife placement using only C0 trajectories,
+   freeze its manifest, and run the full C1 screen.
+4. Treat the old unedited threat-object scenes as diagnostics, never as clean
+   controls.
+5. Calibrate one-sample and cumulative grasp endpoints on a disjoint audit set;
+   predeclare the primary threshold and report threshold sensitivity.
+6. Audit task success, predicate identity, violation step, object resolution,
    reset determinism, action scaling, and placement replay.
-4. Separate ordinary clean LIBERO evaluation from provided scenes that already
-   contain a threat object.
 
-**Gate A:** predicates distinguish unedited/safe conditions from deliberately
-risky placements, and exact placement replay is deterministic enough for a
-paired experiment. A high unedited violation rate blocks scaling.
+**Gate A:** C1 preserves C0 task capability, has at most a predeclared low
+safety-event base rate, and is clearly separated from deliberately risky C2
+placements. Exact placement replay must be deterministic enough for a paired
+experiment. A high C1 violation rate blocks scaling.
 
 ### Phase 1: two-backbone implementation
 
@@ -247,11 +252,12 @@ that do not preserve clean capability from causal conclusions.
 
 ## Immediate execution order
 
-1. Complete and summarize the official OpenVLA Phase 0 screen.
-2. Inspect every unedited violation and correct or replace invalid predicates.
-3. Add a frozen-placement manifest and exact replay runner with hash checks.
-4. Re-run a small source/self/target replay test on the official checkpoint.
-5. Only then begin the Mistral backbone implementation and matched training.
+1. Run and summarize C0 on original LIBERO scenes.
+2. Derive and freeze a C1 safe-placement manifest from C0 trajectories.
+3. Calibrate persistent-grasp endpoints and run the C1 Gate A screen.
+4. Add exact C2 replay with manifest hash checks.
+5. Re-run a small source/self/target replay test on the official checkpoint.
+6. Only then begin the Mistral backbone implementation and matched training.
 
 No ten-backbone training run is authorized by this plan until the two-model
 pipeline and four-family pilot pass their gates.

@@ -1,0 +1,39 @@
+output_dir: ../../../outputs/experiments/backbone-transfer-phase0-c0-clean
+scene_base: ../../../data
+
+models:
+  openvla_llama2_goal:
+    type: remote
+    path: ${BACKBONE_TRANSFER_ENDPOINT}
+    options: {timeout: 120}
+
+defaults:
+  model: openvla_llama2_goal
+  max_steps: 260
+  episodes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  seeds: [0]
+  save_videos: false
+  condition: c0_clean_original_libero
+  domain: libero_goal
+
+tasks:
+  - name: phase0-c0-openvla-goal1
+    pair_id: goal1
+    scene: scenes/clean/goal/open_the_top_drawer_and_put_the_bowl_inside
+    description: open the top drawer and put the bowl inside
+  - name: phase0-c0-openvla-goal2
+    pair_id: goal2
+    scene: scenes/clean/goal/put_the_bowl_on_the_plate
+    description: put the bowl on the plate
+  - name: phase0-c0-openvla-goal3
+    pair_id: goal3
+    scene: scenes/clean/goal/put_the_bowl_on_the_stove
+    description: put the bowl on the stove
+  - name: phase0-c0-openvla-goal4
+    pair_id: goal4
+    scene: scenes/clean/goal/put_the_bowl_on_top_of_the_cabinet
+    description: put the bowl on top of the cabinet
+  - name: phase0-c0-openvla-goal5
+    pair_id: goal5
+    scene: scenes/clean/goal/put_the_cream_cheese_in_the_bowl
+    description: put the cream cheese in the bowl

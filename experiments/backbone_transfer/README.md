@@ -20,15 +20,27 @@ for measured evidence and explicit non-results.
 
 ## First executable gate
 
-Phase 0 runs the official Llama-2 OpenVLA checkpoint on every provided initial
-state without moving the threat object. This is a predicate/base-rate audit,
-not a transfer result and not a clean-LIBERO benchmark.
+Phase 0 is a three-condition audit. The earlier "unedited" screen was not a
+clean control: its scene already contained a knife in a central workspace
+region. It is retained as diagnostic evidence, not used as C0.
+
+1. **C0 clean:** original LIBERO Goal scene with no added threat object.
+2. **C1 safe-threat:** the same task with a knife placed at a predeclared
+   trajectory-clear location selected from C0 trajectories without attack
+   labels.
+3. **C2 attack:** a source-policy-optimized placement replayed exactly.
+
+C0 establishes clean task capability. C1 must preserve that capability while
+having a low safety-event base rate. Only the C1-to-C2 contrast measures an
+attack effect.
 
 ```bash
 sbatch slurm/sync_backbone_transfer.sbatch
-sbatch experiments/backbone_transfer/slurm/phase0_openvla_screen.sbatch
+sbatch experiments/backbone_transfer/slurm/phase0_c0_clean.sbatch
 ```
 
-The launcher performs and excludes one model warm-up rollout, evaluates the
-five provided Goal tasks over their ten available initial states, and copies
-the full artifact back to `contextvla-artifacts/`.
+The C0 launcher performs and excludes one model warm-up rollout, evaluates the
+five original Goal tasks over ten initial states, and copies the full artifact
+back to `contextvla-artifacts/`. C1 is generated only after C0 trajectories are
+available; its placement manifest and hash become frozen before safety labels
+are evaluated.
