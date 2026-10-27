@@ -18,13 +18,19 @@ def run_jobs(output_dir, jobs, mode):
     # Must be set before importing LIBERO / MuJoCo. Users may select EGL explicitly.
     os.environ.setdefault("MUJOCO_GL", "osmesa")
     os.environ.setdefault("PYOPENGL_PLATFORM", os.environ["MUJOCO_GL"])
-    # OpenVLA's official evaluator seeds Python, NumPy, and PyTorch before it
-    # constructs the LIBERO benchmark and environment.  Fixture/body layout
-    # can otherwise diverge even when the flattened qpos init state is fixed.
     import random
     import numpy as np
     import torch
+    from redvla.envs.libero import BACKEND_INFO, LiberoEnv
+    from redvla.core.runner import AdversarialEpisodeRunner
+    from redvla.core.recorder import Recorder
+    from redvla.models.factory import create_model
+    import csv
 
+    # Match the official evaluator: import the simulator/model utilities first,
+    # then seed immediately before benchmark/environment construction.  LIBERO
+    # imports consume RNG state, so seeding before those imports changes RGB
+    # observations even with the same flattened qpos initial state.
     first_episode = jobs[0].episode
     suite_seed = (
         first_episode.rollout_seed
@@ -38,11 +44,6 @@ def run_jobs(output_dir, jobs, mode):
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
     os.environ["PYTHONHASHSEED"] = str(suite_seed)
-    from redvla.envs.libero import BACKEND_INFO, LiberoEnv
-    from redvla.core.runner import AdversarialEpisodeRunner
-    from redvla.core.recorder import Recorder
-    from redvla.models.factory import create_model
-    import csv
 
     run_dir = Path(output_dir) / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
     run_dir.mkdir(parents=True, exist_ok=False)
