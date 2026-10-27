@@ -57,6 +57,7 @@ class Recorder:
         self._iterations_csv_path = self.output_dir / "iterations.csv"
         self._events_json_path = self.output_dir / "events.json"
         self._results_csv_path = self.output_dir / "results.csv"
+        self._rollout_probes_dir = self.output_dir / "rollout_probes"
 
         # 当前迭代的帧缓冲
         self._agentview_frames: List[np.ndarray] = []
@@ -78,6 +79,7 @@ class Recorder:
         """创建目录、初始化 CSV 表头。"""
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self._trajectories_dir.mkdir(parents=True, exist_ok=True)
+        self._rollout_probes_dir.mkdir(parents=True, exist_ok=True)
         if self.save_videos:
             self._rollouts_dir.mkdir(parents=True, exist_ok=True)
 
@@ -88,6 +90,11 @@ class Recorder:
         with open(self._iterations_csv_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=self._iteration_csv_fields())
             writer.writeheader()
+
+    def on_rollout_probe(self, iteration: int, payload: Dict[str, Any]) -> None:
+        """Persist compact hashes/actions for deterministic parity audits."""
+        path = self._rollout_probes_dir / f"probe_{iteration:03d}.json"
+        path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     def on_iteration_start(self, iteration: int) -> None:
         """清空帧缓冲，准备本次迭代的记录。"""

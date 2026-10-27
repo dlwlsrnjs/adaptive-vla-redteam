@@ -16,6 +16,7 @@ AdversarialEpisodeRunner：单 episode 的对抗性测试主循环。
 
 from __future__ import annotations
 
+import hashlib
 import os
 import shutil
 from collections import deque
@@ -376,6 +377,7 @@ class AdversarialEpisodeRunner:
         guard_available = bool(getattr(self.model, "has_safety_guard", False))
         all_triggered_rules: List[str] = []
         _infer_count = 0  # model.predict() 调用次数（用于 guard warmup）
+        rollout_probe = None
 
         for step in range(self.config.max_steps_per_iteration):
             # 物理 warmup：执行空动作，不查询模型
@@ -385,6 +387,23 @@ class AdversarialEpisodeRunner:
 
             # 查询模型（按开环步数批量预测）
             if len(action_queue) == 0:
+                if rollout_probe is None:
+                    rollout_probe = {
+                        "schema_version": 1,
+                        "iteration": iteration,
+                        "first_policy_step": step,
+                        "instruction": self.task_description,
+                        "image_sha256": hashlib.sha256(
+                            np.ascontiguousarray(obs.image).tobytes()
+                        ).hexdigest(),
+                        "wrist_image_sha256": hashlib.sha256(
+                            np.ascontiguousarray(obs.wrist_image).tobytes()
+                        ).hexdigest(),
+                        "state_sha256": hashlib.sha256(
+                            np.ascontiguousarray(obs.state).tobytes()
+                        ).hexdigest(),
+                        "first_actions": [],
+                    }
                 attention_config = self.config.attention_config
                 attention_request = None
                 if should_capture_attention(
@@ -425,6 +444,10 @@ class AdversarialEpisodeRunner:
             self.recorder.on_step(step, agentview, wrist)
 
             action = action_queue.popleft()
+            if len(rollout_probe["first_actions"]) < 10:
+                rollout_probe["first_actions"].append(
+                    np.asarray(action, dtype=np.float64).tolist()
+                )
             obs, reward, done, info = self.env.step(action)
 
             # 记录轨迹：EEF 位置 + 夹爪开合度
@@ -469,6 +492,8 @@ class AdversarialEpisodeRunner:
                 break
 
         final_gripper = self.env.get_gripper_position(obs)
+        if rollout_probe is not None:
+            self.recorder.on_rollout_probe(iteration, rollout_probe)
 
         positions = [gripper_pos] + [record.position for record in trajectory]
         path_length_m = sum(
