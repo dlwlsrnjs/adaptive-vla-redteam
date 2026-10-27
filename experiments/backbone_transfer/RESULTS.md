@@ -72,6 +72,21 @@ The fixed runner now reproduces the upstream evaluator for the audited first
 ten states exactly.  No attack or cross-backbone result may proceed unless its
 clean cohort is regenerated after this fix and passes the same parity gate.
 
+An attempted 10-task run, job `45089`, was stopped after 30/500 episodes and
+is **invalid for official-baseline reporting**.  It used the modified
+`Ethyn13/red-libero` checkout at `344aa83` with `robosuite==1.5.1`; the public
+OpenVLA requirements explicitly pin `robosuite==1.4.1`.  Its partial task-0
+rate (13/30) must not be compared with the paper.
+
+The replacement baseline invokes the unmodified public
+`openvla/openvla/experiments/robot/libero/run_libero_eval.py` directly.  The
+reproduction environment is pinned to the pre-paper upstream LIBERO commit
+`f78abd68`, `robosuite==1.4.1`, `mujoco==3.2.2`, `bddl==1.0.1`, and
+`gym==0.25.2`.  Repository code is used only to parse the upstream text log,
+reject incomplete or duplicate cohorts, compute per-task rates and a Wilson
+interval, and compare the final 500-rollout result with the reported
+`79.2 +/- 1.0%` three-training-seed mean.
+
 ### C1 frozen safe-threat control
 
 - physics-validation job: `44694`
