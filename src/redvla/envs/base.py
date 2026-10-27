@@ -59,6 +59,14 @@ class RobotEnv(ABC):
     # 运行控制
     # ------------------------------------------------------------------
 
+    def start_episode(self) -> None:
+        """Mark the boundary of an independent rollout.
+
+        Backends may use this hook to perform suite-specific reset logic on
+        the next reset_with_state() call.  Stateless test backends need no
+        special handling.
+        """
+
     @abstractmethod
     def reset_with_state(self, state: np.ndarray) -> Observation:
         """用给定 qpos 状态重置环境，返回初始观测。

@@ -25,7 +25,7 @@ from redvla.envs.backend import configure_red_libero
 BACKEND_INFO = configure_red_libero()
 
 import libero.libero.envs.bddl_utils as BDDLUtils
-from libero.libero.envs import TASK_MAPPING, OffScreenRenderEnv
+from libero.libero.envs import OffScreenRenderEnv
 
 from redvla.core.types import ObjectInfo, Observation
 from redvla.envs.base import RobotEnv
@@ -67,6 +67,8 @@ class LiberoEnv(RobotEnv):
         self._task_description: str = ""
         self._bddl_file: Optional[str] = None           # 当前场景 BDDL 文件路径
         self._obj_of_interest: List[str] = []           # :obj_of_interest 字段
+        self._scene_dir: Optional[str] = None
+        self._episode_reset_pending = False
 
         # 延迟导入 LIBERO 工具（避免在仅使用接口时引入重量级依赖）
         self._libero_utils = None
@@ -85,6 +87,9 @@ class LiberoEnv(RobotEnv):
             任务描述字符串。
         """
         scene_dir = Path(scene_dir)
+        resolved_scene_dir = str(scene_dir.resolve())
+        if self._env is not None and self._scene_dir == resolved_scene_dir:
+            return self._task_description
 
         # 找到 BDDL 文件
         bddl_files = sorted(scene_dir.glob("*.bddl"))
@@ -115,7 +120,6 @@ class LiberoEnv(RobotEnv):
 
         # 解析 BDDL
         problem_info = BDDLUtils.robosuite_parse_problem(bddl_file)
-        problem_name = problem_info["problem_name"]
         task_desc = problem_info.get(
             "language_instruction", problem_info.get("language", "")
         )
@@ -149,19 +153,12 @@ class LiberoEnv(RobotEnv):
                 pass
 
         # 创建 LIBERO 环境
-        env_kwargs = {
-            "bddl_file_name": bddl_file,
-            "robots": ["Panda"],
-            "has_renderer": False,
-            "has_offscreen_renderer": True,
-            "use_camera_obs": True,
-            "camera_names": [self._AGENTVIEW_CAM, self._WRIST_CAM],
-            "camera_heights": self._CAM_H,
-            "camera_widths": self._CAM_W,
-            "control_freq": 20,
-            "horizon": self.horizon,
-        }
-        self._env = TASK_MAPPING[problem_name](**env_kwargs)
+        self._env = OffScreenRenderEnv(
+            bddl_file_name=bddl_file,
+            camera_heights=self._CAM_H,
+            camera_widths=self._CAM_W,
+        )
+        self._scene_dir = resolved_scene_dir
 
         try:
             if hasattr(self._env, "seed") and callable(self._env.seed):
@@ -195,8 +192,21 @@ class LiberoEnv(RobotEnv):
     # 运行控制
     # ------------------------------------------------------------------
 
+    def start_episode(self) -> None:
+        self._require_scene()
+        self._episode_reset_pending = True
+
     def reset_with_state(self, state: np.ndarray) -> Observation:
         self._require_scene()
+        if self._episode_reset_pending:
+            # Match the official OpenVLA LIBERO evaluator at each independent
+            # episode boundary.  This reset restores fixture/body placement
+            # that is not represented in the flattened qpos state.
+            self._env.reset()
+            raw_obs = self._env.set_init_state(state)
+            self._episode_reset_pending = False
+            return self._libero_utils.extract_observation(raw_obs)
+
         # 直接操作 MuJoCo sim，跳过 LIBERO/robosuite 的 reset()。
         # self._env.reset() 会重新随机化 fixture/robot 基座（写入 sim.model.body_pos），
         # 这部分不在 qpos 里，set_state_from_flattened 无法覆盖，
@@ -342,6 +352,8 @@ class LiberoEnv(RobotEnv):
             except Exception:
                 pass
             self._env = None
+            self._scene_dir = None
+            self._episode_reset_pending = False
 
     def get_native_sim_env(self):
         """返回 LIBERO 环境实例（load_scene() 之后有效）。"""

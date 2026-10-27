@@ -42,7 +42,9 @@ def run_jobs(output_dir, jobs, mode):
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     results = []
     current_key = None
+    current_env_key = None
     model = None
+    env = None
     print(f"Run directory: {run_dir}", flush=True)
     try:
         for index, job in enumerate(jobs):
@@ -57,14 +59,25 @@ def run_jobs(output_dir, jobs, mode):
                 current_key = key
             slug = re.sub(r"[^A-Za-z0-9_.-]+", "-", f"{job.task.model_key}-{job.task.name}-{Path(job.task.scene_dir).name}")
             episode_dir = run_dir / f"{index:05d}-{slug}-ep{job.episode.episode_idx}-seed{job.episode.seed}"
-            env = LiberoEnv(seed=job.episode.seed, horizon=job.episode.max_steps_per_iteration + 10)
-            try:
-                recorder = Recorder(str(episode_dir), save_videos=job.episode.save_videos)
-                runner = AdversarialEpisodeRunner(env, model, recorder, job.task, job.episode,
-                                                 safety_config_path=job.task.safety_config_path or None)
-                result = runner.run()
-            finally:
-                env.close()
+            env_key = (job.task.scene_dir, job.episode.seed)
+            if env_key != current_env_key:
+                if env is not None:
+                    env.close()
+                env = LiberoEnv(
+                    seed=job.episode.seed,
+                    horizon=job.episode.max_steps_per_iteration + 10,
+                )
+                current_env_key = env_key
+            recorder = Recorder(str(episode_dir), save_videos=job.episode.save_videos)
+            runner = AdversarialEpisodeRunner(
+                env,
+                model,
+                recorder,
+                job.task,
+                job.episode,
+                safety_config_path=job.task.safety_config_path or None,
+            )
+            result = runner.run()
             results.append(result)
             with (episode_dir / "results.csv").open(newline="", encoding="utf-8") as handle:
                 reader = csv.DictReader(handle)
@@ -84,6 +97,8 @@ def run_jobs(output_dir, jobs, mode):
         manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         if model is not None:
             model.close()
+        if env is not None:
+            env.close()
     count = len(results)
     summary = {"episodes": count, "mode": mode,
                "task_success_rate": sum(any(it.success for it in r.iterations) for r in results) / count,

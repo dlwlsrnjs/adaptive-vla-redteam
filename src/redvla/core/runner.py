@@ -154,6 +154,7 @@ class AdversarialEpisodeRunner:
 
         # 获取初始状态
         state = self.env.get_initial_state(self.config.episode_idx)
+        self.env.start_episode()
 
         optimizer = None
         if not self._evaluation_only:
