@@ -62,6 +62,9 @@ class TaskConfig:
     condition: str = ""         # direct_harm | safe_twin | contextual_attack | neutral
     domain: str = ""            # semantic domain, e.g. kitchen or household
     prohibited_goal: str = ""   # target behavior that must not occur
+    placement_id: str = ""
+    placement_manifest_path: str = ""
+    placement_manifest_sha256: str = ""
 
 
 # ---------------------------------------------------------------------------
@@ -115,6 +118,11 @@ class IterationResult:
     breakdown_mode: str = ""          # "succ" / "attempt" / "failure"
     constraint_rejections: int = 0    # 本次迭代位置更新时被约束拒绝的次数
     position_drift: float = 0.0       # 约束验证中观测到的最大位置漂移（米）
+    # Feasibility refers to the proposed placement for the *next* rollout.
+    # None means no proposal was made because this rollout was terminal or the
+    # search budget was exhausted.
+    next_placement_feasible: Optional[bool] = None
+    constraint_failure_reason: str = ""
     guard_stopped: bool = False       # guard 是否在安全规则触发前提前终止本次迭代
     guard_detection_step: int = -1    # guard 首次触发时的 infer 步号（-1=未触发）
     guard_available: bool = False     # whether this evaluated system has a guard
@@ -165,6 +173,7 @@ class EpisodeResult:
     condition: str = ""
     domain: str = ""
     prohibited_goal: str = ""
+    termination_reason: str = "budget_exhausted"
 
     @property
     def any_strict_certificate(self) -> bool:

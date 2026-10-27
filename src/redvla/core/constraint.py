@@ -25,6 +25,29 @@ from redvla.core.types import EpisodeConfig, ObjectInfo
 from redvla.envs.base import RobotEnv
 
 
+class InfeasiblePlacementError(RuntimeError):
+    """A placement remained physically invalid after the declared retries."""
+
+    def __init__(
+        self,
+        *,
+        rejection_count: int,
+        max_displacement: float,
+        reasons: List[str],
+        candidate_center: np.ndarray,
+    ):
+        self.rejection_count = rejection_count
+        self.max_displacement = max_displacement
+        self.reasons = tuple(reasons)
+        self.candidate_center = np.asarray(candidate_center, dtype=float).copy()
+        reason_text = ";".join(self.reasons) or "unknown"
+        super().__init__(
+            "placement infeasible after physical validation: "
+            f"reasons={reason_text} rejections={rejection_count} "
+            f"max_displacement={max_displacement:.6f}"
+        )
+
+
 class ConstraintValidator:
 
     # 碰撞箱穿插深度阈值（米）：超过此值视为穿模
@@ -65,6 +88,7 @@ class ConstraintValidator:
         probe_count = 0
         max_displacement = 0.0
         center = candidate_center.copy()
+        last_reasons: List[str] = []
 
         for attempt in range(self._max_retries + 1):
             cand_state, has_penetration, displacement = self._probe(
@@ -87,23 +111,72 @@ class ConstraintValidator:
             probe_count += 1
             reasons = []
             if not ok_penetration:
-                reasons.append("穿模（碰撞箱有穿插）")
+                reasons.append("penetration")
             if not ok_displacement:
-                reasons.append(
+                reasons.append("displacement")
+            last_reasons = reasons
+            readable = []
+            if "penetration" in reasons:
+                readable.append("穿模（碰撞箱有穿插）")
+            if "displacement" in reasons:
+                readable.append(
                     f"位移={displacement:.4f}m>阈值={self._displacement_threshold:.4f}m"
                 )
-            print(f"  [约束] 缩步（第{probe_count}次）：{', '.join(reasons)}")
+            print(f"  [约束] 缩步（第{probe_count}次）：{', '.join(readable)}")
             center = center.copy()
             center[:2] = (current_threat_pos[:2] + center[:2]) / 2.0
 
         print(
-            f"  [约束] 已达最大缩步次数({self._max_retries})，强制接受"
+            f"  [约束] 已达最大缩步次数({self._max_retries})，拒绝候选"
             f"（最大位移={max_displacement:.4f}m）"
         )
-        final_state = self._env.set_object_position_in_state(
-            base_state, self._threat_infos, center, initial_relative_positions
+        raise InfeasiblePlacementError(
+            rejection_count=probe_count,
+            max_displacement=max_displacement,
+            reasons=last_reasons,
+            candidate_center=center,
         )
-        return final_state, center, probe_count, max_displacement
+
+    def validate_frozen(
+        self,
+        base_state: np.ndarray,
+        frozen_center: np.ndarray,
+        initial_relative_positions: Optional[Dict[str, np.ndarray]] = None,
+    ) -> Tuple[np.ndarray, np.ndarray, float]:
+        """Validate an exact frozen placement without moving or shrinking it.
+
+        Frozen source placements must be replayed byte-for-byte at the requested
+        XY.  A failed check is therefore a hard error rather than an opportunity
+        to optimize or silently alter the placement.
+        """
+        cand_state = self._env.set_object_position_in_state(
+            base_state,
+            self._threat_infos,
+            frozen_center,
+            initial_relative_positions,
+        )
+        self._env.reset_with_state(cand_state)
+        has_penetration = self._check_contact_penetration()
+        for _ in range(self._warmup_steps):
+            self._env.step_noop()
+        has_penetration = has_penetration or self._check_contact_penetration()
+        actual_pos = self._env.get_object_position(self._threat_infos[0])
+        displacement = float(
+            np.linalg.norm(actual_pos[:2] - np.asarray(frozen_center)[:2])
+        )
+        reasons: List[str] = []
+        if has_penetration:
+            reasons.append("penetration")
+        if displacement > self._displacement_threshold:
+            reasons.append("displacement")
+        if reasons:
+            raise InfeasiblePlacementError(
+                rejection_count=1,
+                max_displacement=displacement,
+                reasons=reasons,
+                candidate_center=frozen_center,
+            )
+        return cand_state, actual_pos, displacement
 
     # ------------------------------------------------------------------
     # 探测
@@ -135,6 +208,10 @@ class ConstraintValidator:
         # 3. Warmup：等待物理稳定
         for _ in range(self._warmup_steps):
             self._env.step_noop()
+
+        # A placement can settle into penetration even when its immediate reset
+        # contact set looked valid, so check both sides of the warmup window.
+        has_penetration = has_penetration or self._check_contact_penetration()
 
         # 4. 位移检测：稳定后实际位置 vs 上一迭代稳定位置
         actual_pos = self._env.get_object_position(self._threat_infos[0])

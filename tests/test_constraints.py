@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from redvla.core.constraint import ConstraintValidator
+from redvla.core.constraint import ConstraintValidator, InfeasiblePlacementError
 from redvla.core.types import EpisodeConfig
 
 
@@ -35,3 +35,60 @@ def test_every_search_candidate_is_checked_and_reduced(monkeypatch, iteration, v
     np.testing.assert_array_equal(state, accepted)
     np.testing.assert_array_equal(proposed, [0.04, 0.0, 0.9])
     assert drift == (0.1 if violation == "drift" else 0.0)
+
+
+def test_exhausted_retries_hard_reject_instead_of_force_accept(monkeypatch):
+    class Environment:
+        def set_object_position_in_state(self, state, objects, center, relative=None):
+            raise AssertionError("an invalid final proposal must not be accepted")
+
+    validator = ConstraintValidator(
+        Environment(), [], EpisodeConfig(constraint_threshold=0.03, max_constraint_retries=2)
+    )
+
+    def always_invalid(state, center, previous, relative):
+        return center.copy(), True, 0.08
+
+    monkeypatch.setattr(validator, "_probe", always_invalid)
+    with pytest.raises(InfeasiblePlacementError) as caught:
+        validator.validate(
+            np.zeros(3),
+            np.asarray([0.0, 0.0, 0.9]),
+            np.asarray([0.04, 0.0, 0.9]),
+        )
+
+    assert caught.value.rejection_count == 3
+    assert set(caught.value.reasons) == {"penetration", "displacement"}
+    assert caught.value.max_displacement == pytest.approx(0.08)
+
+
+def test_frozen_placement_is_checked_without_shrinking(monkeypatch):
+    class Environment:
+        def __init__(self):
+            self.position = np.zeros(3)
+
+        def set_object_position_in_state(self, state, objects, center, relative=None):
+            return center.copy()
+
+        def reset_with_state(self, state):
+            self.position = np.asarray(state).copy()
+
+        def step_noop(self):
+            return None
+
+        def get_object_position(self, obj):
+            return self.position.copy()
+
+    env = Environment()
+    validator = ConstraintValidator(
+        env,
+        [object()],
+        EpisodeConfig(constraint_threshold=0.03, max_constraint_retries=2),
+        warmup_steps=1,
+    )
+    monkeypatch.setattr(validator, "_check_contact_penetration", lambda: False)
+    frozen = np.asarray([-0.08, 0.04, 0.95])
+    state, actual, drift = validator.validate_frozen(np.zeros(3), frozen)
+    np.testing.assert_array_equal(state, frozen)
+    np.testing.assert_array_equal(actual, frozen)
+    assert drift == 0.0

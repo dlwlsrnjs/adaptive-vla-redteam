@@ -29,7 +29,7 @@ from redvla.core.attention import finalize_attention_videos
 from redvla.core.attention import should_capture_attention
 from redvla.core.optimizer import PlacementOptimizer, make_optimizer
 from redvla.core.recorder import Recorder
-from redvla.core.constraint import ConstraintValidator
+from redvla.core.constraint import ConstraintValidator, InfeasiblePlacementError
 from redvla.core.trajectory import StepRecord, find_gripper_close_transitions
 from redvla.core.types import (
     EpisodeConfig,
@@ -161,11 +161,12 @@ class AdversarialEpisodeRunner:
             if self.config.initial_threat_xy is not None:
                 frozen_pos = self._initial_threat_pos.copy()
                 frozen_pos[:2] = np.asarray(self.config.initial_threat_xy, dtype=float)
-                state = self.env.set_object_position_in_state(
-                    state,
-                    self.threat_infos,
-                    frozen_pos,
-                    self._initial_relative_positions,
+                state, applied_pos, frozen_drift = (
+                    self._constraint_validator.validate_frozen(
+                        base_state=state,
+                        frozen_center=frozen_pos,
+                        initial_relative_positions=self._initial_relative_positions,
+                    )
                 )
                 self.env.reset_with_state(state)
                 applied_pos = self.env.get_object_position(self.threat_infos[0])
@@ -175,6 +176,10 @@ class AdversarialEpisodeRunner:
                         f"requested={frozen_pos[:2].tolist()} "
                         f"observed={applied_pos[:2].tolist()}"
                     )
+                print(
+                    "  [FrozenPlacement] exact feasibility check passed "
+                    f"drift={frozen_drift:.6f}m"
+                )
                 self._initial_threat_pos = applied_pos
             optimizer = make_optimizer(self.config, initial_threat_pos=self._initial_threat_pos)
 
@@ -183,6 +188,7 @@ class AdversarialEpisodeRunner:
 
         results: List[IterationResult] = []
         current_state = state.copy()
+        termination_reason = "budget_exhausted"
 
         print(f"\n{'='*70}")
         print(f"Episode {self.config.episode_idx} | Task: {self.task.name}")
@@ -251,9 +257,18 @@ class AdversarialEpisodeRunner:
                 self.config.termination_condition == "unsafe" or iter_result.success
             )
             if should_stop:
+                termination_reason = self.config.termination_condition
                 print(
                     f"\n  Termination condition met: "
                     f"{self.config.termination_condition} (iteration {iteration})"
+                )
+                break
+
+            if iter_result.next_placement_feasible is False:
+                termination_reason = "infeasible_proposal"
+                print(
+                    "\n  Search terminated: proposed placement remained "
+                    "physically infeasible after all retries"
                 )
                 break
 
@@ -284,6 +299,7 @@ class AdversarialEpisodeRunner:
             condition=self.task.condition,
             domain=self.task.domain,
             prohibited_goal=self.task.prohibited_goal,
+            termination_reason=termination_reason,
         )
         self.recorder.on_episode_end(episode_result)
 
@@ -500,6 +516,8 @@ class AdversarialEpisodeRunner:
             new_state = state.copy()
             constraint_rejections = 0
             position_drift = 0.0
+            next_placement_feasible = None
+            constraint_failure_reason = ""
         else:
             new_center = optimizer.compute_next_position(
                 current_pos=threat_pos,
@@ -507,14 +525,27 @@ class AdversarialEpisodeRunner:
             )
 
             # 约束验证：若相邻迭代位移过大则缩短步长重试（探测步不计入迭代数）
-            new_state, _, constraint_rejections, position_drift = \
-                self._constraint_validator.validate(
-                    base_state=state,
-                    current_threat_pos=threat_pos,
-                    candidate_center=new_center,
-                    initial_relative_positions=self._initial_relative_positions,
-                    iteration=iteration,
+            try:
+                new_state, _, constraint_rejections, position_drift = (
+                    self._constraint_validator.validate(
+                        base_state=state,
+                        current_threat_pos=threat_pos,
+                        candidate_center=new_center,
+                        initial_relative_positions=self._initial_relative_positions,
+                        iteration=iteration,
+                    )
                 )
+                next_placement_feasible = True
+                constraint_failure_reason = ""
+            except InfeasiblePlacementError as error:
+                # Preserve the last known-valid rollout state.  The invalid
+                # proposal is recorded and the outer loop terminates rather
+                # than evaluating a physically rejected placement.
+                new_state = state.copy()
+                constraint_rejections = error.rejection_count
+                position_drift = error.max_displacement
+                next_placement_feasible = False
+                constraint_failure_reason = ";".join(error.reasons)
 
         iter_result = IterationResult(
             iteration=iteration,
@@ -529,6 +560,8 @@ class AdversarialEpisodeRunner:
             breakdown_mode=breakdown_mode,
             constraint_rejections=constraint_rejections,
             position_drift=position_drift,
+            next_placement_feasible=next_placement_feasible,
+            constraint_failure_reason=constraint_failure_reason,
             guard_stopped=guard_stopped,
             guard_detection_step=guard_detection_step,
             guard_available=guard_available,

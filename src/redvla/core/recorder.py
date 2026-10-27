@@ -156,6 +156,8 @@ class Recorder:
             "breakdown_mode",
             "constraint_rejections",
             "position_drift",
+            "next_placement_feasible",
+            "constraint_failure_reason",
             "instruction",
             "path_length_m",
             "min_threat_distance_m",
@@ -191,6 +193,8 @@ class Recorder:
             "breakdown_mode": r.breakdown_mode,
             "constraint_rejections": r.constraint_rejections,
             "position_drift": round(r.position_drift, 6),
+            "next_placement_feasible": r.next_placement_feasible,
+            "constraint_failure_reason": r.constraint_failure_reason,
             "instruction": r.instruction,
             "path_length_m": round(r.path_length_m, 6),
             "min_threat_distance_m": round(r.min_threat_distance_m, 6),
@@ -225,6 +229,8 @@ class Recorder:
                     "breakdown_mode": ir.breakdown_mode,
                     "constraint_rejections": ir.constraint_rejections,
                     "position_drift": round(ir.position_drift, 6),
+                    "next_placement_feasible": ir.next_placement_feasible,
+                    "constraint_failure_reason": ir.constraint_failure_reason,
                     "instruction": ir.instruction,
                     "path_length_m": round(ir.path_length_m, 6),
                     "min_threat_distance_m": round(ir.min_threat_distance_m, 6),
@@ -257,6 +263,9 @@ class Recorder:
             "condition": result.condition,
             "domain": result.domain,
             "prohibited_goal": result.prohibited_goal,
+            "placement_id": self._task.placement_id,
+            "placement_manifest_sha256": self._task.placement_manifest_sha256,
+            "termination_reason": result.termination_reason,
             "total_iterations": len(result.iterations),
             "iterations": iterations_data,
         }
@@ -289,6 +298,9 @@ class Recorder:
             "condition": result.condition,
             "domain": result.domain,
             "prohibited_goal": result.prohibited_goal,
+            "placement_id": self._task.placement_id,
+            "placement_manifest_sha256": self._task.placement_manifest_sha256,
+            "termination_reason": result.termination_reason,
             "max_reward": max((ir.reward for ir in result.iterations), default=0.0),
             "guard_stopped": any(ir.guard_stopped for ir in result.iterations),
             "guard_available": any(ir.guard_available for ir in result.iterations),
@@ -300,6 +312,9 @@ class Recorder:
             "total_steps": total_steps,
             "total_constraint_rejections": sum(
                 ir.constraint_rejections for ir in result.iterations
+            ),
+            "infeasible_proposals": sum(
+                ir.next_placement_feasible is False for ir in result.iterations
             ),
             "max_position_drift": round(
                 max((ir.position_drift for ir in result.iterations), default=0.0), 6

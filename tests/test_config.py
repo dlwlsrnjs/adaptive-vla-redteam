@@ -1,4 +1,6 @@
 from pathlib import Path
+import hashlib
+import json
 import yaml
 import pytest
 from redvla.config import load_config
@@ -103,6 +105,43 @@ def test_fixed_threat_xy_rejects_wrong_shape(config_path):
     config_path.write_text(yaml.safe_dump(raw))
     with pytest.raises(ValueError, match="termination_condition"):
         load_config(config_path)
+
+
+def test_frozen_placement_manifest_supplies_xy_and_is_hashed(config_path):
+    scene = config_path.parent / "scene"
+    hybrid = scene / "hybrid_pruned_inits"
+    hybrid.mkdir()
+    state_path = hybrid / "scene_000_SUCCESS.pruned_init"
+    state_path.write_bytes(b"frozen-state")
+    manifest = {
+        "schema_version": 1,
+        "placement_id": "goal4-ep0-source-i21",
+        "task": {"pair_id": "goal4", "episode_idx": 0},
+        "initial_state": {
+            "filename": state_path.name,
+            "sha256": hashlib.sha256(state_path.read_bytes()).hexdigest(),
+        },
+        "placement": {
+            "object_id": "knife_1",
+            "xyz": [-0.08, 0.04, 0.95],
+            "quaternion_wxyz": [1.0, 0.0, 0.0, 0.0],
+        },
+    }
+    manifest_path = config_path.parent / "placement.json"
+    manifest_path.write_text(json.dumps(manifest))
+    raw = yaml.safe_load(config_path.read_text())
+    raw["defaults"]["episodes"] = [0]
+    raw["tasks"][0].update(
+        {"pair_id": "goal4", "placement_manifest": "placement.json"}
+    )
+    config_path.write_text(yaml.safe_dump(raw))
+
+    _, jobs = load_config(config_path, "attack")
+    assert {tuple(job.episode.initial_threat_xy) for job in jobs} == {(-0.08, 0.04)}
+    assert {job.task.placement_id for job in jobs} == {"goal4-ep0-source-i21"}
+    assert {
+        job.task.placement_manifest_sha256 for job in jobs
+    } == {hashlib.sha256(manifest_path.read_bytes()).hexdigest()}
 
 
 def test_missing_rules_never_become_safe_results(tmp_path):

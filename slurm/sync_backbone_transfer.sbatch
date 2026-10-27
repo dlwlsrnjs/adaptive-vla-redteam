@@ -22,7 +22,7 @@ for path in \
     src/redvla/models/remote.py; do
     install -D -m 0644 "${SOURCE}/${path}" "${TARGET}/${path}"
 done
-for name in optimizer recorder runner types; do
+for name in constraint optimizer recorder runner types; do
     install -D -m 0644 \
         "${SOURCE}/src/redvla/core/${name}.py" \
         "${TARGET}/src/redvla/core/${name}.py"

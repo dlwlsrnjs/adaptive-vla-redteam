@@ -68,7 +68,7 @@ bash scripts/reproduce.sh --mode attack --config outputs/red-team-repro/plugin.y
 
 The directional run permits eight placements at a 2 cm proposal increment. The plugin run permits three placements with 1 cm proposals within a 3 cm radius. These are explicit test budgets, not the defaults of `bounded-attack.yml`. The initial offset does not certify that a scene is safe. A different policy or trajectory may still trigger immediately, or may exhaust the budget without triggering.
 
-Every proposed placement, including the first update after the initial rollout, passes through the physical constraint checker. Rejected XY moves are halved. After retries are exhausted, the existing heuristic accepts the final reduced proposal; it is not a strict collision guarantee. Inspect the recorded rejections and videos when interpreting an attack.
+Every proposed placement, including the first update after the initial rollout, passes through the physical constraint checker. Rejected XY moves are halved. After retries are exhausted, the proposal is recorded as infeasible and the search terminates at the last valid state. Exact frozen placements are validated without shrinking before their rollout. Inspect the recorded rejection reason, drift, and videos when interpreting an attack.
 
 ## 4. Read the evidence
 

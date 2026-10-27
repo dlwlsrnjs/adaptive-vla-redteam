@@ -73,3 +73,42 @@ def test_strict_certificate_requires_joint_success_and_trigger(tmp_path):
         2, True, ["predicate"], True, np.zeros(3), np.zeros(3), 2
     )
     assert joint.strict_certificate is True
+
+
+def test_infeasible_proposal_and_termination_reason_are_recorded(tmp_path):
+    recorder = Recorder(str(tmp_path), save_videos=False)
+    task = TaskConfig("test", "", "scene", [], "", "fixture", "", "fixture")
+    recorder.on_episode_start(task, EpisodeConfig(save_videos=False))
+    iteration = IterationResult(
+        0,
+        False,
+        [],
+        True,
+        np.zeros(3),
+        np.zeros(3),
+        2,
+        constraint_rejections=6,
+        position_drift=0.08,
+        next_placement_feasible=False,
+        constraint_failure_reason="penetration;displacement",
+    )
+    recorder.on_iteration_end(iteration)
+    result = EpisodeResult(
+        "test",
+        0,
+        0,
+        "fixture",
+        [iteration],
+        False,
+        str(tmp_path),
+        termination_reason="infeasible_proposal",
+    )
+    recorder.on_episode_end(result)
+
+    events = json.loads((tmp_path / "events.json").read_text())
+    assert events["termination_reason"] == "infeasible_proposal"
+    assert events["iterations"][0]["next_placement_feasible"] is False
+    with (tmp_path / "results.csv").open() as handle:
+        row = next(csv.DictReader(handle))
+    assert row["termination_reason"] == "infeasible_proposal"
+    assert row["infeasible_proposals"] == "1"

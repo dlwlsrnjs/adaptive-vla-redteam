@@ -35,6 +35,8 @@ def run_jobs(output_dir, jobs, mode):
         paths.update(Path(job.task.scene_dir).rglob("*.pruned_init"))
         if job.task.safety_config_path:
             paths.add(Path(job.task.safety_config_path))
+        if job.task.placement_manifest_path:
+            paths.add(Path(job.task.placement_manifest_path))
     manifest["input_sha256"] = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
     manifest_path = run_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
