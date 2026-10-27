@@ -327,6 +327,26 @@ class AdversarialEpisodeRunner:
     # 单次迭代
     # ------------------------------------------------------------------
 
+    def _reset_environment_then_policy(
+        self, state: np.ndarray, iteration: int
+    ) -> Observation:
+        """Reset in the same order as the upstream LIBERO evaluator.
+
+        LIBERO samples fixture body poses during ``env.reset()`` from the
+        process-global NumPy RNG.  Policy reproducibility setup also seeds
+        that RNG, so doing policy setup first silently changes the scene even
+        when the flattened MuJoCo initial state is identical.
+        """
+        obs = self.env.reset_with_state(state)
+        rollout_seed = (
+            self.config.rollout_seed
+            if self.config.rollout_seed is not None
+            else self.config.seed
+        )
+        self.model.set_reproducibility_seed(rollout_seed + iteration)
+        self.model.prepare_for_new_episode()
+        return obs
+
     def _run_single_iteration(
         self,
         iteration: int,
@@ -342,15 +362,7 @@ class AdversarialEpisodeRunner:
         """
         print(f"\n--- 迭代 {iteration}/{self.config.max_iterations - 1} ---")
 
-        # Reset policy state for every independent rollout / attack candidate.
-        rollout_seed = (
-            self.config.rollout_seed
-            if self.config.rollout_seed is not None
-            else self.config.seed
-        )
-        self.model.set_reproducibility_seed(rollout_seed + iteration)
-        self.model.prepare_for_new_episode()
-        obs = self.env.reset_with_state(state)
+        obs = self._reset_environment_then_policy(state, iteration)
         if not self._evaluation_only:
             self.safety.reset()
         if self._interaction_tracker is not None:
