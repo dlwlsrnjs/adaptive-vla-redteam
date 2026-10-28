@@ -60,9 +60,19 @@ def test_rollout_probe_records_body_name_mapping(tmp_path):
     body_pos = np.arange(9, dtype=np.float64).reshape(3, 3)
     qpos = np.arange(5, dtype=np.float64)
     body_names = ["world", "main_table", "wooden_cabinet_1"]
+    body_parentid = np.asarray([0, 0, 0], dtype=np.int64)
+    body_jntnum = np.asarray([0, 0, 0], dtype=np.int64)
 
     recorder.on_rollout_probe_observation(
-        0, image, wrist, state, body_pos, qpos, body_names
+        0,
+        image,
+        wrist,
+        state,
+        body_pos,
+        qpos,
+        body_names,
+        body_parentid,
+        body_jntnum,
     )
 
     with np.load(
@@ -71,6 +81,8 @@ def test_rollout_probe_records_body_name_mapping(tmp_path):
         assert np.array_equal(probe["body_pos"], body_pos)
         assert np.array_equal(probe["qpos"], qpos)
         assert probe["body_names"].tolist() == body_names
+        assert np.array_equal(probe["body_parentid"], body_parentid)
+        assert np.array_equal(probe["body_jntnum"], body_jntnum)
 
 
 def test_strict_certificate_requires_joint_success_and_trigger(tmp_path):

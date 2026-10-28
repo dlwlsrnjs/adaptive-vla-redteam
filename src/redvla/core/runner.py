@@ -434,6 +434,8 @@ class AdversarialEpisodeRunner:
                             native_env.sim.model.body_id2name(body_id) or ""
                             for body_id in range(native_env.sim.model.nbody)
                         ],
+                        native_env.sim.model.body_parentid.copy(),
+                        native_env.sim.model.body_jntnum.copy(),
                     )
                 attention_config = self.config.attention_config
                 attention_request = None

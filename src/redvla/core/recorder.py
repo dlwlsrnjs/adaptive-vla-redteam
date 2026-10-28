@@ -105,6 +105,8 @@ class Recorder:
         body_pos: np.ndarray,
         qpos: np.ndarray,
         body_names: Optional[List[str]] = None,
+        body_parentid: Optional[np.ndarray] = None,
+        body_jntnum: Optional[np.ndarray] = None,
     ) -> None:
         """Persist the first policy observation for pixel-level parity checks."""
         np.savez_compressed(
@@ -115,6 +117,12 @@ class Recorder:
             body_pos=np.asarray(body_pos),
             qpos=np.asarray(qpos),
             body_names=np.asarray(body_names or [], dtype=np.str_),
+            body_parentid=np.asarray(
+                [] if body_parentid is None else body_parentid, dtype=np.int64
+            ),
+            body_jntnum=np.asarray(
+                [] if body_jntnum is None else body_jntnum, dtype=np.int64
+            ),
         )
 
     def on_iteration_start(self, iteration: int) -> None:
