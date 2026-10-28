@@ -74,7 +74,10 @@ def audit(
         raise ValueError("C1 run-level placement artifact hash mismatch")
     if not copied_fixtures.is_file() or _sha256(copied_fixtures) != fixture_sha:
         raise ValueError("C1 run-level fixture artifact hash mismatch")
-    placements = json.loads(placements_path.read_text(encoding="utf-8"))["placements"]
+    placement_payload = json.loads(placements_path.read_text(encoding="utf-8"))
+    if placement_payload.get("fixtures_sha256") != fixture_sha:
+        raise ValueError("C1 placements were not validated on the audited fixtures")
+    placements = placement_payload["placements"]
     c0_successes = 0
     c1_successes = 0
     retained = 0

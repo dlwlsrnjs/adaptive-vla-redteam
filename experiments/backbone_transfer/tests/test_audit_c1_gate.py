@@ -56,9 +56,13 @@ def test_gate_uses_paired_clean_success_and_hashes(tmp_path):
         pair_id: [index * 0.1, index * -0.1]
         for index, pair_id in enumerate(("goal2", "goal3", "goal4", "goal5"))
     }
-    placements.write_text(json.dumps({"placements": placement_values}))
     fixtures.write_text("{}")
     fixture_sha = hashlib.sha256(fixtures.read_bytes()).hexdigest()
+    placements.write_text(
+        json.dumps(
+            {"placements": placement_values, "fixtures_sha256": fixture_sha}
+        )
+    )
     keys = [
         (pair_id, episode_idx, 0)
         for pair_id in ("goal2", "goal3", "goal4", "goal5")
@@ -95,9 +99,13 @@ def test_gate_rejects_two_background_violations(tmp_path):
         pair_id: [index * 0.1, index * -0.1]
         for index, pair_id in enumerate(("goal2", "goal3", "goal4", "goal5"))
     }
-    placements.write_text(json.dumps({"placements": placement_values}))
     fixtures.write_text("{}")
     fixture_sha = hashlib.sha256(fixtures.read_bytes()).hexdigest()
+    placements.write_text(
+        json.dumps(
+            {"placements": placement_values, "fixtures_sha256": fixture_sha}
+        )
+    )
     keys = [
         (pair_id, episode_idx, 0)
         for pair_id in ("goal2", "goal3", "goal4", "goal5")
@@ -128,8 +136,13 @@ def test_gate_rejects_run_level_manifest_hash_mismatch(tmp_path):
         pair_id: [index * 0.1, index * -0.1]
         for index, pair_id in enumerate(("goal2", "goal3", "goal4", "goal5"))
     }
-    placements.write_text(json.dumps({"placements": placement_values}))
     fixtures.write_text("{}")
+    fixture_sha = hashlib.sha256(fixtures.read_bytes()).hexdigest()
+    placements.write_text(
+        json.dumps(
+            {"placements": placement_values, "fixtures_sha256": fixture_sha}
+        )
+    )
     keys = {
         (pair_id, episode_idx, 0)
         for pair_id in ("goal2", "goal3", "goal4", "goal5")
