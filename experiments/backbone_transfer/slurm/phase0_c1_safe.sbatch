@@ -19,11 +19,11 @@ readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
 readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly BASE_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c1_safe.yml
-readonly WARMUP_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c1_safe_warmup.yml
 readonly PLACEMENTS=${PLACEMENTS:-${PROJECT}/experiments/backbone_transfer/configs/c1_frozen_placements.json}
 readonly FIXTURES=${FIXTURES:?Set FIXTURES to the C0-derived fixture replay manifest}
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-phase0-c1-safe-${SLURM_JOB_ID}
 readonly CONFIG=${OUTPUT}/phase0-c1-safe-resolved.yml
+readonly WARMUP_CONFIG=${OUTPUT}/phase0-c1-safe-warmup-resolved.yml
 readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c1-safe-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-c1-safe-server-${SLURM_JOB_ID}.out
 
@@ -46,9 +46,12 @@ cd "${PROJECT}"
 "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_c1_config.py \
     --base "${BASE_CONFIG}" --placements "${PLACEMENTS}" \
     --fixtures "${FIXTURES}" --output "${CONFIG}"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_model_warmup_config.py \
+    --base "${CONFIG}" --output "${WARMUP_CONFIG}"
 cp "${PLACEMENTS}" "${OUTPUT}/c1-frozen-placements.json"
 cp "${FIXTURES}" "${OUTPUT}/c0-fixture-replay-manifest.json"
-sha256sum "${BASE_CONFIG}" "${CONFIG}" "${PLACEMENTS}" "${FIXTURES}" \
+sha256sum "${BASE_CONFIG}" "${CONFIG}" "${WARMUP_CONFIG}" \
+    "${PLACEMENTS}" "${FIXTURES}" \
     >"${OUTPUT}/frozen-input-sha256.txt"
 server_pid=""
 cleanup() {

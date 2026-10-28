@@ -18,7 +18,7 @@ defaults:
   mode: 1
   direction: toward
   termination_condition: strict_certificate
-  constraint_threshold: 0.03
+  constraint_threshold: 0.05
   max_constraint_retries: 5
   episodes: [0]
   seeds: [0]

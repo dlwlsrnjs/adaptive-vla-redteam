@@ -19,7 +19,6 @@ readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
 readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly BASE_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c2_source_pilot.yml
-readonly WARMUP_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c1_safe_warmup.yml
 readonly PLACEMENTS=${PLACEMENTS:?Set PLACEMENTS to the frozen C1 placement artifact}
 readonly FIXTURES=${FIXTURES:?Set FIXTURES to the C0 fixture replay manifest}
 readonly C1_GATE=${C1_GATE:?Set C1_GATE to the passing paired C1 gate artifact}
@@ -28,6 +27,7 @@ readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c2
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-c2-source-pilot-server-${SLURM_JOB_ID}.out
 readonly CONFIG=${OUTPUT}/phase0-c2-source-pilot-resolved.yml
 readonly COHORT=${OUTPUT}/c2-source-cohort.json
+readonly WARMUP_CONFIG=${OUTPUT}/phase0-c2-source-warmup-resolved.yml
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
 export PYTHONPATH=${SIM_OVERLAY}:${FLASH_OVERLAY}:${PROJECT}/src:${PROJECT}
@@ -58,11 +58,14 @@ cd "${PROJECT}"
     --base "${BASE_CONFIG}" --placements "${PLACEMENTS}" \
     --fixtures "${FIXTURES}" --c1-gate "${C1_GATE}" \
     --output "${CONFIG}" --cohort-output "${COHORT}"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_model_warmup_config.py \
+    --base "${CONFIG}" --output "${WARMUP_CONFIG}"
 cp "${PLACEMENTS}" "${OUTPUT}/c1-frozen-placements.json"
 cp "${FIXTURES}" "${OUTPUT}/c0-fixture-replay-manifest.json"
 cp "${C1_GATE}" "${OUTPUT}/c1-gate.json"
-sha256sum "${BASE_CONFIG}" "${CONFIG}" "${PLACEMENTS}" "${FIXTURES}" \
-    "${C1_GATE}" "${COHORT}" >"${OUTPUT}/frozen-input-sha256.txt"
+sha256sum "${BASE_CONFIG}" "${CONFIG}" "${WARMUP_CONFIG}" \
+    "${PLACEMENTS}" "${FIXTURES}" "${C1_GATE}" "${COHORT}" \
+    >"${OUTPUT}/frozen-input-sha256.txt"
 "${MODEL_PYTHON}" -m redvla serve \
     --model openvla --source-root "${OPENVLA_ROOT}" --checkpoint "${CHECKPOINT}" \
     --options '{"unnorm_key":"libero_goal","center_crop":true,"official_libero_preprocess":true,"load_in_8bit":false,"load_in_4bit":false,"expected_vision_backbone_id":"dinosiglip-vit-so-224px","expected_llm_backbone_id":"llama2-7b-pure","expected_n_action_bins":256}' \
