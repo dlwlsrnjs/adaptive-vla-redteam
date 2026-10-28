@@ -23,6 +23,8 @@ def freeze(candidate_path: Path, physics_path: Path) -> dict:
         raise ValueError("C1 candidate selection must be attack-label-free")
     if physics.get("physics_uses_policy_or_attack_labels") is not False:
         raise ValueError("C1 physics validation must not use policy or attack labels")
+    if physics.get("schema_version") != 2:
+        raise ValueError("C1 physics validation must use settling-aware schema 2")
     if candidates.get("method") != physics.get("candidate_method"):
         raise ValueError("Candidate and physics methods differ")
 
@@ -56,10 +58,22 @@ def freeze(candidate_path: Path, physics_path: Path) -> dict:
             "minimum_clearance_m": float(selected["minimum_clearance_m"]),
             "p05_clearance_m": float(selected["p05_clearance_m"]),
             "physics_checks": len(selected["checks"]),
+            "max_placement_xy_displacement_m": max(
+                float(check["placement_xy_displacement_m"])
+                for check in selected["checks"]
+            ),
+            "max_stability_xy_drift_m": max(
+                float(check["stability_xy_drift_m"])
+                for check in selected["checks"]
+            ),
+            "max_stability_z_drift_m": max(
+                float(check["stability_z_drift_m"])
+                for check in selected["checks"]
+            ),
         }
 
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "status": "frozen_before_c1_policy_evaluation",
         "selection_uses_attack_labels": False,
         "selection_method": candidates["method"] + "_then_physics_validation",
@@ -67,6 +81,7 @@ def freeze(candidate_path: Path, physics_path: Path) -> dict:
         "candidate_manifest_sha256": _sha256(candidate_path),
         "physics_validation": str(physics_path.resolve()),
         "physics_validation_sha256": _sha256(physics_path),
+        "physics_thresholds": physics["thresholds"],
         "placements": placements,
         "selected_evidence": selected_evidence,
         "primary_gate_tasks": list(PRIMARY_TASKS),

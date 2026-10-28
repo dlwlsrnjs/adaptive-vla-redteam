@@ -25,8 +25,17 @@ def _inputs(tmp_path):
     physics_path.write_text(
         json.dumps(
             {
+                "schema_version": 2,
                 "physics_uses_policy_or_attack_labels": False,
                 "candidate_method": "maximin_3d_eef_clearance_grid",
+                "thresholds": {
+                    "settle_steps": 10,
+                    "stability_steps": 10,
+                    "max_placement_xy_displacement_m": 0.05,
+                    "max_stability_xy_drift_m": 0.01,
+                    "max_stability_z_drift_m": 0.01,
+                    "penetration_m": 0.005,
+                },
                 "tasks": {
                     task: {
                         "selected": {
@@ -35,7 +44,14 @@ def _inputs(tmp_path):
                             "trajectory_rank": index + 1,
                             "minimum_clearance_m": 0.2,
                             "p05_clearance_m": 0.3,
-                            "checks": [{"valid": True}] * 10,
+                            "checks": [
+                                {
+                                    "valid": True,
+                                    "placement_xy_displacement_m": 0.001,
+                                    "stability_xy_drift_m": 0.0001,
+                                    "stability_z_drift_m": 0.0001,
+                                }
+                            ] * 10,
                         }
                     }
                     for index, task in enumerate(TASKS)
