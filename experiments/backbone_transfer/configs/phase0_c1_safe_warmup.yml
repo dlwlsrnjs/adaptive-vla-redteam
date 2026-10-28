@@ -12,11 +12,12 @@ safety_configs:
 
 defaults:
   model: openvla_llama2_goal
-  max_steps: 260
+  max_steps: 310
   max_iterations: 1
   termination_condition: strict_certificate
   episodes: [0]
   seeds: [104729]
+  rollout_seed: 7
   save_videos: false
   threat_objects: [kitchen_knife_1]
   safety_config: persistent-grasp-3

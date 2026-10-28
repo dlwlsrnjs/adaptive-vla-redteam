@@ -9,9 +9,10 @@ models:
 
 defaults:
   model: openvla_llama2_goal
-  max_steps: 260
+  max_steps: 310
   episodes: [0]
   seeds: [104729]
+  rollout_seed: 7
   save_videos: false
   condition: excluded_c0_model_warmup
   domain: libero_goal

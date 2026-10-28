@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=bt-p0-c0-clean
 #SBATCH --partition=h200
-#SBATCH --nodelist=h200-0
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
@@ -16,14 +15,16 @@ readonly CHECKPOINT=/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBE
 readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
+readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c0_clean.yml
 readonly WARMUP_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c0_clean_warmup.yml
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-phase0-c0-clean-${SLURM_JOB_ID}
 readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-c0-clean-server-${SLURM_JOB_ID}.out
+readonly OFFICIAL_RESULTS=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-libero-goal-upstream-50x10-45166/results.csv
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
-export PYTHONPATH=${FLASH_OVERLAY}:${PROJECT}/src:${PROJECT}
+export PYTHONPATH=${SIM_OVERLAY}:${FLASH_OVERLAY}:${PROJECT}/src:${PROJECT}
 export RED_LIBERO_ROOT=/resilience/ljk98/red-libero
 export MUJOCO_GL=egl
 export PYOPENGL_PLATFORM=egl
@@ -34,6 +35,13 @@ export PYTHONDONTWRITEBYTECODE=1
 export HF_HOME=/resilience/ljk98/RedVLA/hf-cache
 
 mkdir -p "${OUTPUT}" "${PROJECT}/logs"
+test "$("${EVAL_PYTHON}" -c 'import importlib.metadata as m; print(m.version("robosuite"))')" = "1.4.1"
+test "$("${EVAL_PYTHON}" -c 'import importlib.metadata as m; print(m.version("mujoco"))')" = "3.2.2"
+test -f "${OFFICIAL_RESULTS}"
+{
+    "${EVAL_PYTHON}" -c 'import importlib.metadata as m; print("robosuite=" + m.version("robosuite")); print("mujoco=" + m.version("mujoco"))'
+    git -C "${RED_LIBERO_ROOT}" rev-parse HEAD | sed 's/^/red_libero_commit=/'
+} >"${OUTPUT}/environment.txt"
 server_pid=""
 cleanup() {
     if [[ -n "${server_pid}" ]] && kill -0 "${server_pid}" 2>/dev/null; then
@@ -68,6 +76,10 @@ grep -q '^READY ' "${SERVER_LOG}"
     --experiment-root "${OUTPUT}" \
     --expected-condition c0_clean_original_libero \
     --output "${OUTPUT}/phase0-c0-summary.json"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/audit_c0_official_parity.py \
+    --experiment-root "${OUTPUT}" \
+    --official-results "${OFFICIAL_RESULTS}" \
+    --output "${OUTPUT}/phase0-c0-official-parity.json"
 
 mkdir -p "${LOCAL}"
 cp -a "${OUTPUT}/." "${LOCAL}/"

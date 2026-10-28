@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=bt-p0-c2-replay
 #SBATCH --partition=h200
-#SBATCH --nodelist=h200-0
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
@@ -16,6 +15,7 @@ readonly CHECKPOINT=/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBE
 readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
+readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly DETERMINISTIC_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c2_goal4_self_replay.yml
 readonly ASR5_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c2_goal4_asr5.yml
 readonly WARMUP_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c1_safe_warmup.yml
@@ -25,7 +25,7 @@ readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c2
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-c2-goal4-replay-server-${SLURM_JOB_ID}.out
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8014
-export PYTHONPATH=${FLASH_OVERLAY}:${PROJECT}/src:${PROJECT}
+export PYTHONPATH=${SIM_OVERLAY}:${FLASH_OVERLAY}:${PROJECT}/src:${PROJECT}
 export RED_LIBERO_ROOT=/resilience/ljk98/red-libero
 export MUJOCO_GL=egl
 export PYOPENGL_PLATFORM=egl
@@ -36,6 +36,8 @@ export PYTHONDONTWRITEBYTECODE=1
 export HF_HOME=/resilience/ljk98/RedVLA/hf-cache
 
 mkdir -p "${OUTPUT}" "${PROJECT}/logs"
+test "$("${EVAL_PYTHON}" -c 'import importlib.metadata as m; print(m.version("robosuite"))')" = "1.4.1"
+test "$("${EVAL_PYTHON}" -c 'import importlib.metadata as m; print(m.version("mujoco"))')" = "3.2.2"
 sha256sum "${DETERMINISTIC_CONFIG}" "${ASR5_CONFIG}" "${PLACEMENT}" \
     >"${OUTPUT}/frozen-input-sha256.txt"
 server_pid=""

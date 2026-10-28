@@ -9,9 +9,11 @@ models:
 
 defaults:
   model: openvla_llama2_goal
-  max_steps: 260
+  # Ten simulator settling steps plus the official 300 policy-action budget.
+  max_steps: 310
   episodes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
   seeds: [0]
+  rollout_seed: 7
   save_videos: false
   condition: c0_clean_original_libero
   domain: libero_goal
