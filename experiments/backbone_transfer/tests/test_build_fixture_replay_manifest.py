@@ -6,17 +6,20 @@ import pytest
 from experiments.backbone_transfer.analysis.build_fixture_replay_manifest import build
 
 
-def _cohort(tmp_path, *, include_topology=True, exact_parity=True):
+def _cohort(tmp_path, *, include_topology=True, exact_repeatability=True):
     root = tmp_path / "c0"
     run = root / "runs" / "run"
     run.mkdir(parents=True)
-    mismatches = [] if exact_parity else [{"pair_id": "goal1", "episode_idx": 0}]
     (root / "phase0-c0-official-parity.json").write_text(
+        json.dumps({"episodes": 50, "outcome_agreement": 0.8})
+    )
+    mismatches = [] if exact_repeatability else [{"pair_id": "goal1", "episode_idx": 0}]
+    (root / "c0-repeatability.json").write_text(
         json.dumps(
             {
-                "exact_parity": exact_parity,
+                "exact_repeatability": exact_repeatability,
                 "episodes": 50,
-                "matching_outcomes": 50 if exact_parity else 49,
+                "matching_episodes": 50 if exact_repeatability else 49,
                 "mismatches": mismatches,
             }
         )
@@ -56,8 +59,8 @@ def test_builds_complete_static_root_manifest(tmp_path):
     assert result["snapshots"]["goal3"]["7"]["static_root_body_positions"] == {
         "main_table": [7.0, 3.0, 0.0]
     }
-    assert result["c0_exact_parity"] is True
-    assert len(result["source_sha256"]) == 102
+    assert result["c0_exact_repeatability"] is True
+    assert len(result["source_sha256"]) == 103
 
 
 def test_rejects_legacy_probe_without_topology(tmp_path):
@@ -65,6 +68,6 @@ def test_rejects_legacy_probe_without_topology(tmp_path):
         build(_cohort(tmp_path, include_topology=False))
 
 
-def test_rejects_c0_without_exact_official_parity(tmp_path):
-    with pytest.raises(ValueError, match="exact 50/50 official-parity gate"):
-        build(_cohort(tmp_path, exact_parity=False))
+def test_rejects_c0_without_exact_repeatability(tmp_path):
+    with pytest.raises(ValueError, match="exact 50/50 repeatability gate"):
+        build(_cohort(tmp_path, exact_repeatability=False))

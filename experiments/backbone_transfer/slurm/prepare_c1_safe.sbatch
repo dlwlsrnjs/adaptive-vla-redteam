@@ -31,6 +31,7 @@ export PYOPENGL_PLATFORM=egl
 export PYTHONDONTWRITEBYTECODE=1
 
 test -f "${C0_ROOT}/phase0-c0-official-parity.json"
+test -f "${C0_ROOT}/c0-repeatability.json"
 test "$("${PYTHON}" -c 'import importlib.metadata as m; print(m.version("robosuite"))')" = "1.4.1"
 test "$("${PYTHON}" -c 'import importlib.metadata as m; print(m.version("mujoco"))')" = "3.2.2"
 mkdir -p "${OUTPUT}" "${LOCAL}"
