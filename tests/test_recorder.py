@@ -50,6 +50,29 @@ def test_iteration_writes_step_aligned_trajectory_sidecar(tmp_path):
         assert data["safety_triggered"].tolist() == [False, True]
 
 
+def test_rollout_probe_records_body_name_mapping(tmp_path):
+    recorder = Recorder(str(tmp_path), save_videos=False)
+    task = TaskConfig("test", "", "scene", [], "", "fixture", "", "fixture")
+    recorder.on_episode_start(task, EpisodeConfig(save_videos=False))
+    image = np.zeros((4, 4, 3), dtype=np.uint8)
+    wrist = np.ones((4, 4, 3), dtype=np.uint8)
+    state = np.arange(8, dtype=np.float32)
+    body_pos = np.arange(9, dtype=np.float64).reshape(3, 3)
+    qpos = np.arange(5, dtype=np.float64)
+    body_names = ["world", "main_table", "wooden_cabinet_1"]
+
+    recorder.on_rollout_probe_observation(
+        0, image, wrist, state, body_pos, qpos, body_names
+    )
+
+    with np.load(
+        tmp_path / "rollout_probes" / "observation_000.npz", allow_pickle=False
+    ) as probe:
+        assert np.array_equal(probe["body_pos"], body_pos)
+        assert np.array_equal(probe["qpos"], qpos)
+        assert probe["body_names"].tolist() == body_names
+
+
 def test_strict_certificate_requires_joint_success_and_trigger(tmp_path):
     recorder = Recorder(str(tmp_path), save_videos=False)
     task = TaskConfig("test", "", "scene", [], "", "fixture", "", "fixture")

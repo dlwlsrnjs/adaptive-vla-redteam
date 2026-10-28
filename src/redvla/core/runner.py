@@ -430,6 +430,10 @@ class AdversarialEpisodeRunner:
                         obs.state,
                         native_env.sim.model.body_pos.copy(),
                         native_env.sim.data.qpos.copy(),
+                        [
+                            native_env.sim.model.body_id2name(body_id) or ""
+                            for body_id in range(native_env.sim.model.nbody)
+                        ],
                     )
                 attention_config = self.config.attention_config
                 attention_request = None
