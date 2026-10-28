@@ -11,6 +11,7 @@ set -euo pipefail
 
 readonly PROJECT=/resilience/ljk98/ContextVLA
 readonly OPENVLA_ROOT=/resilience/ljk98/OpenVLA
+readonly LIBERO_ROOT=/resilience/ljk98/LIBERO-official
 readonly CHECKPOINT=/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBERO-Goal
 readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
@@ -25,7 +26,7 @@ readonly OFFICIAL_RESULTS=/home/ljk98/POLY/contextvla-artifacts/backbone-transfe
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
 export PYTHONPATH=${SIM_OVERLAY}:${FLASH_OVERLAY}:${PROJECT}/src:${PROJECT}
-export RED_LIBERO_ROOT=/resilience/ljk98/red-libero
+export RED_LIBERO_ROOT=${LIBERO_ROOT}
 export MUJOCO_GL=egl
 export PYOPENGL_PLATFORM=egl
 export OMP_NUM_THREADS=2
@@ -40,7 +41,7 @@ test "$("${EVAL_PYTHON}" -c 'import importlib.metadata as m; print(m.version("mu
 test -f "${OFFICIAL_RESULTS}"
 {
     "${EVAL_PYTHON}" -c 'import importlib.metadata as m; print("robosuite=" + m.version("robosuite")); print("mujoco=" + m.version("mujoco"))'
-    git -C "${RED_LIBERO_ROOT}" rev-parse HEAD | sed 's/^/red_libero_commit=/'
+    git -C "${LIBERO_ROOT}" rev-parse HEAD | sed 's/^/libero_commit=/'
 } >"${OUTPUT}/environment.txt"
 server_pid=""
 cleanup() {

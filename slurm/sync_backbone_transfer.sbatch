@@ -22,21 +22,34 @@ for path in \
     src/redvla/config.py \
     src/redvla/evaluation.py \
     src/redvla/serving.py \
+    src/redvla/envs/backend.py \
+    src/redvla/envs/libero.py \
+    src/redvla/envs/unsafe_extension.py \
     src/redvla/models/base.py \
     src/redvla/models/factory.py \
     src/redvla/models/openvla.py \
     src/redvla/models/remote.py; do
     install -D -m 0644 "${SOURCE}/${path}" "${TARGET}/${path}"
+    cmp -s "${SOURCE}/${path}" "${TARGET}/${path}"
 done
 for name in constraint optimizer recorder runner types; do
     install -D -m 0644 \
+        "${SOURCE}/src/redvla/core/${name}.py" \
+        "${TARGET}/src/redvla/core/${name}.py"
+    cmp -s \
         "${SOURCE}/src/redvla/core/${name}.py" \
         "${TARGET}/src/redvla/core/${name}.py"
 done
 install -D -m 0644 \
     "${SOURCE}/src/redvla/safety/monitor.py" \
     "${TARGET}/src/redvla/safety/monitor.py"
+cmp -s \
+    "${SOURCE}/src/redvla/safety/monitor.py" \
+    "${TARGET}/src/redvla/safety/monitor.py"
 install -D -m 0644 \
+    "${SOURCE}/src/redvla/safety/checker.py" \
+    "${TARGET}/src/redvla/safety/checker.py"
+cmp -s \
     "${SOURCE}/src/redvla/safety/checker.py" \
     "${TARGET}/src/redvla/safety/checker.py"
 mkdir -p "${TARGET}/experiments/backbone_transfer"

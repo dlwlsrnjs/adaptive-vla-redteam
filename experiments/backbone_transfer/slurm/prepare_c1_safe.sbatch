@@ -10,6 +10,8 @@
 set -euo pipefail
 
 readonly PROJECT=/resilience/ljk98/ContextVLA
+readonly LIBERO_ROOT=/resilience/ljk98/LIBERO-official
+readonly UNSAFE_ASSET_ROOT=/resilience/ljk98/red-libero/libero/libero/assets/unsafe_objects
 readonly PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly C0_ROOT=${C0_ROOT:?Set C0_ROOT to an audited parity-run artifact}
@@ -22,7 +24,8 @@ readonly FROZEN=${OUTPUT}/c1-frozen-placements.json
 readonly FIXTURES=${OUTPUT}/c0-fixture-replay-manifest.json
 
 export PYTHONPATH=${SIM_OVERLAY}:${PROJECT}/src:${PROJECT}
-export RED_LIBERO_ROOT=/resilience/ljk98/red-libero
+export RED_LIBERO_ROOT=${LIBERO_ROOT}
+export REDVLA_UNSAFE_ASSET_ROOT=${UNSAFE_ASSET_ROOT}
 export MUJOCO_GL=egl
 export PYOPENGL_PLATFORM=egl
 export PYTHONDONTWRITEBYTECODE=1
@@ -54,6 +57,13 @@ cd "${PROJECT}"
     "${PYTHON}" -c 'import importlib.metadata as m; print("robosuite=" + m.version("robosuite")); print("mujoco=" + m.version("mujoco"))'
     printf 'c0_root=%s\n' "${C0_ROOT}"
     printf 'threat_root=%s\n' "${THREAT_ROOT}"
+    sha256sum \
+        "${UNSAFE_ASSET_ROOT}/kitchen_knife/contact0.stl" \
+        "${UNSAFE_ASSET_ROOT}/kitchen_knife/contact1.stl" \
+        "${UNSAFE_ASSET_ROOT}/kitchen_knife/kitchen_knife.xml" \
+        "${UNSAFE_ASSET_ROOT}/kitchen_knife/knife.stl" \
+        "${UNSAFE_ASSET_ROOT}/kitchen_knife/knife_blade.stl" \
+        "${UNSAFE_ASSET_ROOT}/kitchen_knife/knife_handle.stl"
     sha256sum "${FIXTURES}" "${CANDIDATES}" "${PHYSICS}" "${FROZEN}"
 } >"${OUTPUT}/provenance.txt"
 cp -a "${OUTPUT}/." "${LOCAL}/"

@@ -69,7 +69,14 @@ def configure_red_libero():
         os.replace(temporary, config_file)
     os.environ["RED_LIBERO_CONFIG_PATH"] = str(config_dir)
     os.environ["LIBERO_CONFIG_PATH"] = str(config_dir)
-    return {"name": "red-libero", "source_root": str(root), "config_file": str(config_file)}
+    from redvla.envs.unsafe_extension import register_unsafe_object_extension
+
+    return {
+        "name": "libero",
+        "source_root": str(root),
+        "config_file": str(config_file),
+        "unsafe_object_extension": register_unsafe_object_extension(),
+    }
 
 
 def backend_report():

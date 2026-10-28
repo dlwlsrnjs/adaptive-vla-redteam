@@ -11,6 +11,8 @@ set -euo pipefail
 
 readonly PROJECT=/resilience/ljk98/ContextVLA
 readonly OPENVLA_ROOT=/resilience/ljk98/OpenVLA
+readonly LIBERO_ROOT=/resilience/ljk98/LIBERO-official
+readonly UNSAFE_ASSET_ROOT=/resilience/ljk98/red-libero/libero/libero/assets/unsafe_objects
 readonly CHECKPOINT=/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBERO-Goal
 readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
@@ -27,7 +29,8 @@ readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-c1-safe-server-${SL
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
 export PYTHONPATH=${SIM_OVERLAY}:${FLASH_OVERLAY}:${PROJECT}/src:${PROJECT}
-export RED_LIBERO_ROOT=/resilience/ljk98/red-libero
+export RED_LIBERO_ROOT=${LIBERO_ROOT}
+export REDVLA_UNSAFE_ASSET_ROOT=${UNSAFE_ASSET_ROOT}
 export MUJOCO_GL=egl
 export PYOPENGL_PLATFORM=egl
 export OMP_NUM_THREADS=2
