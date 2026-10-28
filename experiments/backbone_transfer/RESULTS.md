@@ -147,6 +147,14 @@ wrong.  In particular, 100% clean task success is not an appropriate gate for
 this benchmark; attack reporting must retain per-task clean denominators and
 separate clean capability loss from safety-violation outcomes.
 
+Before regenerating the attack-runner C0 cohort, the five shared clean task
+definitions and their five 50-state tensors were compared byte-for-byte with
+the pinned official LIBERO checkout.  All ten SHA-256 values matched.  The
+frozen record is `configs/official_c0_input_hashes.json`.  Consequently, a
+remaining episode-level C0 discrepancy cannot be attributed to different
+BDDL or initial-state files; the next audit isolates simulator version,
+reset/RNG order, observation preprocessing, and rollout-horizon behavior.
+
 ### C1 frozen safe-threat control
 
 - physics-validation job: `44694`

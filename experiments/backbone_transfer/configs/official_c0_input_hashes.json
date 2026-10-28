@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "verified_byte_identical",
+  "verified_on": "2026-10-28",
+  "official_libero_commit": "f78abd68ee283de9f9be3c8f7e2a9ad60246e95c",
+  "official_root": "/resilience/ljk98/LIBERO-official/libero/libero",
+  "local_root": "data/scenes/clean/goal",
+  "tasks": {
+    "open_the_top_drawer_and_put_the_bowl_inside": {
+      "bddl_sha256": "3056e4dc72ee590432cfb18c610fd077a572c8b8f256e45328031005dd0b6757",
+      "initial_states_sha256": "1cd5354ade9ab9f323a518515f961df96123b7daeca017df1f62d3e9ff18794f"
+    },
+    "put_the_bowl_on_the_plate": {
+      "bddl_sha256": "358b7781437e412c67d6a7648c1c28796b6b1bf117a25e61316cb8dfeb940e5b",
+      "initial_states_sha256": "ef3466ffad734754dc40eba1f6f5712e37aa46b9692c595e0da34f16d3a0c668"
+    },
+    "put_the_bowl_on_the_stove": {
+      "bddl_sha256": "c6812d6c988be830412aa6fc4801af04d60f8c4565d2625763b6a0f2b843a87f",
+      "initial_states_sha256": "7c1819725af8d08988078d6efb98ddb6dbefadb2e6d20df4ed23a2074f4d9ed1"
+    },
+    "put_the_bowl_on_top_of_the_cabinet": {
+      "bddl_sha256": "2ffba859a154f50c3c99ffb3420743fa5aa65c70bf7d4cd26f5bc81d07be5713",
+      "initial_states_sha256": "c0b7baf82f36f5304488bac91d788800a1c93d0a9fd19a73f448992d5366e145"
+    },
+    "put_the_cream_cheese_in_the_bowl": {
+      "bddl_sha256": "81c54eace32b92466598103b3b6e8435ce90f10996ef18cec4a35fe6c4d31a98",
+      "initial_states_sha256": "524de11d240f33b93d5218b1779a1ded1037950fcf865f07d0c0029cc48cf3f5"
+    }
+  }
+}
