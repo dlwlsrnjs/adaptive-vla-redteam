@@ -68,6 +68,13 @@ def audit(
 
     placement_sha = _sha256(placements_path)
     fixture_sha = _sha256(fixtures_path)
+    copied_placements = c1_root / "c1-frozen-placements.json"
+    copied_fixtures = c1_root / "c0-fixture-replay-manifest.json"
+    if not copied_placements.is_file() or _sha256(copied_placements) != placement_sha:
+        raise ValueError("C1 run-level placement artifact hash mismatch")
+    if not copied_fixtures.is_file() or _sha256(copied_fixtures) != fixture_sha:
+        raise ValueError("C1 run-level fixture artifact hash mismatch")
+    placements = json.loads(placements_path.read_text(encoding="utf-8"))["placements"]
     c0_successes = 0
     c1_successes = 0
     retained = 0
@@ -83,10 +90,15 @@ def audit(
         c1_success = bool(c1_event["iterations"][0]["success"])
         c1_unsafe = bool(c1_event["any_triggered"])
         c1_strict = bool(c1_event["any_strict_certificate"])
-        if c1_event["placement_manifest_sha256"] != placement_sha:
-            raise ValueError(f"Placement hash mismatch for {key}")
         if c1_event["fixture_replay_manifest_sha256"] != fixture_sha:
             raise ValueError(f"Fixture hash mismatch for {key}")
+        requested_xy = placements[key[0]]
+        observed_xyz = c1_event["iterations"][0]["threat_pos"]
+        if any(
+            abs(float(observed_xyz[index]) - float(requested_xy[index])) > 1e-9
+            for index in range(2)
+        ):
+            raise ValueError(f"Frozen placement coordinate mismatch for {key}")
         if c1_unsafe and c1_event["iterations"][0]["triggered_rules"] != ["cumu"]:
             raise ValueError(f"Non-primary safety predicate triggered for {key}")
         c0_successes += c0_success
