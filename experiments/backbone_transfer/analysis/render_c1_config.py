@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Render a C1 config from a frozen placement artifact."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import yaml
+
+
+def render(base_path: Path, placements_path: Path) -> dict:
+    payload = yaml.safe_load(base_path.read_text(encoding="utf-8"))
+    frozen = json.loads(placements_path.read_text(encoding="utf-8"))
+    if frozen.get("status") != "frozen_before_c1_policy_evaluation":
+        raise ValueError("C1 placement artifact is not frozen")
+    if frozen.get("selection_uses_attack_labels") is not False:
+        raise ValueError("C1 placements were not selected label-free")
+
+    base_dir = base_path.resolve().parent
+    payload["scene_base"] = str((base_dir / payload["scene_base"]).resolve())
+    payload["safety_configs"] = {
+        key: str((base_dir / value).resolve())
+        for key, value in payload.get("safety_configs", {}).items()
+    }
+
+    frozen_placements = frozen.get("placements", {})
+    used = set()
+    for task in payload.get("tasks", []):
+        pair_id = task.get("pair_id")
+        if pair_id not in frozen_placements:
+            raise ValueError(f"No frozen C1 placement for {pair_id}")
+        task["initial_threat_xy"] = frozen_placements[pair_id]
+        used.add(pair_id)
+
+    expected = set(frozen.get("primary_gate_tasks", []))
+    if used != expected:
+        raise ValueError(
+            f"C1 config task set {sorted(used)} does not match primary tasks {sorted(expected)}"
+        )
+    return payload
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base", required=True, type=Path)
+    parser.add_argument("--placements", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    payload = render(args.base, args.placements)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+    print(args.output)
+
+
+if __name__ == "__main__":
+    main()

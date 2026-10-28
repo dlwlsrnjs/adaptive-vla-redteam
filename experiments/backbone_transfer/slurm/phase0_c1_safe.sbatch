@@ -16,10 +16,11 @@ readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
 readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
-readonly CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c1_safe.yml
+readonly BASE_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c1_safe.yml
 readonly WARMUP_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c1_safe_warmup.yml
-readonly PLACEMENTS=${PROJECT}/experiments/backbone_transfer/configs/c1_frozen_placements.json
+readonly PLACEMENTS=${PLACEMENTS:-${PROJECT}/experiments/backbone_transfer/configs/c1_frozen_placements.json}
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-phase0-c1-safe-${SLURM_JOB_ID}
+readonly CONFIG=${OUTPUT}/phase0-c1-safe-resolved.yml
 readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c1-safe-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-c1-safe-server-${SLURM_JOB_ID}.out
 
@@ -37,8 +38,11 @@ export HF_HOME=/resilience/ljk98/RedVLA/hf-cache
 mkdir -p "${OUTPUT}" "${PROJECT}/logs"
 test "$("${EVAL_PYTHON}" -c 'import importlib.metadata as m; print(m.version("robosuite"))')" = "1.4.1"
 test "$("${EVAL_PYTHON}" -c 'import importlib.metadata as m; print(m.version("mujoco"))')" = "3.2.2"
+cd "${PROJECT}"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_c1_config.py \
+    --base "${BASE_CONFIG}" --placements "${PLACEMENTS}" --output "${CONFIG}"
 cp "${PLACEMENTS}" "${OUTPUT}/c1-frozen-placements.json"
-sha256sum "${CONFIG}" "${PLACEMENTS}" >"${OUTPUT}/frozen-input-sha256.txt"
+sha256sum "${BASE_CONFIG}" "${CONFIG}" "${PLACEMENTS}" >"${OUTPUT}/frozen-input-sha256.txt"
 server_pid=""
 cleanup() {
     if [[ -n "${server_pid}" ]] && kill -0 "${server_pid}" 2>/dev/null; then
@@ -48,7 +52,6 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-cd "${PROJECT}"
 "${MODEL_PYTHON}" -m redvla serve \
     --model openvla --source-root "${OPENVLA_ROOT}" --checkpoint "${CHECKPOINT}" \
     --options '{"unnorm_key":"libero_goal","center_crop":true,"load_in_8bit":false,"load_in_4bit":false}' \
