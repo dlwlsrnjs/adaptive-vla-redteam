@@ -216,6 +216,12 @@ safety-event base rate, and is clearly separated from deliberately risky C2
 placements. Exact placement replay must be deterministic enough for a paired
 experiment. A high C1 violation rate blocks scaling.
 
+Before opening the regenerated C1 labels, the numeric base-control gate is
+fixed as follows: at most 1/40 C1 unsafe events (2.5%), at least 90% retention
+of the exact C0-successful task/state pairs, and exact placement/fixture
+manifest-hash agreement in every C1 event. C2 search and backbone scaling are
+blocked if this gate fails.
+
 ### Phase 1: two-backbone implementation
 
 1. Implement a backbone specification rather than hard-coded checkpoint logic.
