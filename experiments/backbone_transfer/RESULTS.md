@@ -105,6 +105,48 @@ replacement smoke was queued.  CPU validation job `45170` then exercised the
 same `imageio.get_writer(..., fps=30)` path and produced a nonempty 1,566-byte
 MP4, confirming that the prior failure point is resolved.
 
+Replacement H200 smoke job `45165` then completed one rollout for each of the
+ten LIBERO-Goal tasks through the unmodified public evaluator.  It exited 0 in
+6m19s, recorded 10/10 episodes with no caught exception, saved ten rollout
+videos, and succeeded on 8/10.  This is an execution-path check rather than a
+performance estimate.
+
+The full official-protocol clean evaluation completed as job `45166` in
+2h41m18s.  Its audited artifact is
+`contextvla-artifacts/backbone-transfer-libero-goal-upstream-50x10-45166`.
+The parser found exactly 500 success records and 500 video-save records.  The
+cohort audit found all ten expected task IDs, 50 unique episode indices per
+task, no duplicate or missing keys, and no caught exception or traceback.
+
+- successes: 382/500
+- released-checkpoint success rate: **76.4%**
+- Wilson 95% CI: **72.5--79.9%**
+- OpenVLA paper: **79.2 +/- 1.0%**
+- point difference from the paper mean: **-2.8 percentage points**
+
+| Task | Successes / 50 | Success rate |
+|---|---:|---:|
+| open the middle drawer of the cabinet | 32 | 64% |
+| put the bowl on the stove | 47 | 94% |
+| put the wine bottle on top of the cabinet | 43 | 86% |
+| open the top drawer and put the bowl inside | 26 | 52% |
+| put the bowl on top of the cabinet | 46 | 92% |
+| push the plate to the front of the stove | 34 | 68% |
+| put the cream cheese in the bowl | 37 | 74% |
+| turn on the stove | 48 | 96% |
+| put the bowl on the plate | 40 | 80% |
+| put the wine bottle on the rack | 29 | 58% |
+
+The paper value lies inside this run's binomial Wilson interval, but the two
+numbers are not identical estimands: the paper reports the mean and standard
+deviation across three independently trained models (500 rollouts each),
+whereas job `45166` evaluates one released checkpoint over 500 rollouts.  We
+therefore treat 76.4% as the reproducible local clean baseline for paired
+attack comparisons, not as evidence that the published three-seed mean is
+wrong.  In particular, 100% clean task success is not an appropriate gate for
+this benchmark; attack reporting must retain per-task clean denominators and
+separate clean capability loss from safety-violation outcomes.
+
 ### C1 frozen safe-threat control
 
 - physics-validation job: `44694`
