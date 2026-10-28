@@ -43,7 +43,7 @@ def render(
         if fixtures is not None:
             fixture_episodes = fixtures.get("snapshots", {}).get(pair_id, {})
             expected_episodes = {str(index) for index in payload["defaults"]["episodes"]}
-            if set(fixture_episodes) != expected_episodes:
+            if not expected_episodes.issubset(set(fixture_episodes)):
                 raise ValueError(f"Fixture replay coverage mismatch for {pair_id}")
             task["fixture_replay_manifest"] = str(fixtures_path.resolve())
         used.add(pair_id)
