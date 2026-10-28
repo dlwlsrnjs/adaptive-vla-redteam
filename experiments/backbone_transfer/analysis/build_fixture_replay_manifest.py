@@ -56,6 +56,18 @@ def _static_root_positions(probe_path: Path) -> dict[str, list[float]]:
 
 
 def build(c0_root: Path) -> dict:
+    parity_path = c0_root / "phase0-c0-official-parity.json"
+    if not parity_path.is_file():
+        raise ValueError(f"Missing C0 official-parity audit: {parity_path}")
+    parity = json.loads(parity_path.read_text(encoding="utf-8"))
+    if (
+        parity.get("exact_parity") is not True
+        or parity.get("episodes") != 50
+        or parity.get("matching_outcomes") != 50
+        or parity.get("mismatches") != []
+    ):
+        raise ValueError("C0 did not pass the exact 50/50 official-parity gate")
+
     run = _single_run(c0_root)
     run_manifest_path = run / "manifest.json"
     run_manifest = json.loads(run_manifest_path.read_text(encoding="utf-8"))
@@ -63,7 +75,10 @@ def build(c0_root: Path) -> dict:
         raise ValueError("C0 run manifest is not complete")
 
     snapshots: dict[str, dict[str, dict]] = {pair: {} for pair in EXPECTED_PAIRS}
-    source_hashes = {str(run_manifest_path): _sha256(run_manifest_path)}
+    source_hashes = {
+        str(parity_path): _sha256(parity_path),
+        str(run_manifest_path): _sha256(run_manifest_path),
+    }
     for episode_dir in sorted(path for path in run.iterdir() if path.is_dir()):
         event_path = episode_dir / "events.json"
         probe_path = episode_dir / "rollout_probes" / "observation_000.npz"
@@ -99,6 +114,8 @@ def build(c0_root: Path) -> dict:
         "selection_uses_attack_labels": False,
         "body_selection_rule": "body_id>0 AND parent_id==0 AND joint_count==0",
         "c0_root": str(c0_root.resolve()),
+        "c0_official_parity_sha256": _sha256(parity_path),
+        "c0_exact_parity": True,
         "c0_run_manifest_sha256": _sha256(run_manifest_path),
         "snapshots": snapshots,
         "source_sha256": dict(sorted(source_hashes.items())),
