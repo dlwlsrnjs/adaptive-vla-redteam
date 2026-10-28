@@ -46,7 +46,11 @@ def _read_single_csv(path: Path) -> dict[str, str]:
         rows = list(csv.DictReader(handle))
     if len(rows) != 1:
         raise ValueError(f"Expected one result row in {path}, found {len(rows)}")
-    return rows[0]
+    row = rows[0]
+    # Run directories are intentionally job-specific and are provenance, not
+    # rollout behavior.  Every other recorded result field must match.
+    row.pop("output_dir", None)
+    return row
 
 
 def _index(run: Path) -> dict[tuple[str, int], dict]:
