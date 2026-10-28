@@ -27,6 +27,7 @@ def _inputs(tmp_path):
             {
                 "schema_version": 2,
                 "physics_uses_policy_or_attack_labels": False,
+                "fixtures_sha256": "fixture-hash",
                 "candidate_method": "maximin_3d_eef_clearance_grid",
                 "thresholds": {
                     "settle_steps": 10,

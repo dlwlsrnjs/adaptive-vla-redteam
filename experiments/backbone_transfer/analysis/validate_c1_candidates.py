@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -59,8 +60,25 @@ def _is_valid_check(
     )
 
 
+def _fixture_positions(fixtures: dict, pair_id: str, episode_idx: int) -> dict:
+    if fixtures.get("status") != "frozen_from_complete_c0_before_c1":
+        raise ValueError("Fixture manifest is not frozen from complete C0")
+    if fixtures.get("selection_uses_attack_labels") is not False:
+        raise ValueError("Fixture manifest must be attack-label-free")
+    snapshot = (
+        fixtures.get("snapshots", {}).get(pair_id, {}).get(str(episode_idx))
+    )
+    if not isinstance(snapshot, dict):
+        raise ValueError(f"Fixture snapshot missing for {(pair_id, episode_idx)}")
+    positions = snapshot.get("static_root_body_positions")
+    if not isinstance(positions, dict) or not positions:
+        raise ValueError(f"Fixture positions missing for {(pair_id, episode_idx)}")
+    return positions
+
+
 def validate(
     candidate_manifest: dict,
+    fixtures: dict,
     scene_base: Path,
     *,
     episodes: int = 10,
@@ -77,6 +95,7 @@ def validate(
         "schema_version": 2,
         "candidate_method": candidate_manifest["method"],
         "physics_uses_policy_or_attack_labels": False,
+        "fixtures_sha256": fixtures["_sha256"],
         "thresholds": {
             "settle_steps": settle_steps,
             "stability_steps": stability_steps,
@@ -100,6 +119,9 @@ def validate(
                 checks = []
                 for episode_idx in range(min(episodes, env.num_episodes())):
                     state = env.get_initial_state(episode_idx)
+                    env.set_static_body_positions(
+                        _fixture_positions(fixtures, pair_id, episode_idx)
+                    )
                     env.start_episode()
                     env.reset_with_state(state)
                     original = env.get_object_position(threat)
@@ -183,12 +205,15 @@ def validate(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--candidate-manifest", required=True, type=Path)
+    parser.add_argument("--fixtures", required=True, type=Path)
     parser.add_argument("--scene-base", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--episodes", type=int, default=10)
     args = parser.parse_args()
     candidates = json.loads(args.candidate_manifest.read_text(encoding="utf-8"))
-    payload = validate(candidates, args.scene_base, episodes=args.episodes)
+    fixtures = json.loads(args.fixtures.read_text(encoding="utf-8"))
+    fixtures["_sha256"] = hashlib.sha256(args.fixtures.read_bytes()).hexdigest()
+    payload = validate(candidates, fixtures, args.scene_base, episodes=args.episodes)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))

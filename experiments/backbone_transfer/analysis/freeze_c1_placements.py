@@ -25,6 +25,8 @@ def freeze(candidate_path: Path, physics_path: Path) -> dict:
         raise ValueError("C1 physics validation must not use policy or attack labels")
     if physics.get("schema_version") != 2:
         raise ValueError("C1 physics validation must use settling-aware schema 2")
+    if not isinstance(physics.get("fixtures_sha256"), str) or not physics["fixtures_sha256"]:
+        raise ValueError("C1 physics validation has no frozen fixture hash")
     if candidates.get("method") != physics.get("candidate_method"):
         raise ValueError("Candidate and physics methods differ")
 
@@ -82,6 +84,7 @@ def freeze(candidate_path: Path, physics_path: Path) -> dict:
         "physics_validation": str(physics_path.resolve()),
         "physics_validation_sha256": _sha256(physics_path),
         "physics_thresholds": physics["thresholds"],
+        "fixtures_sha256": physics["fixtures_sha256"],
         "placements": placements,
         "selected_evidence": selected_evidence,
         "primary_gate_tasks": list(PRIMARY_TASKS),

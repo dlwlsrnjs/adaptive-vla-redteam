@@ -43,10 +43,11 @@ cd "${PROJECT}"
 "${PYTHON}" experiments/backbone_transfer/analysis/select_c1_candidates.py \
     --c0-root "${C0_ROOT}" \
     --threat-root "${THREAT_ROOT}" \
-    --top-k 8 \
+    --top-k 32 \
     --output "${CANDIDATES}"
 "${PYTHON}" experiments/backbone_transfer/analysis/validate_c1_candidates.py \
     --candidate-manifest "${CANDIDATES}" \
+    --fixtures "${FIXTURES}" \
     --scene-base data/scenes/state-dim/goal \
     --episodes 10 \
     --output "${PHYSICS}"
