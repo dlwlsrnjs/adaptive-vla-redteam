@@ -71,6 +71,7 @@ def validate(
                 checks = []
                 for episode_idx in range(min(episodes, env.num_episodes())):
                     state = env.get_initial_state(episode_idx)
+                    env.start_episode()
                     env.reset_with_state(state)
                     original = env.get_object_position(threat)
                     center = original.copy()

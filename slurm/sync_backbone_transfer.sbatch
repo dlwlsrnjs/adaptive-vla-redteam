@@ -24,6 +24,7 @@ for path in \
     src/redvla/serving.py \
     src/redvla/envs/backend.py \
     src/redvla/envs/libero.py \
+    src/redvla/envs/official_compat.py \
     src/redvla/envs/unsafe_extension.py \
     src/redvla/models/base.py \
     src/redvla/models/factory.py \

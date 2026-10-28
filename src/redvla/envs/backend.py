@@ -70,11 +70,13 @@ def configure_red_libero():
     os.environ["RED_LIBERO_CONFIG_PATH"] = str(config_dir)
     os.environ["LIBERO_CONFIG_PATH"] = str(config_dir)
     from redvla.envs.unsafe_extension import register_unsafe_object_extension
+    from redvla.envs.official_compat import install_offscreen_wrapper_compatibility
 
     return {
         "name": "libero",
         "source_root": str(root),
         "config_file": str(config_file),
+        "official_wrapper_compatibility": install_offscreen_wrapper_compatibility(),
         "unsafe_object_extension": register_unsafe_object_extension(),
     }
 
