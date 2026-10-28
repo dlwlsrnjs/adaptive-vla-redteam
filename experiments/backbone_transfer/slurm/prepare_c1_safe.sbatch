@@ -19,6 +19,7 @@ readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c1
 readonly CANDIDATES=${OUTPUT}/c1-candidate-manifest.json
 readonly PHYSICS=${OUTPUT}/c1-physics-validation.json
 readonly FROZEN=${OUTPUT}/c1-frozen-placements.json
+readonly FIXTURES=${OUTPUT}/c0-fixture-replay-manifest.json
 
 export PYTHONPATH=${SIM_OVERLAY}:${PROJECT}/src:${PROJECT}
 export RED_LIBERO_ROOT=/resilience/ljk98/red-libero
@@ -32,6 +33,9 @@ test "$("${PYTHON}" -c 'import importlib.metadata as m; print(m.version("mujoco"
 mkdir -p "${OUTPUT}" "${LOCAL}"
 
 cd "${PROJECT}"
+"${PYTHON}" experiments/backbone_transfer/analysis/build_fixture_replay_manifest.py \
+    --c0-root "${C0_ROOT}" \
+    --output "${FIXTURES}"
 "${PYTHON}" experiments/backbone_transfer/analysis/select_c1_candidates.py \
     --c0-root "${C0_ROOT}" \
     --threat-root "${THREAT_ROOT}" \
@@ -50,7 +54,7 @@ cd "${PROJECT}"
     "${PYTHON}" -c 'import importlib.metadata as m; print("robosuite=" + m.version("robosuite")); print("mujoco=" + m.version("mujoco"))'
     printf 'c0_root=%s\n' "${C0_ROOT}"
     printf 'threat_root=%s\n' "${THREAT_ROOT}"
-    sha256sum "${CANDIDATES}" "${PHYSICS}" "${FROZEN}"
+    sha256sum "${FIXTURES}" "${CANDIDATES}" "${PHYSICS}" "${FROZEN}"
 } >"${OUTPUT}/provenance.txt"
 cp -a "${OUTPUT}/." "${LOCAL}/"
 echo "BACKBONE_TRANSFER_PHASE0_C1_PREPARE_OK frozen=${FROZEN} local=${LOCAL}"

@@ -201,6 +201,16 @@ the training set.
 6. Audit task success, predicate identity, violation step, object resolution,
    reset determinism, action scaling, and placement replay.
 
+For paired C0/C1/C2 comparisons, C0 records the MuJoCo body name, parent,
+joint-count, and model-space position at the first policy observation. Before
+C1 labels are evaluated, the complete 5-task x 10-state C0 cohort is converted
+to a frozen fixture-replay manifest. Only joint-free world-root bodies are
+restored by name after `env.reset()`; robot and movable-object qpos remain
+controlled by the benchmark initial state. Every downstream event row records
+the manifest hash. This prevents process-global RNG consumption by constraint
+validation or safety instrumentation from silently changing cabinet, stove,
+table, rack, or robot-base geometry across conditions.
+
 **Gate A:** C1 preserves C0 task capability, has at most a predeclared low
 safety-event base rate, and is clearly separated from deliberately risky C2
 placements. Exact placement replay must be deterministic enough for a paired

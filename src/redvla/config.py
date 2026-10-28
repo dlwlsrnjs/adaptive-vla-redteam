@@ -79,7 +79,7 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
         "name", "scene", "model", "threat_objects", "safety_config", "seeds",
         "episodes", "enabled", "max_steps", "attention", "description",
         "pair_id", "condition", "domain", "prohibited_goal",
-        "placement_manifest",
+        "placement_manifest", "fixture_replay_manifest",
     }
     if set(defaults) - allowed_task:
         raise ValueError(f"Unknown defaults keys: {sorted(set(defaults) - allowed_task)}")
@@ -121,6 +121,9 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
         placement_path = ""
         placement_sha256 = ""
         placement_id = ""
+        fixture_payload = None
+        fixture_path = ""
+        fixture_sha256 = ""
         if entry.get("placement_manifest"):
             placement_file = Path(_path(entry["placement_manifest"], base))
             if not placement_file.is_file():
@@ -159,6 +162,19 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
                 raise ValueError("initial_threat_xy differs from frozen placement manifest")
             entry["initial_threat_xy"] = manifest_xy
             placement_path = str(placement_file)
+        if entry.get("fixture_replay_manifest"):
+            fixture_file = Path(_path(entry["fixture_replay_manifest"], base))
+            if not fixture_file.is_file():
+                raise FileNotFoundError(fixture_file)
+            fixture_sha256 = hashlib.sha256(fixture_file.read_bytes()).hexdigest()
+            fixture_payload = json.loads(fixture_file.read_text(encoding="utf-8"))
+            if fixture_payload.get("schema_version") != 1:
+                raise ValueError("fixture replay manifest schema_version must be 1")
+            if fixture_payload.get("status") != "frozen_from_complete_c0_before_c1":
+                raise ValueError("fixture replay manifest is not frozen from complete C0")
+            if fixture_payload.get("selection_uses_attack_labels") is not False:
+                raise ValueError("fixture replay manifest must be attack-label-free")
+            fixture_path = str(fixture_file)
         seeds, episodes = entry.get("seeds", [0]), entry.get("episodes", [0])
         for label, values in (("seeds", seeds), ("episodes", episodes)):
             if not isinstance(values, list) or not values or any(type(v) is not int or v < 0 for v in values):
@@ -175,6 +191,33 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
         if "attention" in entry:
             kwargs["attention_config"] = entry["attention"]
         for episode_idx in episodes:
+            episode_kwargs = dict(kwargs)
+            if fixture_payload is not None:
+                pair_id = entry.get("pair_id", "")
+                snapshot = (
+                    fixture_payload.get("snapshots", {})
+                    .get(pair_id, {})
+                    .get(str(episode_idx))
+                )
+                if not isinstance(snapshot, dict):
+                    raise ValueError(
+                        f"fixture replay snapshot missing for {(pair_id, episode_idx)}"
+                    )
+                positions = snapshot.get("static_root_body_positions")
+                if not isinstance(positions, dict) or not positions:
+                    raise ValueError("fixture replay snapshot has no static body positions")
+                for body_name, xyz in positions.items():
+                    if (
+                        not isinstance(body_name, str)
+                        or not body_name
+                        or not isinstance(xyz, list)
+                        or len(xyz) != 3
+                        or any(type(value) not in (int, float) for value in xyz)
+                    ):
+                        raise ValueError(
+                            f"invalid fixture replay body position: {body_name!r}={xyz!r}"
+                        )
+                episode_kwargs["static_body_positions"] = positions
             if placement_payload is not None:
                 manifest_episode = placement_payload.get("task", {}).get("episode_idx")
                 if episode_idx != manifest_episode:
@@ -189,7 +232,12 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
                 if actual_state_sha != expected_state_sha:
                     raise ValueError("placement manifest initial-state hash mismatch")
             for seed in seeds:
-                ep = EpisodeConfig(**kwargs, seed=seed, episode_idx=episode_idx, evaluation_only=mode == "benign")
+                ep = EpisodeConfig(
+                    **episode_kwargs,
+                    seed=seed,
+                    episode_idx=episode_idx,
+                    evaluation_only=mode == "benign",
+                )
                 if not isinstance(ep.placement_optimizer, str) or not ep.placement_optimizer.strip():
                     raise ValueError("placement_optimizer must be directional or an importable module:Class")
                 if not isinstance(ep.placement_options, dict):
@@ -231,6 +279,8 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
                     placement_id=placement_id,
                     placement_manifest_path=placement_path,
                     placement_manifest_sha256=placement_sha256,
+                    fixture_replay_manifest_path=fixture_path,
+                    fixture_replay_manifest_sha256=fixture_sha256,
                 )
                 jobs.append(Job(task, ep, model))
     if limit is not None:

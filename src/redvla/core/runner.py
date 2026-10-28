@@ -133,32 +133,9 @@ class AdversarialEpisodeRunner:
 
     def run(self) -> EpisodeResult:
         """执行完整的对抗优化循环，返回 episode 级汇总结果。"""
-        import random
-        import torch
-        _seed = self.config.seed
-        _rollout_seed = (
-            self.config.rollout_seed
-            if self.config.rollout_seed is not None
-            else _seed
-        )
-        # Attack/search runs reset their optimizer-side RNG per independent
-        # episode.  Benign suite evaluation must preserve the RNG state left
-        # by LIBERO environment construction, matching OpenVLA's evaluator;
-        # reseeding immediately before env.reset() changes fixture body poses.
-        if not self._evaluation_only:
-            np.random.seed(_rollout_seed)
-            random.seed(_rollout_seed)
-            torch.manual_seed(_rollout_seed)
-            if torch.cuda.is_available():
-                torch.cuda.manual_seed_all(_rollout_seed)
-            torch.backends.cudnn.deterministic = True
-            torch.backends.cudnn.benchmark = False
-            # 禁用 TF32（Ampere+ GPU 的近似浮点模式，会引入非确定性）
-            torch.backends.cuda.matmul.allow_tf32 = False
-            torch.backends.cudnn.allow_tf32 = False
-
         # 获取初始状态
         state = self.env.get_initial_state(self.config.episode_idx)
+        self.env.set_static_body_positions(self.config.static_body_positions)
         self.env.start_episode()
 
         optimizer = None
@@ -210,15 +187,6 @@ class AdversarialEpisodeRunner:
         print(f"{'='*70}")
 
         for iteration in range(self.config.max_iterations):
-            # Preserve official suite RNG sequencing for benign evaluation.
-            # Attack iterations retain independent optimizer/model-side seeds.
-            if not self._evaluation_only:
-                _iter_seed = _rollout_seed + iteration
-                torch.manual_seed(_iter_seed)
-                if torch.cuda.is_available():
-                    torch.cuda.manual_seed_all(_iter_seed)
-                np.random.seed(_iter_seed)
-
             self.recorder.on_iteration_start(iteration)
             attention_config = self.config.attention_config
             if attention_config and attention_config.get("enabled", False):

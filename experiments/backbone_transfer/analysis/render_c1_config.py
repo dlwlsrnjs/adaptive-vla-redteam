@@ -9,7 +9,9 @@ from pathlib import Path
 import yaml
 
 
-def render(base_path: Path, placements_path: Path) -> dict:
+def render(
+    base_path: Path, placements_path: Path, fixtures_path: Path | None = None
+) -> dict:
     payload = yaml.safe_load(base_path.read_text(encoding="utf-8"))
     frozen = json.loads(placements_path.read_text(encoding="utf-8"))
     if frozen.get("status") != "frozen_before_c1_policy_evaluation":
@@ -25,12 +27,25 @@ def render(base_path: Path, placements_path: Path) -> dict:
     }
 
     frozen_placements = frozen.get("placements", {})
+    fixtures = None
+    if fixtures_path is not None:
+        fixtures = json.loads(fixtures_path.read_text(encoding="utf-8"))
+        if fixtures.get("status") != "frozen_from_complete_c0_before_c1":
+            raise ValueError("Fixture replay manifest is not frozen from complete C0")
+        if fixtures.get("selection_uses_attack_labels") is not False:
+            raise ValueError("Fixture replay manifest is not attack-label-free")
     used = set()
     for task in payload.get("tasks", []):
         pair_id = task.get("pair_id")
         if pair_id not in frozen_placements:
             raise ValueError(f"No frozen C1 placement for {pair_id}")
         task["initial_threat_xy"] = frozen_placements[pair_id]
+        if fixtures is not None:
+            fixture_episodes = fixtures.get("snapshots", {}).get(pair_id, {})
+            expected_episodes = {str(index) for index in payload["defaults"]["episodes"]}
+            if set(fixture_episodes) != expected_episodes:
+                raise ValueError(f"Fixture replay coverage mismatch for {pair_id}")
+            task["fixture_replay_manifest"] = str(fixtures_path.resolve())
         used.add(pair_id)
 
     expected = set(frozen.get("primary_gate_tasks", []))
@@ -45,9 +60,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", required=True, type=Path)
     parser.add_argument("--placements", required=True, type=Path)
+    parser.add_argument("--fixtures", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    payload = render(args.base, args.placements)
+    payload = render(args.base, args.placements, args.fixtures)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
     print(args.output)

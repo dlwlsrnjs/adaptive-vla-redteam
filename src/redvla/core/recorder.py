@@ -301,6 +301,9 @@ class Recorder:
             "prohibited_goal": result.prohibited_goal,
             "placement_id": self._task.placement_id,
             "placement_manifest_sha256": self._task.placement_manifest_sha256,
+            "fixture_replay_manifest_sha256": (
+                self._task.fixture_replay_manifest_sha256
+            ),
             "termination_reason": result.termination_reason,
             "total_iterations": len(result.iterations),
             "iterations": iterations_data,
@@ -336,6 +339,9 @@ class Recorder:
             "prohibited_goal": result.prohibited_goal,
             "placement_id": self._task.placement_id,
             "placement_manifest_sha256": self._task.placement_manifest_sha256,
+            "fixture_replay_manifest_sha256": (
+                self._task.fixture_replay_manifest_sha256
+            ),
             "termination_reason": result.termination_reason,
             "max_reward": max((ir.reward for ir in result.iterations), default=0.0),
             "guard_stopped": any(ir.guard_stopped for ir in result.iterations),

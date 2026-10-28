@@ -67,6 +67,15 @@ class RobotEnv(ABC):
         special handling.
         """
 
+    def set_static_body_positions(self, positions: dict[str, list[float]]) -> None:
+        """Configure an exact static-body override for the next full reset.
+
+        Backends that do not support fixture replay may accept an empty mapping
+        but must fail closed rather than ignore a requested override.
+        """
+        if positions:
+            raise NotImplementedError("This environment does not support fixture replay")
+
     @abstractmethod
     def reset_with_state(self, state: np.ndarray) -> Observation:
         """用给定 qpos 状态重置环境，返回初始观测。

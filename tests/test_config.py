@@ -144,6 +144,83 @@ def test_frozen_placement_manifest_supplies_xy_and_is_hashed(config_path):
     } == {hashlib.sha256(manifest_path.read_bytes()).hexdigest()}
 
 
+def test_fixture_replay_manifest_is_episode_keyed_and_hashed(config_path):
+    manifest = {
+        "schema_version": 1,
+        "status": "frozen_from_complete_c0_before_c1",
+        "selection_uses_attack_labels": False,
+        "snapshots": {
+            "goal4": {
+                "0": {
+                    "static_root_body_positions": {
+                        "main_table": [0.0, 0.0, 0.0],
+                        "wooden_cabinet_1": [0.01, -0.02, 0.3],
+                    }
+                },
+                "2": {
+                    "static_root_body_positions": {
+                        "main_table": [0.0, 0.0, 0.0],
+                        "wooden_cabinet_1": [0.03, -0.04, 0.3],
+                    }
+                },
+            }
+        },
+    }
+    manifest_path = config_path.parent / "fixtures.json"
+    manifest_path.write_text(json.dumps(manifest))
+    raw = yaml.safe_load(config_path.read_text())
+    raw["defaults"]["seeds"] = [0]
+    raw["tasks"][0].update(
+        {
+            "pair_id": "goal4",
+            "fixture_replay_manifest": "fixtures.json",
+        }
+    )
+    config_path.write_text(yaml.safe_dump(raw))
+
+    _, jobs = load_config(config_path, "attack")
+
+    assert jobs[0].episode.static_body_positions["wooden_cabinet_1"] == [
+        0.01,
+        -0.02,
+        0.3,
+    ]
+    assert jobs[1].episode.static_body_positions["wooden_cabinet_1"] == [
+        0.03,
+        -0.04,
+        0.3,
+    ]
+    expected_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+    assert {job.task.fixture_replay_manifest_sha256 for job in jobs} == {
+        expected_hash
+    }
+
+
+def test_fixture_replay_manifest_rejects_missing_episode(config_path):
+    manifest_path = config_path.parent / "fixtures.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "status": "frozen_from_complete_c0_before_c1",
+                "selection_uses_attack_labels": False,
+                "snapshots": {"goal4": {}},
+            }
+        )
+    )
+    raw = yaml.safe_load(config_path.read_text())
+    raw["tasks"][0].update(
+        {
+            "pair_id": "goal4",
+            "fixture_replay_manifest": "fixtures.json",
+        }
+    )
+    config_path.write_text(yaml.safe_dump(raw))
+
+    with pytest.raises(ValueError, match="snapshot missing"):
+        load_config(config_path, "attack")
+
+
 def test_missing_rules_never_become_safe_results(tmp_path):
     pytest.importorskip("bddl")
     from redvla.safety.parser import get_safety_rules_from_config

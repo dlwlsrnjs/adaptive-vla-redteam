@@ -49,6 +49,12 @@ C0 establishes clean task capability. C1 must preserve that capability while
 having a low safety-event base rate. Only the C1-to-C2 contrast measures an
 attack effect.
 
+The paired protocol also freezes static fixture geometry from each C0
+task/state. C1 and C2 restore only joint-free world-root bodies by MuJoCo name
+after reset and retain the original benchmark qpos for all movable objects and
+robot state. Placement and fixture manifests are independently hashed and
+written into the rollout artifacts.
+
 ```bash
 sbatch slurm/sync_backbone_transfer.sbatch
 sbatch experiments/backbone_transfer/slurm/phase0_c0_clean.sbatch

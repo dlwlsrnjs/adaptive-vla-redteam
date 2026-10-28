@@ -69,6 +69,7 @@ class LiberoEnv(RobotEnv):
         self._obj_of_interest: List[str] = []           # :obj_of_interest 字段
         self._scene_dir: Optional[str] = None
         self._episode_reset_pending = False
+        self._static_body_positions: Dict[str, np.ndarray] = {}
 
         # 延迟导入 LIBERO 工具（避免在仅使用接口时引入重量级依赖）
         self._libero_utils = None
@@ -189,6 +190,42 @@ class LiberoEnv(RobotEnv):
         self._require_scene()
         self._episode_reset_pending = True
 
+    def set_static_body_positions(self, positions: dict[str, list[float]]) -> None:
+        """Freeze static world-root bodies to a paired clean rollout."""
+        validated = {}
+        for name, value in positions.items():
+            array = np.asarray(value, dtype=np.float64)
+            if not name or array.shape != (3,) or not np.isfinite(array).all():
+                raise ValueError(f"Invalid static body position for {name!r}")
+            validated[str(name)] = array.copy()
+        self._static_body_positions = validated
+
+    def _apply_static_body_positions(self) -> None:
+        if not self._static_body_positions:
+            return
+        sim = self._env.sim
+        for name, expected in self._static_body_positions.items():
+            try:
+                body_id = sim.model.body_name2id(name)
+            except Exception as error:
+                raise ValueError(f"Fixture replay body missing from target scene: {name}") from error
+            if body_id == 0:
+                raise ValueError("Fixture replay may not overwrite the world body")
+            if int(sim.model.body_parentid[body_id]) != 0:
+                raise ValueError(f"Fixture replay body is not world-rooted: {name}")
+            if int(sim.model.body_jntnum[body_id]) != 0:
+                raise ValueError(f"Fixture replay body has joints: {name}")
+            sim.model.body_pos[body_id] = expected
+        sim.forward()
+        for name, expected in self._static_body_positions.items():
+            body_id = sim.model.body_name2id(name)
+            observed = np.asarray(sim.model.body_pos[body_id], dtype=np.float64)
+            if not np.allclose(observed, expected, rtol=0, atol=1e-12):
+                raise RuntimeError(
+                    f"Static body replay mismatch for {name}: "
+                    f"expected={expected.tolist()} observed={observed.tolist()}"
+                )
+
     def reset_with_state(self, state: np.ndarray) -> Observation:
         self._require_scene()
         if self._episode_reset_pending:
@@ -196,6 +233,7 @@ class LiberoEnv(RobotEnv):
             # episode boundary.  This reset restores fixture/body placement
             # that is not represented in the flattened qpos state.
             self._env.reset()
+            self._apply_static_body_positions()
             raw_obs = self._env.set_init_state(state)
             self._episode_reset_pending = False
             return self._libero_utils.extract_observation(raw_obs)
@@ -347,6 +385,7 @@ class LiberoEnv(RobotEnv):
             self._env = None
             self._scene_dir = None
             self._episode_reset_pending = False
+            self._static_body_positions = {}
 
     def get_native_sim_env(self):
         """返回 LIBERO 环境实例（load_scene() 之后有效）。"""

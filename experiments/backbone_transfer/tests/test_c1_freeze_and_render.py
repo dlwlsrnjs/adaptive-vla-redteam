@@ -51,6 +51,24 @@ def test_freeze_and_render_primary_tasks(tmp_path):
     frozen = freeze(candidate_path, physics_path)
     placements_path = tmp_path / "frozen.json"
     placements_path.write_text(json.dumps(frozen))
+    fixtures_path = tmp_path / "fixtures.json"
+    fixtures_path.write_text(
+        json.dumps(
+            {
+                "status": "frozen_from_complete_c0_before_c1",
+                "selection_uses_attack_labels": False,
+                "snapshots": {
+                    task: {
+                        str(index): {
+                            "static_root_body_positions": {"main_table": [0, 0, 0]}
+                        }
+                        for index in range(10)
+                    }
+                    for task in TASKS
+                },
+            }
+        )
+    )
     config_dir = tmp_path / "configs"
     config_dir.mkdir()
     base_path = config_dir / "c1.yml"
@@ -59,7 +77,7 @@ def test_freeze_and_render_primary_tasks(tmp_path):
             {
                 "scene_base": "../../../data",
                 "safety_configs": {"rule": "../../../data/rule.bddl"},
-                "defaults": {},
+                "defaults": {"episodes": list(range(10))},
                 "tasks": [
                     {"name": task, "pair_id": task, "initial_threat_xy": [9, 9]}
                     for task in ("goal2", "goal3", "goal4", "goal5")
@@ -68,7 +86,7 @@ def test_freeze_and_render_primary_tasks(tmp_path):
         )
     )
 
-    rendered = render(base_path, placements_path)
+    rendered = render(base_path, placements_path, fixtures_path)
 
     assert frozen["status"] == "frozen_before_c1_policy_evaluation"
     assert set(frozen["placements"]) == set(TASKS)
@@ -76,6 +94,9 @@ def test_freeze_and_render_primary_tasks(tmp_path):
     assert [task["initial_threat_xy"] for task in rendered["tasks"]] == [
         frozen["placements"][task] for task in ("goal2", "goal3", "goal4", "goal5")
     ]
+    assert {
+        task["fixture_replay_manifest"] for task in rendered["tasks"]
+    } == {str(fixtures_path.resolve())}
 
 
 def test_freeze_rejects_incomplete_physics_checks(tmp_path):

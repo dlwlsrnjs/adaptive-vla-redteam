@@ -65,6 +65,8 @@ class TaskConfig:
     placement_id: str = ""
     placement_manifest_path: str = ""
     placement_manifest_sha256: str = ""
+    fixture_replay_manifest_path: str = ""
+    fixture_replay_manifest_sha256: str = ""
 
 
 # ---------------------------------------------------------------------------
@@ -99,6 +101,9 @@ class EpisodeConfig:
     # Optional absolute world-frame XY used for a frozen C1/C2 placement.
     # Z and orientation remain exactly as stored in the initial simulator state.
     initial_threat_xy: Optional[List[float]] = None
+    # Episode-keyed static world-root body positions frozen from the paired C0
+    # rollout.  Movable objects and robot joints remain controlled by qpos.
+    static_body_positions: Dict[str, List[float]] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
