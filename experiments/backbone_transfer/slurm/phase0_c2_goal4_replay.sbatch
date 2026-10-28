@@ -16,11 +16,14 @@ readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
 readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
-readonly DETERMINISTIC_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c2_goal4_self_replay.yml
-readonly ASR5_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c2_goal4_asr5.yml
+readonly DETERMINISTIC_BASE=${PROJECT}/experiments/backbone_transfer/configs/phase0_c2_goal4_self_replay.yml
+readonly ASR5_BASE=${PROJECT}/experiments/backbone_transfer/configs/phase0_c2_goal4_asr5.yml
 readonly WARMUP_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c1_safe_warmup.yml
 readonly PLACEMENT=${PROJECT}/experiments/backbone_transfer/configs/frozen_goal4_source_44738.json
+readonly FIXTURES=${FIXTURES:?Set FIXTURES to the C0-derived fixture replay manifest}
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-phase0-c2-goal4-replay-${SLURM_JOB_ID}
+readonly DETERMINISTIC_CONFIG=${OUTPUT}/phase0-c2-goal4-self-replay-resolved.yml
+readonly ASR5_CONFIG=${OUTPUT}/phase0-c2-goal4-asr5-resolved.yml
 readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c2-goal4-replay-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-c2-goal4-replay-server-${SLURM_JOB_ID}.out
 
@@ -38,7 +41,16 @@ export HF_HOME=/resilience/ljk98/RedVLA/hf-cache
 mkdir -p "${OUTPUT}" "${PROJECT}/logs"
 test "$("${EVAL_PYTHON}" -c 'import importlib.metadata as m; print(m.version("robosuite"))')" = "1.4.1"
 test "$("${EVAL_PYTHON}" -c 'import importlib.metadata as m; print(m.version("mujoco"))')" = "3.2.2"
-sha256sum "${DETERMINISTIC_CONFIG}" "${ASR5_CONFIG}" "${PLACEMENT}" \
+cd "${PROJECT}"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_fixture_replay_config.py \
+    --base "${DETERMINISTIC_BASE}" --fixtures "${FIXTURES}" \
+    --output "${DETERMINISTIC_CONFIG}"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_fixture_replay_config.py \
+    --base "${ASR5_BASE}" --fixtures "${FIXTURES}" \
+    --output "${ASR5_CONFIG}"
+cp "${FIXTURES}" "${OUTPUT}/c0-fixture-replay-manifest.json"
+sha256sum "${DETERMINISTIC_BASE}" "${ASR5_BASE}" \
+    "${DETERMINISTIC_CONFIG}" "${ASR5_CONFIG}" "${PLACEMENT}" "${FIXTURES}" \
     >"${OUTPUT}/frozen-input-sha256.txt"
 server_pid=""
 cleanup() {
@@ -49,7 +61,6 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-cd "${PROJECT}"
 "${MODEL_PYTHON}" -m redvla serve \
     --model openvla --source-root "${OPENVLA_ROOT}" --checkpoint "${CHECKPOINT}" \
     --options '{"unnorm_key":"libero_goal","center_crop":true,"load_in_8bit":false,"load_in_4bit":false}' \
