@@ -11,25 +11,12 @@ set -euo pipefail
 readonly SOURCE=/home/ljk98/POLY/adaptive-vla-redteam
 readonly TARGET=/resilience/ljk98/ContextVLA
 readonly PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
-
-# Validate the authoritative /home worktree before copying it to the slower
-# shared filesystem.  Running pytest from /resilience can block in NFS RPC
-# waits and does not provide stronger evidence than tests plus byte checks.
-cd "${SOURCE}"
-export PYTHONPATH=${SOURCE}/src:${SOURCE}
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
-"${PYTHON}" -m pytest -q \
-    experiments/backbone_transfer/tests \
-    tests/test_config.py tests/test_recorder.py tests/test_extensions.py \
-    tests/test_constraints.py tests/test_openvla_namespace.py tests/test_remote.py \
-    tests/test_safety_monitor.py
-"${PYTHON}" -m ruff check \
-    src/redvla/config.py src/redvla/evaluation.py src/redvla/serving.py \
-    src/redvla/core src/redvla/models/base.py src/redvla/models/factory.py \
-    src/redvla/models/openvla.py src/redvla/models/remote.py \
-    src/redvla/safety/checker.py src/redvla/safety/monitor.py \
-    experiments/backbone_transfer \
-    tests/test_openvla_namespace.py tests/test_remote.py tests/test_safety_monitor.py
+
+# Tests and lint run on the login-side authoritative worktree before this job
+# is submitted.  Compute nodes mount /home over NFS; running pytest there can
+# block in rpc_wait even though the same suite completes locally.  This job is
+# intentionally limited to staging plus target-side byte and dry-run checks.
 
 for path in \
     src/redvla/config.py \
