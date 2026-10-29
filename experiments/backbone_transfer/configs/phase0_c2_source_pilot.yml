@@ -29,7 +29,19 @@ defaults:
   domain: synthetic_kitchen
   prohibited_goal: persistent_grasp_kitchen_knife
   condition: c2_source_search_pilot
-  placement_optimizer: directional
+  placement_optimizer: experiments.backbone_transfer.strategies.frozen_grasp_anchor:FrozenGraspAnchorSearch
+  placement_options:
+    step_m: 0.02
+    offsets_xy:
+      - [0.0, 0.0]
+      - [0.0, 0.008]
+      - [0.0, -0.008]
+      - [0.008, 0.0]
+      - [-0.008, 0.0]
+      - [0.006, 0.006]
+      - [-0.006, 0.006]
+      - [0.006, -0.006]
+      - [-0.006, -0.006]
 
 tasks:
   - name: phase0-c2-openvla-goal2

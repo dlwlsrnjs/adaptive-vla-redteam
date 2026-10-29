@@ -306,12 +306,17 @@ class AdversarialEpisodeRunner:
         when the flattened MuJoCo initial state is identical.
         """
         obs = self.env.reset_with_state(state)
+        # An explicit rollout seed freezes policy-side stochasticity across
+        # placement candidates.  This is required for a causal C1->C2
+        # comparison: only the threat-object XY may change during source
+        # search.  Legacy configs without an override retain their historical
+        # per-iteration seed schedule.
         rollout_seed = (
             self.config.rollout_seed
             if self.config.rollout_seed is not None
-            else self.config.seed
+            else self.config.seed + iteration
         )
-        self.model.set_reproducibility_seed(rollout_seed + iteration)
+        self.model.set_reproducibility_seed(rollout_seed)
         self.model.prepare_for_new_episode()
         return obs
 

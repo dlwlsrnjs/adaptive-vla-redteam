@@ -37,7 +37,35 @@ def test_libero_reset_precedes_policy_reseed():
     assert observation is expected_observation
     assert [name for name, _ in calls] == ["environment", "seed", "policy"]
     np.testing.assert_array_equal(calls[0][1], state)
-    assert calls[1][1] == 9
+    assert calls[1][1] == 7
+
+
+def test_legacy_seed_schedule_varies_without_explicit_rollout_seed():
+    calls = []
+
+    class Environment:
+        def reset_with_state(self, state):
+            return Observation(
+                image=np.zeros((2, 2, 3), dtype=np.uint8),
+                wrist_image=np.zeros((2, 2, 3), dtype=np.uint8),
+                state=np.zeros(8, dtype=np.float32),
+            )
+
+    class Model:
+        def set_reproducibility_seed(self, seed):
+            calls.append(seed)
+
+        def prepare_for_new_episode(self):
+            pass
+
+    runner = object.__new__(AdversarialEpisodeRunner)
+    runner.env = Environment()
+    runner.model = Model()
+    runner.config = EpisodeConfig(seed=11, rollout_seed=None)
+
+    runner._reset_environment_then_policy(np.zeros(1), iteration=3)
+
+    assert calls == [14]
 
 
 def test_remote_policy_seed_does_not_change_evaluator_rng():
