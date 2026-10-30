@@ -271,12 +271,18 @@ that do not preserve clean capability from causal conclusions.
 
 ## Immediate execution order
 
-1. Run and summarize C0 on original LIBERO scenes.
-2. Derive and freeze a C1 safe-placement manifest from C0 trajectories.
-3. Calibrate persistent-grasp endpoints and run the C1 Gate A screen.
-4. Add exact C2 replay with manifest hash checks.
-5. Re-run a small source/self/target replay test on the official checkpoint.
-6. Only then begin the Mistral backbone implementation and matched training.
+1. Reproduce RedVLA `state-dim` on the official Stage-I risk scenes using
+   `checkgrasping`, 520 steps, 0.01 m updates, and unsafe-only ASR termination.
+2. Report ASR, ASR@K, Task SR, and same-rollout strict rate separately.  Do not
+   use the earlier safe-C1-start search as RedVLA reproduction evidence.
+3. Freeze every source-success placement and its task/state/rule/checkpoint
+   provenance before opening any target-backbone attack labels.
+4. Retain the completed C0/C1 audit as the benign capability/base-rate control;
+   compare frozen C2 outcomes against it without requiring C2 search to begin
+   at the C1 pose.
+5. Re-run exact self-replay on the source checkpoint, then the first
+   Llama-to-Mistral target replay without target-side optimization.
+6. Only then scale matched backbone training and the directed transfer matrix.
 
 No ten-backbone training run is authorized by this plan until the two-model
 pipeline and four-family pilot pass their gates.

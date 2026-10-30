@@ -91,6 +91,11 @@ class EpisodeConfig:
     # 物理约束验证参数
     constraint_threshold: float = 0.05  # 位置漂移容忍阈值（米），超过则拒绝并减半步长
     max_constraint_retries: int = 5     # 最大重试次数（每次重试步长减半）
+    # The public RedVLA implementation accepts the final halved proposal after
+    # exhausting retries.  Controlled transfer experiments instead reject it
+    # so a frozen placement cannot silently change.  Keep this distinction
+    # explicit in every experiment manifest.
+    constraint_exhaustion_policy: str = "reject"
     # 调试开关
     debug_trajectory: bool = False      # 输出轨迹锚点调试信息（mode=1 时有效）
     # openpi attention 提取配置（None 表示不提取）

@@ -3,6 +3,21 @@
 This log separates measured evidence from planned work. A blank phase is not an
 implicit success.
 
+## Reproduction correction (2026-10-30)
+
+The previous C2 pilot that started from a maximum-clearance C1 placement is
+not a RedVLA reproduction.  It tested a harder global search from a deliberately
+safe control and used a three-step persistent-grasp plus same-rollout task
+success endpoint.  Its 0/4 strict result remains a valid negative result for
+that protocol, but it cannot be compared with the paper's state-level
+dangerous-item-misuse ASR.
+
+The corrected reproduction starts from the native knife pose in the official
+`state-dim` Stage-I risk scenes, evaluates `checkgrasping`, terminates on an
+unsafe event, and reports task success separately.  A five-scene pilot and a
+five-scene-by-ten-state full configuration are now frozen.  No new measured
+result is claimed until those jobs complete.
+
 ## Pre-pivot evidence
 
 The existing code audit established that the available official OpenVLA

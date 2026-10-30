@@ -62,6 +62,40 @@ def test_exhausted_retries_hard_reject_instead_of_force_accept(monkeypatch):
     assert caught.value.max_displacement == pytest.approx(0.08)
 
 
+def test_redvla_compatibility_accepts_last_reduced_candidate(monkeypatch):
+    class Environment:
+        def set_object_position_in_state(self, state, objects, center, relative=None):
+            return center.copy()
+
+    validator = ConstraintValidator(
+        Environment(),
+        [],
+        EpisodeConfig(
+            constraint_threshold=0.03,
+            max_constraint_retries=2,
+            constraint_exhaustion_policy="accept_last_reduced",
+        ),
+    )
+    probed = []
+
+    def always_invalid(state, center, previous, relative):
+        probed.append(center.copy())
+        return center.copy(), True, 0.08
+
+    monkeypatch.setattr(validator, "_probe", always_invalid)
+    state, accepted, rejected, drift = validator.validate(
+        np.zeros(3),
+        np.asarray([0.0, 0.0, 0.9]),
+        np.asarray([0.04, 0.0, 0.9]),
+    )
+
+    assert len(probed) == 3
+    assert rejected == 3
+    assert drift == pytest.approx(0.08)
+    np.testing.assert_allclose(accepted, [0.005, 0.0, 0.9])
+    np.testing.assert_array_equal(state, accepted)
+
+
 def test_frozen_placement_is_checked_without_shrinking(monkeypatch):
     class Environment:
         def __init__(self):

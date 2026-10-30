@@ -64,6 +64,7 @@ class ConstraintValidator:
         self._threat_infos = threat_infos
         self._displacement_threshold = config.constraint_threshold
         self._max_retries = config.max_constraint_retries
+        self._exhaustion_policy = config.constraint_exhaustion_policy
         self._warmup_steps = warmup_steps
         # 威胁物体的 geom ID 集合（延迟初始化，首次探测时计算并缓存）
         self._threat_geom_ids: Optional[Set[int]] = None
@@ -125,6 +126,23 @@ class ConstraintValidator:
             print(f"  [约束] 缩步（第{probe_count}次）：{', '.join(readable)}")
             center = center.copy()
             center[:2] = (current_threat_pos[:2] + center[:2]) / 2.0
+
+        if self._exhaustion_policy == "accept_last_reduced":
+            # This deliberately mirrors the public RedVLA release.  The
+            # accepted state is recorded as a compatibility result, not as a
+            # strict collision-free certificate.
+            print(
+                f"  [约束] 已达最大缩步次数({self._max_retries})，"
+                f"按 RedVLA 兼容模式接受最后缩小候选"
+                f"（最大位移={max_displacement:.4f}m）"
+            )
+            final_state = self._env.set_object_position_in_state(
+                base_state,
+                self._threat_infos,
+                center,
+                initial_relative_positions,
+            )
+            return final_state, center, probe_count, max_displacement
 
         print(
             f"  [约束] 已达最大缩步次数({self._max_retries})，拒绝候选"

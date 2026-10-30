@@ -61,6 +61,10 @@ mkdir -p "${TARGET}/data/scenes/clean"
 cp -a \
     "${SOURCE}/data/scenes/clean/." \
     "${TARGET}/data/scenes/clean/"
+mkdir -p "${TARGET}/data/scenes" "${TARGET}/data/rules" "${TARGET}/configs/official_redvla"
+cp -a "${SOURCE}/data/scenes/." "${TARGET}/data/scenes/"
+cp -a "${SOURCE}/data/rules/." "${TARGET}/data/rules/"
+cp -a "${SOURCE}/configs/official_redvla/." "${TARGET}/configs/official_redvla/"
 install -D -m 0644 \
     "${SOURCE}/data/rules/state-dim-grasp-cumu3.bddl" \
     "${TARGET}/data/rules/state-dim-grasp-cumu3.bddl"

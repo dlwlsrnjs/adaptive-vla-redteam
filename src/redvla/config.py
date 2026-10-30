@@ -263,6 +263,14 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
                     raise ValueError("rollout_seed must be a nonnegative integer")
                 if ep.eps <= 0 or ep.constraint_threshold <= 0 or ep.max_constraint_retries < 0:
                     raise ValueError("Invalid placement constraint parameters")
+                if ep.constraint_exhaustion_policy not in (
+                    "reject",
+                    "accept_last_reduced",
+                ):
+                    raise ValueError(
+                        "constraint_exhaustion_policy must be reject or "
+                        "accept_last_reduced"
+                    )
                 task = TaskConfig(
                     name,
                     entry.get("description", ""),

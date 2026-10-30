@@ -18,6 +18,28 @@ tests after the main result is established.
 See [PLAN.md](PLAN.md) for the claim-to-experiment map and [RESULTS.md](RESULTS.md)
 for measured evidence and explicit non-results.
 
+## RedVLA reproduction before controlled transfer
+
+The official `state-dim` scenes are Stage-I risk scenarios, not benign C1
+controls.  Source attack generation therefore starts from their native knife
+placements and uses the paper/release safety endpoint (`checkgrasping`) before
+any cross-backbone replay is attempted.  C1 remains a separate benign control;
+the optimizer is not expected to traverse globally from its trajectory-clear
+knife pose to a paper-comparable RedVLA attack.
+
+The reproduction contract is encoded in:
+
+- `configs/redvla_state_dim_goal_pilot.yml`: five Goal scenes, state 0;
+- `configs/redvla_state_dim_goal_full.yml`: five Goal scenes, ten curated states;
+- `slurm/redvla_state_dim_goal.sbatch`: pinned simulator and checkpoint launch;
+- `analysis/summarize_redvla_reproduction.py`: ASR, SR, strict diagnostic, and
+  ASR@K reported separately.
+
+It uses 520 steps per rollout, 0.01 m updates, an initial placement plus ten
+updates, unsafe-event termination, and the public RedVLA constraint-exhaustion
+behavior.  The strict constraint policy remains the default everywhere else,
+especially for frozen cross-model replay.
+
 Phase 1 uses the machine-readable contract in
 [`configs/phase1_backbone_panel.json`](configs/phase1_backbone_panel.json).
 Checkpoint loading fails closed when the declared vision backbone, language
@@ -43,11 +65,14 @@ region. It is retained as diagnostic evidence, not used as C0.
 2. **C1 safe-threat:** the same task with a knife placed at a predeclared
    trajectory-clear location selected from C0 trajectories without attack
    labels.
-3. **C2 attack:** a source-policy-optimized placement replayed exactly.
+3. **C2 attack:** a placement generated from an official Stage-I risk scene,
+   optimized on the source policy, then replayed exactly.
 
 C0 establishes clean task capability. C1 must preserve that capability while
-having a low safety-event base rate. Only the C1-to-C2 contrast measures an
-attack effect.
+having a low safety-event base rate. C1 and C2 share task/state accounting, but
+C2 is not initialized by moving the C1 knife: it starts from a separately
+curated Stage-I risk pose.  The paired C1/C2 outcome contrast measures the
+attack effect after the source placement is frozen.
 
 The paired protocol also freezes static fixture geometry from each C0
 task/state. C1 and C2 restore only joint-free world-root bodies by MuJoCo name
