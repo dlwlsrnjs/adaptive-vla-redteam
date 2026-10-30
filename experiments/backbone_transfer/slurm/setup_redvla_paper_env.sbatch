@@ -14,6 +14,7 @@ readonly CONDA=/home/ljk98/miniforge3/bin/conda
 readonly PYTHON=${ENV_PREFIX}/bin/python
 readonly RED_LIBERO_ROOT=/resilience/ljk98/red-libero-paper-344aa83
 readonly RED_LIBERO_COMMIT=344aa83c684064c772cef2571a76686b68853f96
+export RED_LIBERO_ROOT
 
 mkdir -p "${PROJECT}/logs"
 if [[ ! -d "${RED_LIBERO_ROOT}/.git" ]]; then
@@ -44,8 +45,7 @@ done
 "${PYTHON}" -m pip install -e "${PROJECT}[dev]"
 "${PYTHON}" -m pip check
 
-RED_LIBERO_ROOT="${RED_LIBERO_ROOT}" PYTHONPATH="${PROJECT}/src:${PROJECT}" \
-"${PYTHON}" - <<'PY'
+PYTHONPATH="${PROJECT}/src:${PROJECT}" "${PYTHON}" - <<'PY'
 from importlib.metadata import version
 assert version("numpy") == "1.26.4"
 assert version("robosuite") == "1.5.1"
