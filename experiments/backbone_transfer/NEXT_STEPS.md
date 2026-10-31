@@ -126,6 +126,15 @@ This step passes if the cohort is complete and auditable. It does not require
 100% Task SR or 100% strict success. Task-degrading outcomes are retained and
 classified rather than relabeled or removed.
 
+For a full run that was submitted before automatic bank generation was added,
+schedule the target-label-free postprocessor after successful completion:
+
+```bash
+sbatch --dependency=afterok:<FULL_JOB_ID> \
+  --export=ALL,SOURCE_JOB_ID=<FULL_JOB_ID> \
+  experiments/backbone_transfer/slurm/postprocess_redvla_source_banks.sbatch
+```
+
 ### Step 2: freeze the source placement banks
 
 Build an immutable manifest from the full search before evaluating a target:
