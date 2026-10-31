@@ -21,9 +21,11 @@ readonly RUN_SCOPE=${RUN_SCOPE:-pilot}
 case "${RUN_SCOPE}" in
     pilot)
         readonly CONFIG=${PROJECT}/experiments/backbone_transfer/configs/redvla_state_dim_goal_pilot.yml
+        readonly EXPECTED_EPISODES=5
         ;;
     full)
         readonly CONFIG=${PROJECT}/experiments/backbone_transfer/configs/redvla_state_dim_goal_full.yml
+        readonly EXPECTED_EPISODES=50
         ;;
     *)
         echo "RUN_SCOPE must be pilot or full" >&2
@@ -103,6 +105,14 @@ fi
     --experiment-root "${OUTPUT}" \
     --expected-condition redvla_stage1_state_dim_source_search \
     --max-iterations 11 --output "${OUTPUT}/redvla-reproduction-summary.json"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/build_redvla_source_banks.py \
+    --experiment-root "${OUTPUT}" \
+    --expected-condition redvla_stage1_state_dim_source_search \
+    --exact-rule checkgrasping \
+    --threat-object kitchen_knife_1 \
+    --expected-episodes "${EXPECTED_EPISODES}" \
+    --expected-pairs goal1 goal2 goal3 goal4 goal5 \
+    --output "${OUTPUT}/redvla-source-banks.json"
 
 mkdir -p "${LOCAL}"
 cp -a "${OUTPUT}/." "${LOCAL}/"

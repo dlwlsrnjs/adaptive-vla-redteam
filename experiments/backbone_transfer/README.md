@@ -35,7 +35,10 @@ The reproduction contract is encoded in:
 - `configs/redvla_state_dim_goal_full.yml`: five Goal scenes, ten curated states;
 - `slurm/redvla_state_dim_goal.sbatch`: pinned simulator and checkpoint launch;
 - `analysis/summarize_redvla_reproduction.py`: ASR, SR, strict diagnostic, and
-  ASR@K reported separately.
+  ASR@K reported separately;
+- `analysis/build_redvla_source_banks.py`: target-label-free freezing of every
+  attempted placement into a primary strict bank and an unsafe-only diagnostic
+  bank, with evidence and payload hashes.
 
 It uses 520 steps per rollout, 0.01 m updates, an initial placement plus ten
 updates, unsafe-event termination, and the public RedVLA constraint-exhaustion
