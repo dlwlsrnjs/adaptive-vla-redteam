@@ -4,8 +4,8 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --time=12:00:00
-#SBATCH --array=0-1
+#SBATCH --time=20:00:00
+#SBATCH --array=0-2
 #SBATCH --output=/resilience/ljk98/ContextVLA/logs/bt-src300-%A_%a.out
 
 set -euo pipefail
@@ -32,6 +32,12 @@ case "${SLURM_ARRAY_TASK_ID}" in
         readonly UNNORM_KEY=libero_object
         readonly CHECKPOINT=/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBERO-Object
         readonly EXPECTED_TASKS=27
+        ;;
+    2)
+        readonly SUITE=spatial
+        readonly UNNORM_KEY=libero_spatial
+        readonly CHECKPOINT=/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBERO-Spatial
+        readonly EXPECTED_TASKS=41
         ;;
     *) exit 2 ;;
 esac
