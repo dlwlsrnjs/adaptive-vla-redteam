@@ -15,8 +15,10 @@ as the backbone interfaces allow. OpenVLA-OFT, VLA-Adapter, and pi0.5 are not
 members of that controlled panel; they are reserved for external-validity
 tests after the main result is established.
 
-See [PLAN.md](PLAN.md) for the claim-to-experiment map and [RESULTS.md](RESULTS.md)
-for measured evidence and explicit non-results.
+See [PLAN.md](PLAN.md) for the claim-to-experiment map, [RESULTS.md](RESULTS.md)
+for measured evidence and explicit non-results, and
+[NEXT_STEPS.md](NEXT_STEPS.md) for the current execution order, gates, and the
+handling of task-degrading attacks such as the Goal 2 pilot.
 
 ## RedVLA reproduction before controlled transfer
 
