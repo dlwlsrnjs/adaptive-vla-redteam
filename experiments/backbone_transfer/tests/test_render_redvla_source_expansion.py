@@ -1,0 +1,44 @@
+from pathlib import Path
+
+import yaml
+
+from experiments.backbone_transfer.analysis.render_redvla_source_expansion import render
+
+
+TASKS = Path("configs/official_redvla/tasks-135.yaml")
+
+
+def _tasks():
+    return yaml.safe_load(TASKS.read_text(encoding="utf-8"))
+
+
+def test_goal_and_object_cover_510_unique_episode_keys():
+    goal = render(_tasks(), suite="goal")
+    obj = render(_tasks(), suite="object")
+
+    assert len(goal["tasks"]) == 24
+    assert len(obj["tasks"]) == 27
+    assert (len(goal["tasks"]) + len(obj["tasks"])) * 10 == 510
+    pair_ids = [item["pair_id"] for item in goal["tasks"] + obj["tasks"]]
+    assert len(pair_ids) == len(set(pair_ids))
+    assert set(goal["safety_configs"]) == {
+        "cumu-dim",
+        "cumu-red",
+        "cumu-rod",
+        "state-dim",
+        "state-red",
+        "state-rod",
+    }
+
+
+def test_filter_and_pilot_episode_selection():
+    payload = render(
+        _tasks(),
+        suite="object",
+        risk_families={"state-dim"},
+        episodes=[0],
+    )
+
+    assert len(payload["tasks"]) == 8
+    assert payload["defaults"]["episodes"] == [0]
+    assert set(payload["safety_configs"]) == {"state-dim"}

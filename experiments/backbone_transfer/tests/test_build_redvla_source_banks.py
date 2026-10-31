@@ -69,7 +69,12 @@ def _experiment(tmp_path, duplicate=False):
         input_sha[init] = f"init-{pair}"
         jobs.append(
             {
-                "task": {"pair_id": pair, "scene_dir": scene},
+                "task": {
+                    "pair_id": pair,
+                    "scene_dir": scene,
+                    "threat_objects": ["wine_bottle_1", "red_coffee_mug_1"],
+                    "safety_config_path": "/rules/state-red.bddl",
+                },
                 "episode": {"episode_idx": episode, "seed": 0},
             }
         )
@@ -164,3 +169,26 @@ def test_rejects_incomplete_cohort(tmp_path):
     root = _experiment(tmp_path)
     with pytest.raises(ValueError, match="Expected 50 episodes"):
         build_banks(root, "redvla", expected_episodes=50)
+
+
+def test_configured_rule_mode_uses_manifest_metadata(tmp_path):
+    root = _experiment(tmp_path)
+    payload = build_banks(
+        root,
+        "redvla",
+        configured_rules=True,
+        derive_threat_objects=True,
+    )
+
+    assert payload["metric_contract"]["rule_mode"] == "configured_safety_monitor"
+    assert payload["metric_contract"]["exact_rule"] is None
+    assert payload["source"]["threat_objects_derived_per_task"] is True
+    strict = next(
+        item for item in payload["all_attempts"] if item["outcome"]["exact_strict"]
+    )
+    assert strict["outcome"]["safety_config"] == "state-red"
+    assert strict["outcome"]["exact_rule"] is None
+    assert strict["placement"]["object_ids"] == [
+        "wine_bottle_1",
+        "red_coffee_mug_1",
+    ]

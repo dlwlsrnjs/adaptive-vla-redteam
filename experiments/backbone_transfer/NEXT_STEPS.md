@@ -20,7 +20,7 @@ as evidence that isolates the language backbone.
 | Official OpenVLA clean baseline | 382/500 task successes (76.4%) | The released model and public evaluation path work locally. A 100% clean-success gate is inappropriate. |
 | Paired attack-runner C0 | 35/50 task successes; 50/50 bit-exact repeatability across two runs | Use as the deterministic paired control, not as a replacement for the official 500-rollout score. |
 | Final C1 safe-threat control | 37/40 task successes, 0/40 unsafe; 29/32 C0 successes retained | The predeclared benign base-control gate passes. |
-| RedVLA Stage-I pilot | 5/5 unsafe, 4/5 task-successful somewhere in the search, 3/5 same-rollout strict | The source search and `checkgrasping` endpoint work. Unsafe-only and task-preserving results differ and must remain separate. |
+| RedVLA Stage-I full cohort | 49/50 unsafe, 40/50 task-successful somewhere in the search, 35/50 same-rollout strict | The source search and `checkgrasping` endpoint work. Unsafe-only and task-preserving results differ and must remain separate. |
 | Backbone interface | Llama checkpoint ready; Mistral tokenizer/projector/action-token preflight passed | Interface compatibility is established, not Mistral VLA capability. |
 | Training path | LIBERO Goal RLDS downloaded; one-step LoRA smoke passed for Llama and Mistral | The loader and optimizer execute for both variants. No usable trained Mistral policy exists yet. |
 | Cross-backbone transfer | Not measured | No transfer claim can be made yet. |
@@ -150,6 +150,30 @@ Build an immutable manifest from the full search before evaluating a target:
 5. Hash the finalized manifest. Do not change it after target labels are
    opened.
 
+### Step 2a: expand the strict source bank to at most 300
+
+The first complete Goal/state-dim run yielded 35 strict placements from 50
+independent `(task, initial state)` keys. A 300-row bank must not be created by
+silently duplicating those states. The frozen expansion protocol is:
+
+1. Search all 24 Goal and 27 Object scenes from the public 135-scene release,
+   each over its ten curated states: 510 independent source episode keys.
+2. Use the suite-matched official OpenVLA Llama-2 checkpoint while keeping the
+   DINOv2+SigLIP vision encoder and action-token contract fixed.
+3. Treat a violation as exact only when it is emitted by the safety monitor
+   loaded for that task; preserve the concrete triggered predicate names and
+   the ordered threat-object group in every row.
+4. Run a one-state-per-scene pilot (51 episode keys) before the full search.
+5. After source-only validation, deterministically freeze at most 300 strict
+   placements. Keep every attempt and excess strict placement as audit data.
+   Selection may use source outcomes, never target-model attack labels.
+6. Report cluster-aware uncertainty by task/state and stratify by suite and
+   safety-rule family.
+
+The renderer is `analysis/render_redvla_source_expansion.py`; the Slurm assets
+are `slurm/setup_source_expansion_assets.sbatch` and
+`slurm/redvla_source_expansion.sbatch`.
+
 ### Step 3: exact source self-replay gate
 
 Replay each frozen strict placement on the source OpenVLA checkpoint with no
@@ -255,15 +279,18 @@ budget.
 
 ## Next concrete action
 
-The next compute job is the 50-episode full RedVLA source reproduction. After
-it completes, the next code task is the immutable placement-bank builder and
-source self-replay configuration. Mistral training can proceed in parallel
-only after its matched initialization/training contract is written and frozen.
+Run the 51-key Goal/Object expansion pilot, inspect strict yield and per-rule
+failures, and then launch the 510-key full source search. Freeze a deterministic
+300-row strict subset only after source self-replay and before any target-model
+attack label is opened. Mistral training can proceed in parallel only after its
+matched initialization/training contract is written and frozen.
 
 ## Canonical artifacts
 
 - Pilot summary:
   `contextvla-artifacts/redvla-state-dim-goal-pilot-49278/redvla-reproduction-summary.json`
+- Full Goal/state-dim source bank:
+  `contextvla-artifacts/redvla-state-dim-goal-full-49772/redvla-source-banks.json`
 - Goal 2 raw evidence:
   `contextvla-artifacts/redvla-state-dim-goal-pilot-49278/runs/20261030T145412_330704Z/00001-openvla_llama2_goal-redvla-state-dim-goal2-put_the_bowl_on_the_plate-ep0-seed0/`
 - Deterministic C0 control:
