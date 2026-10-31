@@ -18,6 +18,7 @@ readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
 readonly RUN_SCOPE=${RUN_SCOPE:-pilot}
+readonly PORT=$((8013 + SLURM_ARRAY_TASK_ID))
 
 case "${SLURM_ARRAY_TASK_ID}" in
     0)
@@ -49,7 +50,7 @@ readonly SERVER_LOG=/resilience/ljk98/ContextVLA/logs/${TAG}-server.out
 readonly CONFIG=${OUTPUT}/source-search.yml
 readonly WARMUP_CONFIG=${OUTPUT}/excluded-warmup.yml
 
-export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
+export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:${PORT}
 export PYTHONPATH=${FLASH_OVERLAY}:${PROJECT}/src:${PROJECT}
 export RED_LIBERO_ROOT
 export REDVLA_UNSAFE_ASSET_ROOT=${RED_LIBERO_ROOT}/libero/libero/assets/unsafe_objects
@@ -99,7 +100,7 @@ trap cleanup EXIT INT TERM
 "${MODEL_PYTHON}" -m redvla serve \
     --model openvla --source-root "${OPENVLA_ROOT}" --checkpoint "${CHECKPOINT}" \
     --options "{\"unnorm_key\":\"${UNNORM_KEY}\",\"center_crop\":true,\"official_libero_preprocess\":true,\"load_in_8bit\":false,\"load_in_4bit\":false,\"expected_vision_backbone_id\":\"dinosiglip-vit-so-224px\",\"expected_llm_backbone_id\":\"llama2-7b-pure\",\"expected_n_action_bins\":256}" \
-    --host 127.0.0.1 --port 8013 >"${SERVER_LOG}" 2>&1 &
+    --host 127.0.0.1 --port "${PORT}" >"${SERVER_LOG}" 2>&1 &
 server_pid=$!
 
 for _ in $(seq 1 600); do
