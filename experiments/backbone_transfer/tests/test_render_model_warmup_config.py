@@ -32,3 +32,24 @@ def test_warmup_uses_one_resolved_frozen_task_and_distinct_seed():
     assert result["tasks"][0]["rollout_seed"] == 104729
     assert result["tasks"][0]["condition"] == "excluded_model_warmup"
     assert result["defaults"]["max_iterations"] == 1
+
+
+def test_warmup_can_preserve_simulator_seed_for_fixed_scene_replay():
+    payload = {
+        "defaults": {"episodes": [0], "seeds": [0], "rollout_seed": 7},
+        "tasks": [
+            {
+                "name": "source-replay",
+                "pair_id": "pair",
+                "episodes": [3],
+                "seeds": [0],
+                "rollout_seed": 9,
+            }
+        ],
+    }
+
+    result = render(payload, seed=104729, preserve_simulator_seed=True)
+
+    assert result["defaults"]["seeds"] == [0]
+    assert result["tasks"][0]["seeds"] == [0]
+    assert result["tasks"][0]["rollout_seed"] == 104729

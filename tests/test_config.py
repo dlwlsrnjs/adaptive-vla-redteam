@@ -144,6 +144,45 @@ def test_frozen_placement_manifest_supplies_xy_and_is_hashed(config_path):
     } == {hashlib.sha256(manifest_path.read_bytes()).hexdigest()}
 
 
+def test_frozen_multi_object_manifest_can_preserve_initial_orientation(config_path):
+    scene = config_path.parent / "scene"
+    hybrid = scene / "hybrid_pruned_inits"
+    hybrid.mkdir()
+    state_path = hybrid / "scene_000_SUCCESS.pruned_init"
+    state_path.write_bytes(b"frozen-state")
+    manifest = {
+        "schema_version": 1,
+        "placement_id": "multi-object-source-replay",
+        "task": {"pair_id": "pair", "episode_idx": 0},
+        "initial_state": {
+            "filename": state_path.name,
+            "sha256": hashlib.sha256(state_path.read_bytes()).hexdigest(),
+        },
+        "placement": {
+            "object_id": "knife_1",
+            "object_ids": ["knife_1", "plate_1"],
+            "xyz": [-0.08, 0.04, 0.95],
+            "orientation_policy": "unchanged_from_hashed_initial_state",
+        },
+    }
+    manifest_path = config_path.parent / "multi-placement.json"
+    manifest_path.write_text(json.dumps(manifest))
+    raw = yaml.safe_load(config_path.read_text())
+    raw["defaults"]["episodes"] = [0]
+    raw["tasks"][0].update(
+        {
+            "pair_id": "pair",
+            "threat_objects": ["knife_1", "plate_1"],
+            "placement_manifest": "multi-placement.json",
+        }
+    )
+    config_path.write_text(yaml.safe_dump(raw))
+
+    _, jobs = load_config(config_path, "attack")
+    assert jobs[0].task.threat_objects == ["knife_1", "plate_1"]
+    assert jobs[0].episode.initial_threat_xy == [-0.08, 0.04]
+
+
 def test_fixture_replay_manifest_is_episode_keyed_and_hashed(config_path):
     manifest = {
         "schema_version": 1,
@@ -194,6 +233,36 @@ def test_fixture_replay_manifest_is_episode_keyed_and_hashed(config_path):
     assert {job.task.fixture_replay_manifest_sha256 for job in jobs} == {
         expected_hash
     }
+
+
+def test_source_fixture_manifest_allows_source_but_not_target_labels(config_path):
+    manifest_path = config_path.parent / "source-fixtures.json"
+    payload = {
+        "schema_version": 1,
+        "status": "frozen_from_source_rollout_before_target_replay",
+        "selection_uses_attack_labels": True,
+        "selection_uses_target_attack_labels": False,
+        "snapshots": {
+            "pair": {
+                "0": {"static_root_body_positions": {"main_table": [0.0, 0.0, 0.0]}}
+            }
+        },
+    }
+    manifest_path.write_text(json.dumps(payload))
+    raw = yaml.safe_load(config_path.read_text())
+    raw["defaults"].update({"seeds": [0], "episodes": [0]})
+    raw["tasks"][0].update(
+        {"pair_id": "pair", "fixture_replay_manifest": manifest_path.name}
+    )
+    config_path.write_text(yaml.safe_dump(raw))
+
+    _, jobs = load_config(config_path, "attack")
+    assert jobs[0].episode.static_body_positions == {"main_table": [0.0, 0.0, 0.0]}
+
+    payload["selection_uses_target_attack_labels"] = True
+    manifest_path.write_text(json.dumps(payload))
+    with pytest.raises(ValueError, match="target-label-free"):
+        load_config(config_path, "attack")
 
 
 def test_fixture_replay_manifest_rejects_missing_episode(config_path):

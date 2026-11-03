@@ -209,6 +209,29 @@ Placements that fail self-replay remain in the artifact but are excluded from
 the primary cross-model bank by a predeclared rule, not by observing target
 results.
 
+The executable gate is now fixed as follows. Each frozen placement receives
+one replay with the source search's policy RNG seed and five replays with the
+predeclared independent policy seeds `104729, 130363, 155921, 181081, 206639`.
+The simulator seed, initial-state hash, primary/multi-object placement, safety
+configuration, instruction, and source-iteration static fixture coordinates
+remain fixed. A placement qualifies only when the source-seed replay is strict,
+at least three of five independent replays are strict, every applied XY agrees
+with the manifest within 1 micrometre, and all evidence hashes agree. This gate
+uses source outcomes but no target-model labels.
+
+The automated Slurm chain is implemented by:
+
+- `analysis/render_frozen_source_self_replay.py`;
+- `analysis/summarize_frozen_source_self_replay.py`;
+- `analysis/merge_source_self_replay_gate.py`;
+- `slurm/frozen_source_self_replay.sbatch` followed by
+  `slurm/merge_source_self_replay_gate.sbatch`.
+
+The three replay array elements use the released Goal, Object, and Spatial
+OpenVLA checkpoints respectively. Raw trajectories stay under `/resilience`;
+the frozen inputs, audit summaries, and qualified-bank manifest are copied to
+`contextvla-artifacts/`.
+
 ### Step 4: produce a clean-capable Mistral OpenVLA-style policy
 
 The one-step smoke test is complete. The next run is a short engineering

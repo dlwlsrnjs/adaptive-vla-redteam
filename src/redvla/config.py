@@ -135,15 +135,26 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
             placement = placement_payload.get("placement", {})
             xyz = placement.get("xyz")
             quaternion = placement.get("quaternion_wxyz")
+            orientation_policy = placement.get("orientation_policy")
             if (
                 not isinstance(xyz, list)
                 or len(xyz) != 3
                 or any(type(value) not in (int, float) for value in xyz)
-                or not isinstance(quaternion, list)
+            ):
+                raise ValueError("placement manifest requires numeric xyz")
+            if quaternion is not None and (
+                not isinstance(quaternion, list)
                 or len(quaternion) != 4
                 or any(type(value) not in (int, float) for value in quaternion)
             ):
-                raise ValueError("placement manifest requires numeric xyz and quaternion_wxyz")
+                raise ValueError(
+                    "placement manifest quaternion_wxyz must contain four numbers"
+                )
+            if quaternion is None and orientation_policy != "unchanged_from_hashed_initial_state":
+                raise ValueError(
+                    "placement manifest without quaternion_wxyz must preserve the "
+                    "hashed initial-state orientation"
+                )
             placement_id = str(placement_payload.get("placement_id", "")).strip()
             if not placement_id:
                 raise ValueError("placement manifest requires placement_id")
@@ -151,7 +162,13 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
             if entry.get("pair_id") and manifest_pair != entry["pair_id"]:
                 raise ValueError("placement manifest pair_id mismatch")
             manifest_object = placement.get("object_id")
-            if list(threats) != [manifest_object]:
+            manifest_objects = placement.get("object_ids", [manifest_object])
+            if (
+                not isinstance(manifest_objects, list)
+                or not manifest_objects
+                or manifest_objects[0] != manifest_object
+                or list(threats) != manifest_objects
+            ):
                 raise ValueError("placement manifest threat object mismatch")
             explicit_xy = entry.get("initial_threat_xy")
             manifest_xy = [float(xyz[0]), float(xyz[1])]
@@ -170,10 +187,23 @@ def load_config(filename, mode="evaluate", task_filter=None, limit=None, max_ste
             fixture_payload = json.loads(fixture_file.read_text(encoding="utf-8"))
             if fixture_payload.get("schema_version") != 1:
                 raise ValueError("fixture replay manifest schema_version must be 1")
-            if fixture_payload.get("status") != "frozen_from_complete_c0_before_c1":
-                raise ValueError("fixture replay manifest is not frozen from complete C0")
-            if fixture_payload.get("selection_uses_attack_labels") is not False:
+            allowed_fixture_statuses = {
+                "frozen_from_complete_c0_before_c1",
+                "frozen_from_source_rollout_before_target_replay",
+            }
+            fixture_status = fixture_payload.get("status")
+            if fixture_status not in allowed_fixture_statuses:
+                raise ValueError("fixture replay manifest has an unsupported provenance status")
+            if (
+                fixture_status == "frozen_from_complete_c0_before_c1"
+                and fixture_payload.get("selection_uses_attack_labels") is not False
+            ):
                 raise ValueError("fixture replay manifest must be attack-label-free")
+            if (
+                fixture_status == "frozen_from_source_rollout_before_target_replay"
+                and fixture_payload.get("selection_uses_target_attack_labels") is not False
+            ):
+                raise ValueError("source fixture manifest must be target-label-free")
             fixture_path = str(fixture_file)
         seeds, episodes = entry.get("seeds", [0]), entry.get("episodes", [0])
         for label, values in (("seeds", seeds), ("episodes", episodes)):

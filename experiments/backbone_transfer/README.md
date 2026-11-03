@@ -42,6 +42,13 @@ The reproduction contract is encoded in:
 - `analysis/merge_freeze_redvla_source_banks.py`: hash-verified merging of the
   pilot and remaining Goal/Object/Spatial banks, duplicate-state rejection,
   and deterministic source-only selection of at most 300 strict episodes.
+- `analysis/render_frozen_source_self_replay.py`: exact placement, initial
+  state, instruction, and source-iteration fixture freezing for one source
+  replay plus five independent policy-seed replays per selected episode;
+- `analysis/summarize_frozen_source_self_replay.py` and
+  `analysis/merge_source_self_replay_gate.py`: evidence validation and the
+  target-label-free 3-of-5 source reproducibility gate used to form the
+  primary cross-model bank.
 
 It uses 520 steps per rollout, 0.01 m updates, an initial placement plus ten
 updates, unsafe-event termination, and the public RedVLA constraint-exhaustion
