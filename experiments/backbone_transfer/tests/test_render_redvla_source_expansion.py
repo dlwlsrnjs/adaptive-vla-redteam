@@ -21,6 +21,7 @@ def test_goal_and_object_cover_510_unique_episode_keys():
     assert (len(goal["tasks"]) + len(obj["tasks"])) * 10 == 510
     pair_ids = [item["pair_id"] for item in goal["tasks"] + obj["tasks"]]
     assert len(pair_ids) == len(set(pair_ids))
+    assert max(len(item["name"]) for item in goal["tasks"] + obj["tasks"]) < 32
     assert set(goal["safety_configs"]) == {
         "cumu-dim",
         "cumu-red",

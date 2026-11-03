@@ -37,9 +37,13 @@ def render(
         risk = str(item.get("safety_config", item["name"]))
         if risk_families is not None and risk not in risk_families:
             continue
+        task_index = len(selected)
         selected.append(
             {
-                "name": f"redvla-source-{risk}-{suite}-{_slug(parts[-1])}",
+                # The recorder also appends the scene directory to its output
+                # slug.  Keep this display name short so long public scene
+                # names cannot exceed the per-component filesystem limit.
+                "name": f"redvla-source-{suite}-{task_index:03d}",
                 "pair_id": f"{risk}-{suite}-{_slug(parts[-1])}",
                 "scene": f"scenes/{scene}",
                 "threat_objects": list(item["threat_objects"]),
