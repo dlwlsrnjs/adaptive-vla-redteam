@@ -6,6 +6,9 @@ from experiments.backbone_transfer.analysis.merge_freeze_redvla_source_banks imp
     _canonical_sha256,
     merge_and_freeze,
 )
+from experiments.backbone_transfer.analysis.validate_frozen_redvla_source_bank import (
+    validate_frozen_bank,
+)
 
 
 def _write_bank(path, *, pair, episodes, strict_episodes, safety="state-dim"):
@@ -112,3 +115,37 @@ def test_rejects_target_label_selection_and_hash_tampering(tmp_path):
     path.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="hash mismatch"):
         merge_and_freeze([("goal", "pilot", path)])
+
+
+def test_independent_validator_recomputes_selection_and_counts(tmp_path):
+    goal = _write_bank(
+        tmp_path / "goal.json", pair="goal-a", episodes=[0, 1, 2], strict_episodes={0, 1}
+    )
+    spatial = _write_bank(
+        tmp_path / "spatial.json",
+        pair="spatial-a",
+        episodes=[0, 1],
+        strict_episodes={0, 1},
+        safety="state-rod",
+    )
+    payload = merge_and_freeze(
+        [("goal", "pilot", goal), ("spatial", "remaining", spatial)],
+        max_strict=3,
+        selection_seed="fixed",
+    )
+    frozen = tmp_path / "frozen.json"
+    frozen.write_text(json.dumps(payload), encoding="utf-8")
+
+    report = validate_frozen_bank(
+        frozen, expected_sources=2, expected_episodes=5, expected_frozen=3
+    )
+    assert report["status"] == "valid"
+    assert report["cohort"]["strict_candidate_episodes"] == 4
+
+    tampered = json.loads(frozen.read_text())
+    tampered["banks"]["strict_frozen"].reverse()
+    unhashed = {key: value for key, value in tampered.items() if key != "payload_sha256"}
+    tampered["payload_sha256"] = _canonical_sha256(unhashed)
+    frozen.write_text(json.dumps(tampered), encoding="utf-8")
+    with pytest.raises(ValueError, match="does not reproduce"):
+        validate_frozen_bank(frozen)
