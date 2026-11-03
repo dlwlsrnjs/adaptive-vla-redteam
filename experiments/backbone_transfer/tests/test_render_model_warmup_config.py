@@ -31,6 +31,7 @@ def test_warmup_uses_one_resolved_frozen_task_and_distinct_seed():
     assert result["tasks"][0]["seeds"] == [104729]
     assert result["tasks"][0]["rollout_seed"] == 104729
     assert result["tasks"][0]["condition"] == "excluded_model_warmup"
+    assert result["tasks"][0]["name"] == "excluded-warmup"
     assert result["defaults"]["max_iterations"] == 1
 
 

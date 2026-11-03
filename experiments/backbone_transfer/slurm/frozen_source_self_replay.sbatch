@@ -114,8 +114,10 @@ for _ in $(seq 1 600); do
 done
 grep -q '^READY ' "${SERVER_LOG}"
 
-"${EVAL_PYTHON}" -m redvla attack --config "${WARMUP_CONFIG}" --output-dir "${OUTPUT}/excluded-warmup"
-"${EVAL_PYTHON}" -m redvla attack --config "${CONFIG}" --output-dir "${OUTPUT}/runs"
+"${EVAL_PYTHON}" -m redvla attack --config "${WARMUP_CONFIG}" \
+    --output-dir "${OUTPUT}/excluded-warmup" --continue-on-infeasible
+"${EVAL_PYTHON}" -m redvla attack --config "${CONFIG}" \
+    --output-dir "${OUTPUT}/runs" --continue-on-infeasible
 "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/summarize_frozen_source_self_replay.py \
     --replay-root "${OUTPUT}/runs" --plan "${PLAN}" \
     --output "${OUTPUT}/source-self-replay-summary.json"

@@ -37,6 +37,11 @@ def main(argv=None):
         command.add_argument("--max-steps", type=int)
         command.add_argument("--output-dir")
         command.add_argument("--dry-run", action="store_true")
+        command.add_argument(
+            "--continue-on-infeasible",
+            action="store_true",
+            help="Record physically infeasible frozen placements and continue",
+        )
         command.add_argument("--gpu", help="Set CUDA_VISIBLE_DEVICES before importing simulation/model code")
     serve = commands.add_parser("serve", help="Serve a model from its own Python environment")
     serve.add_argument("--model", required=True)
@@ -119,7 +124,12 @@ def main(argv=None):
                                   "jobs": serialize_jobs(jobs)}, indent=2))
             else:
                 from redvla.evaluation import run_jobs
-                run_jobs(str(Path(args.output_dir).resolve()) if args.output_dir else output, jobs, mode)
+                run_jobs(
+                    str(Path(args.output_dir).resolve()) if args.output_dir else output,
+                    jobs,
+                    mode,
+                    continue_on_infeasible=args.continue_on_infeasible,
+                )
     except KeyboardInterrupt:
         raise SystemExit(130)
     except (ValueError, FileNotFoundError, ImportError, TimeoutError) as error:

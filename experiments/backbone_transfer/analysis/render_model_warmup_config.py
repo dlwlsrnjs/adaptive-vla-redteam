@@ -36,7 +36,9 @@ def render(
     task["max_iterations"] = 1
     task["save_videos"] = False
     task["condition"] = "excluded_model_warmup"
-    task["name"] = f"excluded-warmup-{task.get('pair_id', 'task')}"
+    # Keep the filesystem component short even when public task and scene names
+    # are already close to NAME_MAX.
+    task["name"] = "excluded-warmup"
     result["tasks"] = [task]
     return result
 

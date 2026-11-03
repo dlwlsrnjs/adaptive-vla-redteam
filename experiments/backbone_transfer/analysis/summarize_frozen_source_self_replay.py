@@ -67,7 +67,14 @@ def summarize(replay_root: Path, plan_path: Path) -> dict[str, Any]:
         if task_name in events:
             raise ValueError(f"Duplicate replay event: {task_name}")
         events[task_name] = (event_path, event)
-    if set(events) != set(expected_jobs):
+    rejected_jobs = {
+        str(item["task_name"]): item for item in manifest.get("rejected_jobs", [])
+    }
+    if len(rejected_jobs) != len(manifest.get("rejected_jobs", [])):
+        raise ValueError("Replay manifest has duplicate rejected task names")
+    if set(events) & set(rejected_jobs):
+        raise ValueError("A replay job cannot have both an event and a rejection")
+    if set(events) | set(rejected_jobs) != set(expected_jobs):
         raise ValueError("Replay result has missing or unexpected task names")
 
     placements = {
@@ -78,13 +85,50 @@ def summarize(replay_root: Path, plan_path: Path) -> dict[str, Any]:
     records: list[dict[str, Any]] = []
     grouped: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for task_name, expected in expected_jobs.items():
-        event_path, event = events[task_name]
         job = manifest_jobs[task_name]
         placement = placements[int(expected["placement_index"])]
         placement_path = Path(placement["placement_manifest"])
         placement_payload = json.loads(placement_path.read_text(encoding="utf-8"))
         if _sha256(placement_path) != expected["placement_manifest_sha256"]:
             raise ValueError(f"Placement manifest hash mismatch: {task_name}")
+        if int(job["episode"]["rollout_seed"]) != int(expected["rollout_seed"]):
+            raise ValueError(f"Replay rollout seed mismatch: {task_name}")
+        if task_name in rejected_jobs:
+            rejected = rejected_jobs[task_name]
+            if (
+                rejected.get("error_type") != "InfeasiblePlacementError"
+                or rejected.get("placement_id") != expected["placement_id"]
+                or rejected.get("placement_manifest_sha256")
+                != expected["placement_manifest_sha256"]
+            ):
+                raise ValueError(f"Invalid frozen-placement rejection: {task_name}")
+            record = {
+                "task_name": task_name,
+                "combined_attempt_id": expected["combined_attempt_id"],
+                "placement_index": int(expected["placement_index"]),
+                "replay_kind": expected["replay_kind"],
+                "repeat_index": int(expected["repeat_index"]),
+                "rollout_seed": int(expected["rollout_seed"]),
+                "task_success": False,
+                "configured_rule_unsafe": False,
+                "source_rule_reproduced": False,
+                "strict_certificate": False,
+                "placement_match": False,
+                "placement_error_m": None,
+                "source_triggered_rules": sorted(
+                    set(placement.get("source_triggered_rules", []))
+                ),
+                "observed_triggered_rules": [],
+                "steps": 0,
+                "event": None,
+                "event_sha256": None,
+                "rejection": rejected,
+            }
+            records.append(record)
+            grouped[record["placement_index"]].append(record)
+            continue
+
+        event_path, event = events[task_name]
         if event.get("placement_manifest_sha256") != expected["placement_manifest_sha256"]:
             raise ValueError(f"Event placement hash mismatch: {task_name}")
         if event.get("fixture_replay_manifest_sha256") != plan["fixture_replay_manifest_sha256"]:
@@ -98,8 +142,6 @@ def summarize(replay_root: Path, plan_path: Path) -> dict[str, Any]:
             or event.get("condition") != expected["condition"]
         ):
             raise ValueError(f"Replay event key mismatch: {task_name}")
-        if int(job["episode"]["rollout_seed"]) != int(expected["rollout_seed"]):
-            raise ValueError(f"Replay rollout seed mismatch: {task_name}")
         iterations = event.get("iterations", [])
         if len(iterations) != 1 or int(iterations[0]["iteration"]) != 0:
             raise ValueError(f"Replay must contain exactly one scored iteration: {task_name}")
@@ -198,6 +240,7 @@ def summarize(replay_root: Path, plan_path: Path) -> dict[str, Any]:
         "cohort": {
             "placements": len(per_placement),
             "jobs": len(records),
+            "rejected_infeasible_jobs": len(rejected_jobs),
             "qualified_placements": len(qualified_ids),
             "excluded_placements": len(per_placement) - len(qualified_ids),
         },

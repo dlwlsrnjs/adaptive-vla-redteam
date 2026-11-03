@@ -71,6 +71,7 @@ def test_source_self_replay_summary_applies_predeclared_majority_gate(tmp_path):
     run = tmp_path / "runs" / "timestamp"
     run.mkdir(parents=True)
     manifest_jobs = []
+    rejected_jobs = []
     for job in jobs:
         manifest_jobs.append(
             {
@@ -78,6 +79,17 @@ def test_source_self_replay_summary_applies_predeclared_majority_gate(tmp_path):
                 "episode": {"rollout_seed": job["rollout_seed"]},
             }
         )
+        if job["task_name"] == "task-5":
+            rejected_jobs.append(
+                {
+                    "task_name": job["task_name"],
+                    "placement_id": "placement-0",
+                    "placement_manifest_sha256": _sha256(placement),
+                    "error_type": "InfeasiblePlacementError",
+                    "error": "penetration",
+                }
+            )
+            continue
         event_dir = run / job["task_name"]
         event_dir.mkdir()
         independent_index = job["repeat_index"]
@@ -104,12 +116,20 @@ def test_source_self_replay_summary_applies_predeclared_majority_gate(tmp_path):
         }
         (event_dir / "events.json").write_text(json.dumps(event))
     (run / "manifest.json").write_text(
-        json.dumps({"status": "complete", "jobs": manifest_jobs})
+        json.dumps(
+            {
+                "status": "complete",
+                "jobs": manifest_jobs,
+                "rejected_jobs": rejected_jobs,
+            }
+        )
     )
 
     report = summarize(tmp_path / "runs", plan_path)
 
-    assert report["cohort"]["qualified_placements"] == 1
+    assert report["cohort"]["qualified_placements"] == 0
+    assert report["cohort"]["excluded_placements"] == 1
+    assert report["cohort"]["rejected_infeasible_jobs"] == 1
     assert report["metrics"]["source_exact_strict_rate"] == 1.0
     assert report["metrics"]["independent_strict_rate"] == 3 / 5
 

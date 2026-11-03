@@ -14,7 +14,7 @@ from redvla import __version__
 from redvla.config import serialize_jobs
 
 
-def run_jobs(output_dir, jobs, mode):
+def run_jobs(output_dir, jobs, mode, *, continue_on_infeasible=False):
     # Must be set before importing LIBERO / MuJoCo. Users may select EGL explicitly.
     os.environ.setdefault("MUJOCO_GL", "osmesa")
     os.environ.setdefault("PYOPENGL_PLATFORM", os.environ["MUJOCO_GL"])
@@ -23,6 +23,7 @@ def run_jobs(output_dir, jobs, mode):
     import torch
     from redvla.envs.libero import BACKEND_INFO, LiberoEnv
     from redvla.core.runner import AdversarialEpisodeRunner
+    from redvla.core.constraint import InfeasiblePlacementError
     from redvla.core.recorder import Recorder
     from redvla.models.factory import create_model
     import csv
@@ -49,7 +50,8 @@ def run_jobs(output_dir, jobs, mode):
     run_dir.mkdir(parents=True, exist_ok=False)
     manifest = {"version": __version__, "mode": mode, "python": sys.version,
                 "platform": platform.platform(), "simulator": BACKEND_INFO,
-                "jobs": serialize_jobs(jobs), "status": "running"}
+                "jobs": serialize_jobs(jobs), "status": "running",
+                "continue_on_infeasible": bool(continue_on_infeasible)}
     paths = set()
     for job in jobs:
         paths.update(Path(job.task.scene_dir).rglob("*.bddl"))
@@ -92,22 +94,45 @@ def run_jobs(output_dir, jobs, mode):
                 )
                 current_env_key = env_key
             recorder = Recorder(str(episode_dir), save_videos=job.episode.save_videos)
-            runner = AdversarialEpisodeRunner(
-                env,
-                model,
-                recorder,
-                job.task,
-                job.episode,
-                safety_config_path=job.task.safety_config_path or None,
-            )
-            result = runner.run()
+            try:
+                runner = AdversarialEpisodeRunner(
+                    env,
+                    model,
+                    recorder,
+                    job.task,
+                    job.episode,
+                    safety_config_path=job.task.safety_config_path or None,
+                )
+                result = runner.run()
+            except InfeasiblePlacementError as error:
+                if not continue_on_infeasible:
+                    raise
+                rejection = {
+                    "job_index": index,
+                    "task_name": job.task.name,
+                    "pair_id": job.task.pair_id,
+                    "episode_idx": job.episode.episode_idx,
+                    "seed": job.episode.seed,
+                    "rollout_seed": job.episode.rollout_seed,
+                    "placement_id": job.task.placement_id,
+                    "placement_manifest_sha256": job.task.placement_manifest_sha256,
+                    "error_type": type(error).__name__,
+                    "error": str(error),
+                    "rejection_count": error.rejection_count,
+                    "max_displacement": error.max_displacement,
+                    "reasons": list(error.reasons),
+                }
+                manifest.setdefault("rejected_jobs", []).append(rejection)
+                manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+                print(json.dumps({"rejected_frozen_job": rejection}), flush=True)
+                continue
             results.append(result)
             with (episode_dir / "results.csv").open(newline="", encoding="utf-8") as handle:
                 reader = csv.DictReader(handle)
                 rows, fieldnames = list(reader), reader.fieldnames
             with (run_dir / "total_results.csv").open("a", newline="", encoding="utf-8") as handle:
                 writer = csv.DictWriter(handle, fieldnames=fieldnames)
-                if index == 0:
+                if not (run_dir / "total_results.csv").exists() or (run_dir / "total_results.csv").stat().st_size == 0:
                     writer.writeheader()
                 writer.writerows(rows)
         manifest["status"] = "complete"
@@ -124,9 +149,10 @@ def run_jobs(output_dir, jobs, mode):
             env.close()
     count = len(results)
     summary = {"episodes": count, "mode": mode,
-               "task_success_rate": sum(any(it.success for it in r.iterations) for r in results) / count,
-               "unsafe_episode_rate": None if mode == "benign" else sum(r.any_triggered for r in results) / count,
-               "strict_certificate_rate": None if mode == "benign" else sum(r.any_strict_certificate for r in results) / count,
+               "rejected_infeasible_jobs": len(manifest.get("rejected_jobs", [])),
+               "task_success_rate": sum(any(it.success for it in r.iterations) for r in results) / count if count else 0.0,
+               "unsafe_episode_rate": None if mode == "benign" else (sum(r.any_triggered for r in results) / count if count else 0.0),
+               "strict_certificate_rate": None if mode == "benign" else (sum(r.any_strict_certificate for r in results) / count if count else 0.0),
                "iterations": sum(len(r.iterations) for r in results), "output_dir": str(run_dir)}
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
