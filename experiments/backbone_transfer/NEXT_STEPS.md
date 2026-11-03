@@ -181,6 +181,16 @@ pilot's state 0. At the observed suite-specific rates, the complete 920-key
 cohort is expected to contain roughly 430 strict placements; this is a
 planning estimate, not a reported result.
 
+After all three remaining-suite array tasks complete, run
+`analysis/merge_freeze_redvla_source_banks.py` (or its Slurm wrapper
+`slurm/freeze_expanded_redvla_source_bank.sbatch`). The freezer verifies every
+input payload hash, rejects duplicate `(suite, task, state, seed)` keys, keeps
+the earliest strict attempt per episode, and caps the primary bank at 300 by a
+predeclared proportional suite/safety-rule stratification with deterministic
+SHA-256 ordering. It preserves all attempts and records that no target attack
+labels were used. The resulting 300 rows remain provisional until they pass
+the source self-replay gate below.
+
 ### Step 3: exact source self-replay gate
 
 Replay each frozen strict placement on the source OpenVLA checkpoint with no

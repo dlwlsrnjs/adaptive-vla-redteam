@@ -39,6 +39,9 @@ The reproduction contract is encoded in:
 - `analysis/build_redvla_source_banks.py`: target-label-free freezing of every
   attempted placement into a primary strict bank and an unsafe-only diagnostic
   bank, with evidence and payload hashes.
+- `analysis/merge_freeze_redvla_source_banks.py`: hash-verified merging of the
+  pilot and remaining Goal/Object/Spatial banks, duplicate-state rejection,
+  and deterministic source-only selection of at most 300 strict episodes.
 
 It uses 520 steps per rollout, 0.01 m updates, an initial placement plus ten
 updates, unsafe-event termination, and the public RedVLA constraint-exhaustion
