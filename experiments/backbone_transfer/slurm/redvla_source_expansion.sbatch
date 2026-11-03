@@ -44,8 +44,12 @@ esac
 
 case "${RUN_SCOPE}" in
     pilot) readonly EPISODE_ARGS=(--episodes 0); readonly EPISODES_PER_TASK=1 ;;
+    remaining)
+        readonly EPISODE_ARGS=(--episodes 1 2 3 4 5 6 7 8 9)
+        readonly EPISODES_PER_TASK=9
+        ;;
     full) readonly EPISODE_ARGS=(); readonly EPISODES_PER_TASK=10 ;;
-    *) echo "RUN_SCOPE must be pilot or full" >&2; exit 2 ;;
+    *) echo "RUN_SCOPE must be pilot, remaining, or full" >&2; exit 2 ;;
 esac
 
 readonly EXPECTED_EPISODES=$((EXPECTED_TASKS * EPISODES_PER_TASK))

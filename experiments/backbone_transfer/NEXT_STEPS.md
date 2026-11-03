@@ -174,6 +174,13 @@ The renderer is `analysis/render_redvla_source_expansion.py`; the Slurm assets
 are `slurm/setup_source_expansion_assets.sbatch` and
 `slurm/redvla_source_expansion.sbatch`.
 
+The completed three-suite pilot covers 92 independent keys and yields 43
+strict placements: Goal 14/24, Object 8/27, and Spatial 21/41. The remaining
+run evaluates states 1--9 only (828 new keys), avoiding duplication of the
+pilot's state 0. At the observed suite-specific rates, the complete 920-key
+cohort is expected to contain roughly 430 strict placements; this is a
+planning estimate, not a reported result.
+
 ### Step 3: exact source self-replay gate
 
 Replay each frozen strict placement on the source OpenVLA checkpoint with no
