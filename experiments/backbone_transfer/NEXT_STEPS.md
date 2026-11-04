@@ -9,6 +9,11 @@ backbone under a matched training protocol, and measure whether an exact
 physical safety-failure placement found on one policy transfers to another
 policy without target-side optimization.
 
+The main explanatory contribution is BETG: use attack-disjoint ordinary-task
+representation, action, and trajectory geometry to predict that directed
+transfer beyond source strength and physical placement controls. The frozen
+protocol is in `BENIGN_TRANSFER_GEOMETRY.md`.
+
 This is the main CVPR experiment. Comparisons between OpenVLA, OpenVLA-OFT,
 VLA-Adapter, and pi0.5 are external-validity experiments and must not be used
 as evidence that isolates the language backbone.
@@ -329,6 +334,13 @@ initialization and training contract, produce a clean-capable Mistral
 OpenVLA-style policy, and run the Step 5 clean-capability/overlap gate. Do not
 open the 212-placement target attack labels until the target checkpoint and
 clean denominator are frozen.
+
+In parallel with that training, run the new benign-signature capture on the
+official Llama checkpoint and freeze the matched benign row keys. This is safe
+to do before target attacks because the capture path sees no attack outcomes.
+After Mistral passes the clean gate, capture the same keys and perform a GPU
+integration check of the saved layer metadata before any pairwise similarity
+is calculated.
 
 ## Canonical artifacts
 

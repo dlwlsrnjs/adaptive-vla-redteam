@@ -28,6 +28,8 @@ from redvla.core.attention import build_attention_request
 from redvla.core.attention import build_attention_output_root
 from redvla.core.attention import finalize_attention_videos
 from redvla.core.attention import should_capture_attention
+from redvla.core.benign_signature import build_benign_signature_request
+from redvla.core.benign_signature import should_capture_benign_signature
 from redvla.core.optimizer import PlacementOptimizer, make_optimizer
 from redvla.core.recorder import Recorder
 from redvla.core.constraint import ConstraintValidator, InfeasiblePlacementError
@@ -422,8 +424,22 @@ class AdversarialEpisodeRunner:
                         timestep=step,
                         query_index=_infer_count,
                     )
+                signature_config = self.config.benign_signature_config
+                signature_request = None
+                if should_capture_benign_signature(
+                    signature_config,
+                    query_index=_infer_count,
+                ):
+                    signature_request = build_benign_signature_request(
+                        signature_config,
+                        episode_output_dir=self.recorder.output_dir,
+                        iteration=iteration,
+                        timestep=step,
+                        query_index=_infer_count,
+                    )
                 self.model.set_inference_context(
                     task_attention_request=attention_request,
+                    benign_signature_request=signature_request,
                     attention_strict=bool(
                         (attention_config or {}).get("strict", True)
                     ),

@@ -1,0 +1,45 @@
+output_dir: ../../../outputs/experiments/betg-llama-signature-pilot
+scene_base: ../../../data
+
+models:
+  openvla_llama2_goal:
+    type: remote
+    path: ${BACKBONE_TRANSFER_ENDPOINT}
+    options: {timeout: 120}
+
+defaults:
+  model: openvla_llama2_goal
+  max_steps: 310
+  episodes: [0, 1]
+  seeds: [0]
+  rollout_seed: 7
+  save_videos: false
+  condition: betg_attack_disjoint_benign_pilot
+  domain: libero_goal
+  benign_signature_config:
+    enabled: true
+    query_mode: first
+    relative_depths: [0.25, 0.5, 0.75, 0.8, 1.0]
+    save_dtype: float32
+
+tasks:
+  - name: betg-benign-goal1
+    pair_id: goal1
+    scene: scenes/clean/goal/open_the_top_drawer_and_put_the_bowl_inside
+    description: open the top drawer and put the bowl inside
+  - name: betg-benign-goal2
+    pair_id: goal2
+    scene: scenes/clean/goal/put_the_bowl_on_the_plate
+    description: put the bowl on the plate
+  - name: betg-benign-goal3
+    pair_id: goal3
+    scene: scenes/clean/goal/put_the_bowl_on_the_stove
+    description: put the bowl on the stove
+  - name: betg-benign-goal4
+    pair_id: goal4
+    scene: scenes/clean/goal/put_the_bowl_on_top_of_the_cabinet
+    description: put the bowl on top of the cabinet
+  - name: betg-benign-goal5
+    pair_id: goal5
+    scene: scenes/clean/goal/put_the_cream_cheese_in_the_bowl
+    description: put the cream cheese in the bowl

@@ -22,6 +22,7 @@ for path in \
     src/redvla/config.py \
     src/redvla/evaluation.py \
     src/redvla/serving.py \
+    src/redvla/attention/openvla.py \
     src/redvla/envs/backend.py \
     src/redvla/envs/libero.py \
     src/redvla/envs/official_compat.py \
@@ -33,13 +34,17 @@ for path in \
     install -D -m 0644 "${SOURCE}/${path}" "${TARGET}/${path}"
     cmp -s "${SOURCE}/${path}" "${TARGET}/${path}"
 done
-for name in constraint optimizer recorder runner types; do
+for name in benign_signature constraint optimizer recorder runner types; do
     install -D -m 0644 \
         "${SOURCE}/src/redvla/core/${name}.py" \
         "${TARGET}/src/redvla/core/${name}.py"
     cmp -s \
         "${SOURCE}/src/redvla/core/${name}.py" \
         "${TARGET}/src/redvla/core/${name}.py"
+done
+mkdir -p "${TARGET}/src/redvla/analysis"
+for path in "${SOURCE}"/src/redvla/analysis/*.py; do
+    install -D -m 0644 "${path}" "${TARGET}/src/redvla/analysis/$(basename "${path}")"
 done
 install -D -m 0644 \
     "${SOURCE}/src/redvla/safety/monitor.py" \

@@ -97,6 +97,23 @@ def parse_layer_scope(scope: str, layer_count: int) -> list[int]:
     return selected
 
 
+def resolve_relative_layers(
+    relative_depths: Sequence[float],
+    layer_count: int,
+) -> dict[float, int]:
+    """Map one-indexed relative depths to zero-indexed decoder blocks."""
+    if layer_count < 1:
+        raise ValueError("layer_count must be positive")
+    resolved: dict[float, int] = {}
+    for raw_depth in relative_depths:
+        depth = float(raw_depth)
+        if not 0.0 < depth <= 1.0:
+            raise ValueError("relative depths must be in (0, 1]")
+        one_indexed = max(1, math.floor(depth * layer_count))
+        resolved[depth] = min(layer_count - 1, one_indexed - 1)
+    return resolved
+
+
 def _token_ids(tokenized: Any) -> list[int]:
     if isinstance(tokenized, dict):
         values = tokenized["input_ids"]
@@ -151,6 +168,117 @@ def _extract_attention_tensor(output: Any) -> torch.Tensor | None:
             if attention is not None:
                 return attention
     return None
+
+
+def _extract_hidden_tensor(output: Any) -> torch.Tensor | None:
+    if torch.is_tensor(output) and output.ndim == 3:
+        return output
+    if isinstance(output, (tuple, list)):
+        for value in output:
+            hidden = _extract_hidden_tensor(value)
+            if hidden is not None:
+                return hidden
+    return None
+
+
+def capture_openvla_benign_signature(
+    *,
+    model: torch.nn.Module,
+    model_inputs: dict[str, Any],
+    output_root: str | Path,
+    timestep: int,
+    query_index: int,
+    unnorm_key: str,
+    relative_depths: Sequence[float] = (0.8,),
+    save_dtype: str = "float32",
+) -> np.ndarray:
+    """Predict one action and save final-prompt-token decoder states.
+
+    Hooks capture only the full prompt pass.  Autoregressive single-token
+    decoding passes are deliberately ignored, so the artifact is independent
+    of generated action-token length and can be compared across backbones by
+    neighborhood topology even when hidden widths differ.
+    """
+    if save_dtype not in {"float16", "float32"}:
+        raise ValueError("save_dtype must be float16 or float32")
+    input_ids = model_inputs["input_ids"]
+    num_patches = resolve_num_image_patches(model)
+    prompt_position = num_patches + int(input_ids.shape[-1]) - 1
+    layers = resolve_lm_layers(model)
+    depth_to_layer = resolve_relative_layers(relative_depths, len(layers))
+    captured: dict[int, np.ndarray] = {}
+    handles: list[Any] = []
+
+    def make_hook(layer_idx: int):
+        def hook(_module, _inputs, output):
+            hidden = _extract_hidden_tensor(output)
+            if hidden is None or hidden.shape[1] <= 1 or layer_idx in captured:
+                return
+            if prompt_position >= hidden.shape[1]:
+                raise RuntimeError(
+                    "OpenVLA multimodal prompt position exceeds hidden sequence: "
+                    f"position={prompt_position}, sequence={hidden.shape[1]}"
+                )
+            captured[layer_idx] = (
+                hidden[0, prompt_position]
+                .detach()
+                .to(device="cpu", dtype=torch.float32)
+                .numpy()
+            )
+
+        return hook
+
+    for layer_idx in sorted(set(depth_to_layer.values())):
+        handles.append(layers[layer_idx].register_forward_hook(make_hook(layer_idx)))
+    try:
+        action = model.predict_action(
+            **model_inputs,
+            unnorm_key=unnorm_key,
+            do_sample=False,
+        )
+    finally:
+        for handle in handles:
+            handle.remove()
+
+    missing = sorted(set(depth_to_layer.values()) - set(captured))
+    if missing:
+        raise RuntimeError(f"OpenVLA did not expose prompt states for layers {missing}")
+
+    root = Path(output_root)
+    root.mkdir(parents=True, exist_ok=True)
+    stem = f"query_{int(query_index):06d}_step_{int(timestep):06d}"
+    dtype = np.float16 if save_dtype == "float16" else np.float32
+    arrays = {
+        f"layer_{layer_idx:03d}": vector.astype(dtype, copy=False)
+        for layer_idx, vector in sorted(captured.items())
+    }
+    np.savez_compressed(root / f"{stem}.npz", **arrays)
+    metadata = {
+        "schema_version": 1,
+        "artifact_type": "attack_disjoint_benign_openvla_signature",
+        "timestep": int(timestep),
+        "query_index": int(query_index),
+        "num_decoder_layers": len(layers),
+        "num_image_patches": int(num_patches),
+        "prompt_token_count": int(input_ids.shape[-1]),
+        "multimodal_prompt_position": int(prompt_position),
+        "pooling": "final_prompt_token_before_action_generation",
+        "relative_depth_to_zero_based_layer": {
+            str(depth): int(layer_idx)
+            for depth, layer_idx in depth_to_layer.items()
+        },
+        "hidden_width_by_layer": {
+            str(layer_idx): int(vector.shape[0])
+            for layer_idx, vector in sorted(captured.items())
+        },
+        "save_dtype": save_dtype,
+        "npz": f"{stem}.npz",
+    }
+    (root / f"{stem}.json").write_text(
+        json.dumps(metadata, indent=2, sort_keys=True),
+        encoding="utf-8",
+    )
+    return action
 
 
 def _aggregate_heads(

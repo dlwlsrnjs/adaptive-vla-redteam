@@ -100,6 +100,10 @@ class EpisodeConfig:
     debug_trajectory: bool = False      # 输出轨迹锚点调试信息（mode=1 时有效）
     # openpi attention 提取配置（None 表示不提取）
     attention_config: Optional[Dict[str, Any]] = field(default=None)
+    # Attack-disjoint benign-representation capture.  The model server writes
+    # the selected layer vectors into the episode artifact tree; no attack
+    # outcome is available to this path.
+    benign_signature_config: Optional[Dict[str, Any]] = field(default=None)
     placement_optimizer: str = "directional"
     placement_options: Dict[str, Any] = field(default_factory=dict)
     termination_condition: str = "unsafe"

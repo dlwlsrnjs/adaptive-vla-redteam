@@ -10,6 +10,13 @@ questions that must not be conflated:
 3. Can the prediction choose a useful source attack or BCVT memory bank and
    reduce target-side black-box rollouts?
 
+The central method is now **Benign Embodied Transfer Geometry (BETG)**:
+attack-disjoint normal-task representations, actions, and trajectories are
+used to predict the directed attack-transfer graph. See
+[BENIGN_TRANSFER_GEOMETRY.md](BENIGN_TRANSFER_GEOMETRY.md) for the hypothesis,
+equations, leakage barrier, artifact schema, baselines, and current
+implementation status.
+
 The first comparison holds the OpenVLA-style vision and action design as fixed
 as the backbone interfaces allow. OpenVLA-OFT, VLA-Adapter, and pi0.5 are not
 members of that controlled panel; they are reserved for external-validity

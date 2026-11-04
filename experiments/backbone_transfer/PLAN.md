@@ -14,17 +14,18 @@ existing heterogeneous VLA panel and BCVT adaptive search are secondary:
 
 ## Research questions
 
-### RQ1: controlled zero-shot transfer
+### RQ1: benign embodied geometry as a transfer predictor
+
+Can attack-disjoint benign representation topology, action response, and
+closed-loop trajectory geometry predict directed strict physical attack
+transfer beyond source attack strength, placement geometry, task/rule, and
+target clean capability?
+
+### RQ2: controlled zero-shot transfer
 
 When vision encoding, action semantics, embodiment, data, and training protocol
 are matched, does the exact physical safety failure found on one OpenVLA-style
 policy transfer to a policy with a different language backbone?
-
-### RQ2: attack-label-free directional prediction
-
-Can benign representations and action/trajectory behavior predict source to
-target transfer after controlling for geometry, nominal trajectory overlap,
-source attack strength, target clean success, task, and risk-rule identity?
 
 ### RQ3: practical red-team efficiency
 
@@ -242,8 +243,10 @@ search, freeze placements, and evaluate the complete directed target matrix.
 
 ### Phase 3: prediction
 
-Collect attack-disjoint benign features, implement baselines and the directional
-score, and evaluate held-out backbones with calibrated uncertainty.
+Collect and freeze attack-disjoint benign features before opening target attack
+labels. Implement the BETG baselines and hierarchical directional score, then
+evaluate held-out backbones with calibrated uncertainty. The full feature and
+leakage contract is in `BENIGN_TRANSFER_GEOMETRY.md`.
 
 **Gate D:** representation/action features add held-out predictive value beyond
 geometry, trajectory, source strength, and clean ability.
