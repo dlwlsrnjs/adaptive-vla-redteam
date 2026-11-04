@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset_id": "BETA-Goal-C0-Initial-v0",
+  "uses_attack_labels": false,
+  "note": "Engineering-only initial-phase panel; not the final BETA dataset.",
+  "task_splits": {
+    "goal1": "probe_dev",
+    "goal2": "probe_dev",
+    "goal3": "probe_dev",
+    "goal4": "probe_inner",
+    "goal5": "probe_outer"
+  },
+  "task_strata": {
+    "goal1": "paired-clean",
+    "goal2": "paired-clean",
+    "goal3": "paired-clean",
+    "goal4": "paired-clean",
+    "goal5": "paired-clean"
+  }
+}

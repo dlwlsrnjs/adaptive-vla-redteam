@@ -294,6 +294,24 @@ evaluation table as a dataset contribution.
 6. Do not expand to BETA-4 until the controlled model family uses matched
    multi-suite training data.
 
+## First executable engineering panel
+
+`BETA-Goal-C0-Initial-v0` now contains 50 identical initial observations from
+the previously validated five-task C0 cohort. It has 30 development, 10 inner,
+and 10 outer rows and uses no attack labels, attack search, or target outcome.
+It is intentionally limited to the initial phase and five tasks, so it is a
+pipeline and parity panel rather than the final dataset.
+
+The next executable compares each model on those exact 50 payloads without
+simulator stepping. For the official Llama checkpoint, every decoded first
+action must match the original C0 action within `1e-6`; otherwise hidden-state
+similarity is blocked because preprocessing or prompt construction has changed.
+The canonical local artifact is:
+
+```text
+/home/ljk98/POLY/contextvla-artifacts/beta-goal-c0-initial-v0/
+```
+
 ## Upstream references
 
 - [Official LIBERO datasets](https://libero-project.github.io/datasets): RGB,
