@@ -181,8 +181,10 @@ the training set.
   rule, and placement as appropriate.
 - Directed model pairs are not treated as independent merely because many
   rollout seeds exist below each pair.
-- Hyperparameters and checkpoint rules are frozen before target test labels
-  are opened.
+- Predictor families and hyperparameters may be selected on development
+  transfer pairs by recorded inner cross-validation. Checkpoint rules, outer
+  splits, metrics, and the selected specification for each outer fold are
+  frozen before that fold's target test labels are opened.
 
 ## Execution phases and gates
 
@@ -243,10 +245,11 @@ search, freeze placements, and evaluate the complete directed target matrix.
 
 ### Phase 3: prediction
 
-Collect and freeze attack-disjoint benign features before opening target attack
-labels. Implement the BETG baselines and hierarchical directional score, then
-evaluate held-out backbones with calibrated uncertainty. The full feature and
-leakage contract is in `BENIGN_TRANSFER_GEOMETRY.md`.
+Collect attack-disjoint benign features before opening outer target labels.
+Develop BETG through the recorded candidate-model ladder on development pairs,
+then freeze the selected specification per outer fold and evaluate held-out
+backbones with calibrated uncertainty. The adaptive-development and leakage
+contract is in `BENIGN_TRANSFER_GEOMETRY.md`.
 
 **Gate D:** representation/action features add held-out predictive value beyond
 geometry, trajectory, source strength, and clean ability.

@@ -57,16 +57,21 @@ training, or overall policy architectures also differ.
 
 ## Data partitions and leakage barrier
 
-Use three disjoint scene/state partitions:
+Use disjoint development and outer-test partitions:
 
-- `B_train`: benign tasks used to fit normalization and a transfer predictor;
-- `B_test`: benign tasks used to compute held-out pairwise features;
-- `A_test`: frozen physical attack placements and target outcomes.
+- `B_dev`: benign tasks used to develop representations and normalize features;
+- `A_dev`: directed attack-transfer pairs available only for inner model
+  selection;
+- `B_outer`: matched benign tasks for the held-out backbone or family;
+- `A_outer`: sealed attack outcomes for the held-out backbone or family.
 
-No target attack outcome may affect benign task selection, layer choice,
-similarity hyperparameters, source-bank membership, or predictor tuning. The
-qualified 212-placement source bank remains frozen before target labels are
-opened.
+No `A_outer` outcome may affect benign task selection, feature engineering,
+layer aggregation, similarity hyperparameters, source-bank membership, or
+predictor tuning for that outer fold. `A_dev` may be used to improve the
+method through inner cross-validation; otherwise there would be no principled
+way to learn a useful directional predictor. The qualified 212-placement
+source bank and each outer denominator remain frozen before the corresponding
+outer labels are opened.
 
 Every benign row must use the same `(suite, task, initial_state, camera,
 query_index)` key for every model. Failed clean tasks are retained with an
@@ -96,9 +101,11 @@ S_rep(i,j; omega,k)
   = (1/N) sum_n |K_i(n) intersect K_j(n)| / |K_i(n) union K_j(n)|
 ```
 
-The primary `k` is fixed before target labels are read and must be smaller than
-the benign panel. Linear CKA is a secondary representation baseline. The
-existing implementation supports different hidden widths for both measures.
+Candidate `k` values are selected inside `A_dev` by inner cross-validation and
+must be smaller than the benign panel. The grid itself and tie-breaking rule
+are recorded before an outer fold is opened. Linear CKA is a secondary
+representation baseline. The existing implementation supports different
+hidden widths for both measures.
 
 ### 2. Benign trajectory geometry
 
@@ -145,8 +152,9 @@ y_(i->j,a) = 1
 
 Pairwise representation and trajectory similarity are symmetric, but attack
 transfer is directional. Direction enters through source strength, source
-attack signature, and target clean response. The preregistered hierarchical
-logistic model is:
+attack signature, and target clean response. The following hierarchical
+logistic model is the **starting reference model**, not a permanently fixed
+final formula:
 
 ```text
 logit P(y_(i->j,a)=1) =
@@ -160,10 +168,50 @@ logit P(y_(i->j,a)=1) =
   + random_effect(task, rule, source, target, placement)
 ```
 
-The main scientific test is not whether the full model fits the observed
-matrix. It is whether benign features add held-out predictive value beyond
-source strength, placement geometry, task/rule, and target clean capability.
-Do not manually choose composite weights using target attack labels.
+The main scientific test is not whether one chosen formula fits the observed
+matrix. It is whether a method developed on `A_dev` gives held-out predictive
+value on `A_outer` beyond source strength, placement geometry, task/rule, and
+target clean capability. Formula changes are allowed while developing the
+method, but must be selected by a recorded inner-validation criterion rather
+than manually tuned on the current outer target.
+
+## Adaptive method-development protocol
+
+The method should improve as evidence arrives. Keep the scientific question
+and outer evaluation fixed, while allowing these components to evolve inside
+development folds:
+
+- which relative layers or layer aggregates are most predictive;
+- kNN `k`, cosine versus rank-based neighborhoods, CKA, and trajectory scales;
+- additive versus interaction terms such as `S_rep * source_strength`;
+- per-task, per-rule, and per-model random effects;
+- logistic, regularized logistic, monotonic GAM, and a shallow tree ensemble;
+- early, late, or reliability-weighted fusion of representation, action, and
+  trajectory views.
+
+Use a staged model ladder instead of immediately committing to one equation:
+
+1. `M0`: controls only;
+2. `M1`: additive benign similarities;
+3. `M2`: source-strength interactions and asymmetric target features;
+4. `M3`: monotonic nonlinear effects or a regularized GAM;
+5. `M4`: shallow tree ensemble as a nonlinear diagnostic, only when the number
+   of independent model pairs is sufficient.
+
+Select among these using nested leave-one-backbone-out validation on
+development models. The inner objective is primarily AUPRC, with Brier score
+and calibration as tie-breakers. Record every attempted specification and
+report the full model-selection path. Once an outer backbone is opened, do not
+retrofit the winning formula to its errors; improvements move to the next
+predeclared outer fold or a new confirmatory experiment.
+
+This distinction is deliberate:
+
+- **fixed:** threat model, attack bank, exact-replay rule, strict endpoint,
+  outer splits, baselines, and reported metrics;
+- **adaptive on development data:** feature construction, similarity measure,
+  interactions, fusion, and predictor family;
+- **never adaptive to the current outer labels:** model choice or threshold.
 
 ## Required baselines and evaluation
 
@@ -270,9 +318,10 @@ actions and end-effector trajectories remain in the existing rollout sidecars.
 | action-logit and entropy capture | not implemented |
 | clean-capable Mistral/Qwen/Gemma policies | not implemented |
 | cross-backbone attack-transfer matrix | not measured |
-| hierarchical predictor and held-out evaluation | not implemented |
+| nested model-selection ladder and held-out evaluation | specified, not implemented |
 | benign-only alignment intervention | not implemented |
 
 No transfer or predictive-performance claim is made by this document. It
-freezes the hypothesis, measurement contract, and leakage barrier before the
-target attack labels exist.
+locks the hypothesis, outer evaluation contract, and leakage barrier while
+leaving the predictor itself open to evidence-driven improvement on
+development folds.

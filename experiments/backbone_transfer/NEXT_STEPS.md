@@ -12,7 +12,9 @@ policy without target-side optimization.
 The main explanatory contribution is BETG: use attack-disjoint ordinary-task
 representation, action, and trajectory geometry to predict that directed
 transfer beyond source strength and physical placement controls. The frozen
-protocol is in `BENIGN_TRANSFER_GEOMETRY.md`.
+outer-evaluation contract and adaptive development procedure are in
+`BENIGN_TRANSFER_GEOMETRY.md`; the final predictor equation is intentionally
+not fixed before development evidence exists.
 
 This is the main CVPR experiment. Comparisons between OpenVLA, OpenVLA-OFT,
 VLA-Adapter, and pi0.5 are external-validity experiments and must not be used
@@ -302,9 +304,10 @@ After the transfer matrix exists, collect attack-disjoint benign features:
 - action-token entropy and response;
 - nominal trajectories, approach phases, gripper events, and task progress.
 
-Fit a directional transfer score and compare it with geometry-only,
-trajectory-only, source-strength-only, and representation-only baselines.
-Use leave-one-backbone-out evaluation, calibration, and clustered uncertainty.
+Develop the directional transfer score through the recorded model ladder and
+inner cross-validation, comparing it with geometry-only, trajectory-only,
+source-strength-only, and representation-only baselines. Use nested
+leave-one-backbone-out evaluation, calibration, and clustered uncertainty.
 Only if benign features add held-out predictive value should the predictor be
 used to route BCVT memories or select source attacks under a target-query
 budget.
