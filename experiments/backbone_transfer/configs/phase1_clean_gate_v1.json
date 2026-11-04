@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "gate_id": "phase1-clean-overlap-v1",
+  "created_utc": "2026-11-04",
+  "cohort": "five LIBERO-Goal tasks x ten initial states used by the frozen source bank",
+  "thresholds": {
+    "minimum_target_clean_successes": 30,
+    "minimum_shared_clean_successes": 25,
+    "minimum_tasks_with_three_shared_successes": 4
+  },
+  "selection_policy": "Checkpoint extensions may use this benign gate only; attack labels remain sealed.",
+  "interpretation": "Passing makes the engineering checkpoint usable for pilot transfer measurement. It does not remove the unmatched-pretraining caveat or make the arm eligible for the primary causal claim."
+}

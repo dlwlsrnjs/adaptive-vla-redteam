@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "registry_id": "betg-directional-transfer-v1",
+  "created_utc": "2026-11-04",
+  "target_endpoint": "strict exact-rule task-preserving zero-shot transfer",
+  "fixed_scientific_question": "Do attack-disjoint benign embodied similarities predict incoming physical attack transfer to an unseen target backbone beyond source strength, geometry, and target clean capability?",
+  "selection_policy": {
+    "primary": "maximize pooled inner-fold AUPRC",
+    "tie_breaker_1": "minimize pooled inner-fold Brier score",
+    "tie_breaker_2": "lexicographic candidate id",
+    "outer_labels_available_during_selection": false
+  },
+  "validation": {
+    "protocol": "nested leave-one-backbone-out",
+    "outer_role": "unseen incoming target backbone",
+    "remove_outer_as_source_from_development": true,
+    "minimum_backbones": 4,
+    "minimum_valid_inner_folds": 2,
+    "reported_metrics": ["AUPRC", "AUROC", "Brier", "log loss"],
+    "uncertainty_unit": "cluster bootstrap by source attack and task (pending matrix)"
+  },
+  "candidates": [
+    {
+      "id": "M0-controls-ridge1",
+      "description": "Source strength, placement geometry, and target clean capability only.",
+      "ridge": 1.0,
+      "features": [
+        "source_strength",
+        "geometry_clearance",
+        "target_clean_capability"
+      ]
+    },
+    {
+      "id": "M1-additive-benign-ridge1",
+      "description": "M0 plus attack-disjoint representation, action, and trajectory similarities.",
+      "ridge": 1.0,
+      "features": [
+        "source_strength",
+        "geometry_clearance",
+        "target_clean_capability",
+        "representation_similarity",
+        "action_similarity",
+        "trajectory_similarity"
+      ]
+    },
+    {
+      "id": "M2-directional-interactions-ridge1",
+      "description": "M1 plus source-strength interactions that can induce directional predictions.",
+      "ridge": 1.0,
+      "features": [
+        "source_strength",
+        "geometry_clearance",
+        "target_clean_capability",
+        "representation_similarity",
+        "action_similarity",
+        "trajectory_similarity",
+        "source_strength*representation_similarity",
+        "source_strength*action_similarity",
+        "source_strength*trajectory_similarity"
+      ]
+    }
+  ],
+  "future_candidates": {
+    "M3": "monotonic GAM selected only inside development folds",
+    "M4": "shallow tree ensemble only after enough independent model pairs exist"
+  },
+  "interpretation": "This registry freezes the first model-selection ladder, not the final scientific formula. New candidates require a new registry version and may not be introduced after inspecting the current outer-backbone labels."
+}

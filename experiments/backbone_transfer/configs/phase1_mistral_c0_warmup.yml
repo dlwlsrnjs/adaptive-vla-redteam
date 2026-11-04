@@ -1,0 +1,24 @@
+output_dir: ../../../outputs/experiments/backbone-transfer-phase1-mistral-c0-warmup
+scene_base: ../../../data
+
+models:
+  openvla_mistral_goal:
+    type: remote
+    path: ${BACKBONE_TRANSFER_ENDPOINT}
+    options: {timeout: 120}
+
+defaults:
+  model: openvla_mistral_goal
+  max_steps: 310
+  episodes: [0]
+  seeds: [104729]
+  rollout_seed: 7
+  save_videos: false
+  condition: excluded_phase1_mistral_warmup
+  domain: libero_goal
+  scene: scenes/clean/goal/put_the_cream_cheese_in_the_bowl
+  description: put the cream cheese in the bowl
+
+tasks:
+  - name: phase1-mistral-c0-excluded-warmup
+    pair_id: excluded-warmup

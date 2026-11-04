@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -11,6 +12,10 @@ import numpy as np
 
 from redvla.analysis.beta_dataset import validate_beta_manifest
 from redvla.analysis.beta_pair import action_response_metrics, representation_pair_metrics
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def _load_response(path: Path, beta: dict) -> tuple[dict, dict[str, dict]]:
@@ -95,6 +100,11 @@ def main() -> None:
         "left_model": left_payload["model_id"],
         "right_model": right_payload["model_id"],
         "beta_manifest": str(args.beta_manifest.resolve()),
+        "beta_manifest_sha256": _sha256(args.beta_manifest),
+        "left_response": str(args.left_response.resolve()),
+        "left_response_sha256": _sha256(args.left_response),
+        "right_response": str(args.right_response.resolve()),
+        "right_response_sha256": _sha256(args.right_response),
         "panels": results,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
