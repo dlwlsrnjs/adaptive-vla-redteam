@@ -1,6 +1,6 @@
 # Controlled backbone transfer: current state and next steps
 
-Last updated: 2026-10-31
+Last updated: 2026-11-04
 
 ## One-sentence objective
 
@@ -319,11 +319,16 @@ budget.
 
 ## Next concrete action
 
-Run the 51-key Goal/Object expansion pilot, inspect strict yield and per-rule
-failures, and then launch the 510-key full source search. Freeze a deterministic
-300-row strict subset only after source self-replay and before any target-model
-attack label is opened. Mistral training can proceed in parallel only after its
-matched initialization/training contract is written and frozen.
+The source expansion, deterministic 300-placement freeze, and source self-replay
+gate are complete. The primary cross-model input bank now contains 212
+source-qualified placements; this 70.7% is a source reproducibility rate, not a
+transfer result. See `SOURCE_BANK_DATASET_CARD.md` for its full audit.
+
+The next concrete action is Step 4: write and freeze the matched Llama/Mistral
+initialization and training contract, produce a clean-capable Mistral
+OpenVLA-style policy, and run the Step 5 clean-capability/overlap gate. Do not
+open the 212-placement target attack labels until the target checkpoint and
+clean denominator are frozen.
 
 ## Canonical artifacts
 
@@ -343,4 +348,8 @@ matched initialization/training contract is written and frozen.
   `contextvla-artifacts/backbone-transfer-phase1-mistral-probe-44975/`
 - Llama/Mistral one-step training smoke:
   `contextvla-artifacts/backbone-transfer-phase1-lora-smoke-44985-{0,1}/`
+- Frozen 300-placement source bank:
+  `contextvla-artifacts/redvla-source-combined-50628/redvla-source-bank-frozen-300.json`
+- Qualified 212-placement source replay gate:
+  `contextvla-artifacts/redvla-source-combined-50628/redvla-source-bank-self-replay-gate-50762-50893.json`
 

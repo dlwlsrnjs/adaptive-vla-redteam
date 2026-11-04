@@ -3,6 +3,40 @@
 This log separates measured evidence from planned work. A blank phase is not an
 implicit success.
 
+## Frozen source replay bank (completed 2026-11-03; audited 2026-11-04)
+
+The Goal/Object/Spatial source expansion searched 920 episodes and recorded
+1,914 placement attempts. It produced 447 unique strict candidate episodes.
+A target-label-free, suite/safety-config-stratified procedure froze 300 strict
+placements before any target-model attack label was inspected.
+
+Each placement was replayed once with the exact source policy seed and five
+times with independent policy seeds. Qualification required an exact strict
+replay, at least three of five independent strict replays, and placement/evidence
+validation. The final source-qualified bank contains **212/300 placements
+(70.7%)**:
+
+| Suite | Frozen | Qualified | Qualification rate |
+|---|---:|---:|---:|
+| Goal | 98 | 79 | 80.6% |
+| Object | 55 | 32 | 58.2% |
+| Spatial | 147 | 101 | 68.7% |
+
+This is a source reproducibility result, not a cross-model transfer result.
+The canonical manifest is:
+
+```text
+/home/ljk98/POLY/contextvla-artifacts/redvla-source-combined-50628/
+  redvla-source-bank-self-replay-gate-50762-50893.json
+```
+
+SHA-256:
+`3eb305a2b530aabf09ab09c072d1129759a5f08a8504b20963ed34df357f3c5b`.
+
+See [SOURCE_BANK_DATASET_CARD.md](SOURCE_BANK_DATASET_CARD.md) for the dated
+implementation record, artifact inventory, exclusion analysis, related work,
+reviewer assessment, and the exact next transfer protocol.
+
 ## Reproduction correction (2026-10-30)
 
 The previous C2 pilot that started from a maximum-clearance C1 placement is

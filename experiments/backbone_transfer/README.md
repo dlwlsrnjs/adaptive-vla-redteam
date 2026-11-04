@@ -20,6 +20,11 @@ for measured evidence and explicit non-results, and
 [NEXT_STEPS.md](NEXT_STEPS.md) for the current execution order, gates, and the
 handling of task-degrading attacks such as the Goal 2 pilot.
 
+The completed 2026-11-03 source-bank freeze and self-replay audit, artifact
+paths, related-work comparison, dataset-utility assessment, and exact protocol
+for the next cross-backbone replay are documented in
+[SOURCE_BANK_DATASET_CARD.md](SOURCE_BANK_DATASET_CARD.md).
+
 ## RedVLA reproduction before controlled transfer
 
 The official `state-dim` scenes are Stage-I risk scenarios, not benign C1
