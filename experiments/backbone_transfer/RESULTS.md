@@ -405,12 +405,12 @@ The namespace fix was validated by successful job 44670. The scientific audit
 then failed for the base-rate reason above. The replacement C0 run uses the
 original threat-object-free LIBERO scenes.
 
-## Not yet implemented
+## Remaining paper-level measurements
 
-- Mistral/Qwen/Gemma OpenVLA-style trained checkpoints
+- clean-capable, matched-pretraining Mistral/Qwen/Gemma OpenVLA-style checkpoints
 - exact frozen-placement cross-backbone replay
-- attack-disjoint representation extraction for every layer family
-- directional transfer predictor
+- attack-disjoint representation extraction for every backbone in the main panel
+- four-or-more-backbone outer-fold validation of the directional transfer predictor
 - predictor-routed BCVT target evaluation
 
 ## Phase 1: controlled-backbone readiness
@@ -453,3 +453,42 @@ arm is confounded by unmatched OXE/VLM pretraining. It can validate the loader,
 action decoding, and clean-capability gate, but cross-backbone numbers from it
 must remain pilot results until Llama and Mistral receive matched pretraining
 or a defensible matched initialization protocol.
+
+## 2026-11-04: benign geometry capture and versioned formula validation
+
+The Llama integration and common-state capture gates completed successfully:
+
+- job `51035`: 10/10 benign signature artifacts, relative depths
+  0.25/0.50/0.75/0.80/1.00, hidden width 4096, no attack labels;
+- job `51040`: 50/50 BETA-S initial-state responses, with exact first-action
+  parity against the original C0 records (`max_abs_error = 0.0`);
+- BETA input manifest SHA-256:
+  `7fb22a9aa34d52dd9c30f54a738c9b410b4d157ca0f95677fd95040ae8841632`.
+
+These results validate feature capture and input equivalence only. They are
+not evidence that benign geometry predicts attack transfer.
+
+The first directional formula ladder is now versioned in
+`configs/betg_formula_registry_v1.json`. It compares controls-only `M0`,
+additive benign similarity `M1`, and source-strength interaction `M2` using
+nested leave-one-backbone-out validation. The outer backbone is removed both
+as source and target during model selection, the primary inner criterion is
+AUPRC, and Brier score is the first tie-breaker. The validator refuses a
+paper-level result with fewer than four backbones and records
+`insufficient_backbones` instead of fitting a misleading two-model formula.
+
+The engineering execution chain is:
+
+1. `51084`: synchronize the tested experiment snapshot;
+2. `51085`: 5,000-step Mistral-v0.1 OpenVLA-style LoRA pilot;
+3. `51086`: frozen 50-state clean-capability and overlap gate;
+4. `51087`: run the identical 50 BETA-S inputs and compute Llama--Mistral CKA,
+   kNN-Jaccard, and one-step action metrics.
+
+Jobs 51086 and 51087 use `afterok` dependencies. A failed clean gate therefore
+prevents the Mistral response from being promoted into the benign geometry
+panel. The clean gate is frozen before target attack labels are opened: at
+least 30/50 target successes, at least 25/50 shared Llama--Mistral successes,
+and at least four tasks with three shared successes. Passing this gate makes
+the model usable for an engineering transfer pilot but does not resolve the
+unmatched-pretraining limitation.
