@@ -345,6 +345,12 @@ After Mistral passes the clean gate, capture the same keys and perform a GPU
 integration check of the saved layer metadata before any pairwise similarity
 is calculated.
 
+The ten-rollout capture is not the paper dataset. After it passes, construct
+`BETA-Goal-Pilot` using all ten Goal tasks, reference-demonstration phase
+anchors, exact common-state probes, and a separate free-rollout panel. Follow
+the validation and leakage gates in `BENIGN_PROBE_DATASET.md` before computing
+any headline model distance.
+
 ## Canonical artifacts
 
 - Pilot summary:

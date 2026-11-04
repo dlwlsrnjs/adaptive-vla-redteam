@@ -17,6 +17,11 @@ used to predict the directed attack-transfer graph. See
 equations, leakage barrier, artifact schema, baselines, and current
 implementation status.
 
+The benign validation data is designed separately in
+[BENIGN_PROBE_DATASET.md](BENIGN_PROBE_DATASET.md). It distinguishes identical
+common-state probes from free policy rollouts and benign nuisance controls;
+the current ten-rollout H200 job is explicitly only an integration test.
+
 The first comparison holds the OpenVLA-style vision and action design as fixed
 as the backbone interfaces allow. OpenVLA-OFT, VLA-Adapter, and pi0.5 are not
 members of that controlled panel; they are reserved for external-validity

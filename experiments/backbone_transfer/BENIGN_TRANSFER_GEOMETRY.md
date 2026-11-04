@@ -57,6 +57,11 @@ training, or overall policy architectures also differ.
 
 ## Data partitions and leakage barrier
 
+The benign data construction, common-state/free-rollout separation, task
+taxonomy, validation gates, and minimum scale are specified in
+`BENIGN_PROBE_DATASET.md`. The current ten-rollout signature pilot is an
+integration check, not the final benign dataset.
+
 Use disjoint development and outer-test partitions:
 
 - `B_dev`: benign tasks used to develop representations and normalize features;
