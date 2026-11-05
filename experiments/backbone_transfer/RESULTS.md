@@ -29,6 +29,21 @@ It therefore failed every frozen clean gate and is ineligible for attack
 transfer. Its later benign-response artifact may be used only to diagnose
 naive projector/backbone reuse; it is not a functional target model.
 
+### Nine-method expansion implementation status (2026-11-05)
+
+The method-level panel expansion has staged all three additional official
+checkpoints and pinned source revisions: tau0-VLA, CronusVLA, and UniVLA. The
+asset audit passed 3/3 in job `51122`. Runtime adapters now preserve each
+method's released inference path: tau0's native HTTP/pickle LIBERO server,
+CronusVLA's 8-step multiframe diffusion buffer, and UniVLA's 12-step latent
+action decoder. Unit/configuration checks pass locally (78 tests excluding two
+sandbox-blocked socket tests).
+
+This is implementation evidence only. Environment import, one-rollout smoke,
+and the frozen 50-state clean gate are still pending, so none of these three
+methods is yet admitted to the attack-transfer matrix and no transfer result is
+claimed here.
+
 ### First heterogeneous target result (2026-11-05)
 
 The public VLA-Adapter Goal checkpoint passed the frozen clean gate in job

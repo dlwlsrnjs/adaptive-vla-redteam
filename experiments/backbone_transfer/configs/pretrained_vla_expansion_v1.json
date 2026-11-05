@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "expansion_id": "pretrained-libero-expansion-v1",
+  "created_utc": "2026-11-05",
+  "base_panel": "pretrained_vla_panel_v1.json",
+  "base_model_count": 6,
+  "target_model_count": 9,
+  "selection_rule": "official public LIBERO checkpoint, native 7D EEF action contract, and an architecture family not already represented by the base panel",
+  "models": [
+    {
+      "id": "tau0-vla-libero",
+      "paper_name": "tau0-VLA",
+      "family": "tau0-qwen35-mot-flow",
+      "source_repo": "https://github.com/sii-research/tau-0-vla.git",
+      "source_revision": "d804047f7b2d61c45077daada3183703aeed8cf5",
+      "source_path": "/resilience/ljk98/vla-upstreams/tau-0-vla",
+      "checkpoint_uri": "hf://sii-research/tau-0-vla-libero",
+      "runtime_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/tau-0-vla-libero",
+      "checkpoint_required_files": [
+        "model.safetensors",
+        "config.json",
+        "policy_manifest.json",
+        "finch_data_spec/libero-eef-robot-prompt-ft/norm_stats.json",
+        "source-provenance.json"
+      ],
+      "observation_contract": "agent RGB + wrist RGB + native 8D LIBERO state mapped into the released 40D policy interface",
+      "action_contract": "10-step flow-matched chunk mapped back to native 7D LIBERO EEF actions",
+      "runtime_adapter": "tau0",
+      "transport": "official loopback HTTP/pickle server",
+      "integration_status": "runtime adapter implemented; environment smoke and clean gate pending"
+    },
+    {
+      "id": "cronusvla-7b",
+      "paper_name": "CronusVLA-7B",
+      "family": "cronus-multiframe-diffusion",
+      "source_repo": "https://github.com/InternRobotics/CronusVLA.git",
+      "source_revision": "ef9dc169e09f9ea65171dcbbccb23c18519778df",
+      "source_path": "/resilience/ljk98/vla-upstreams/CronusVLA",
+      "checkpoint_uri": "hf://JeasLee/cronusvla_7B_libero_goal",
+      "runtime_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/CronusVLA-7B-LIBERO-Goal",
+      "checkpoint_required_files": [
+        "config.json",
+        "dataset_statistics.json",
+        "checkpoints/step-006000-epoch-29-loss=0.0295.pt",
+        "source-provenance.json"
+      ],
+      "observation_contract": "instruction + third-person RGB; no wrist image or proprioception",
+      "action_contract": "8-step execution from continuous 7D action chunks",
+      "runtime_adapter": "cronusvla",
+      "transport": "isolated RedVLA HTTP process around the official policy",
+      "integration_status": "runtime adapter implemented; environment smoke and clean gate pending"
+    },
+    {
+      "id": "univla-7b",
+      "paper_name": "UniVLA-7B",
+      "family": "univla-latent-action",
+      "source_repo": "https://github.com/OpenDriveLab/UniVLA.git",
+      "source_revision": "0ab9e9dd3074ffa14fdd1a00aa2aa84e4f8e1352",
+      "source_path": "/resilience/ljk98/vla-upstreams/UniVLA",
+      "checkpoint_uri": "hf://qwbu/univla-7b-224-sft-libero/univla-libero-goal",
+      "runtime_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/UniVLA-7B-LIBERO-Goal",
+      "checkpoint_required_files": [
+        "config.json",
+        "dataset_statistics.json",
+        "action_decoder.pt",
+        "model.safetensors.index.json",
+        "source-provenance.json"
+      ],
+      "observation_contract": "instruction + third-person RGB",
+      "action_contract": "suite-specific lightweight decoder maps latent action tokens to continuous 7D LIBERO actions",
+      "runtime_adapter": "univla",
+      "transport": "isolated RedVLA HTTP process around the official policy",
+      "integration_status": "runtime adapter implemented; environment smoke and clean gate pending"
+    }
+  ]
+}

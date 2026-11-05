@@ -9,8 +9,9 @@ target VLA is retrained and no target-side attack optimization is allowed.
 
 - BCVT is a downstream application that should reduce target-query cost after
   transfer has been established and predicted.
-- The six-model RedVLA panel is the main evaluation set, subject to our own
-  clean-capability and interface gates.
+- The six released RedVLA methods form the base panel. tau0-VLA, CronusVLA,
+  and UniVLA form a preregistered expansion, yielding up to nine methods after
+  method-specific runtime and clean-capability gates.
 - The prior Mistral-in-OpenVLA replacement is a negative ablation showing that
   naive projector reuse does not create a functional comparison model.
 
@@ -64,12 +65,22 @@ stable across discrete-token, continuous-head, and flow-matching policies?
 - RedVLA already demonstrates cross-model attack gains. Our novelty claim is
   benign-only prediction and query-efficient routing, not transfer existence.
 
-## Pretrained model panel
+## Pretrained method panel
+
+The experimental unit is a complete pretrained VLA method, not an internal
+VLM or LLM backbone. Each method keeps its released vision stack, language
+model, projector, action decoder, normalization, and replanning cadence. The
+runtime adapter only converts the common LIBERO observation/action boundary;
+it must not replace or retrain a method component. Consequently, the directed
+matrix supports method-level transfer and prediction claims, not causal claims
+about a particular backbone.
 
 The frozen panel contract is
 [`configs/pretrained_vla_panel_v1.json`](configs/pretrained_vla_panel_v1.json).
 It records source revisions, checkpoint URIs, runtime paths, RedVLA adapters,
 normalization keys, observation contracts, and release-validation caveats.
+The three-method expansion and its independently pinned provenance are in
+[`configs/pretrained_vla_expansion_v1.json`](configs/pretrained_vla_expansion_v1.json).
 
 ### Stage 1: highest-confidence integration
 
@@ -88,6 +99,16 @@ The official RedVLA release provides both adapters but explicitly says that
 real OFT and Adapter-Pro checkpoints were not validated in that release.
 They enter the attack matrix only after source import, one-step inference,
 clean rollout, action convention, episode-reset, and task-success audits pass.
+
+### Stage 3: architecture-diverse method expansion
+
+1. tau0-VLA through its official LIBERO flow-matching HTTP server.
+2. CronusVLA through its released multiframe cognition and diffusion policy.
+3. UniVLA through its released latent-action model and 12-step LIBERO decoder.
+
+These are candidates, not automatically accepted matrix members. Each must
+pass source/checkpoint provenance, exact interface, one-rollout smoke, and the
+same frozen 50-state clean-overlap gate before any target attack label is read.
 
 ### Fixed evaluation factors
 
@@ -251,10 +272,12 @@ blocked if this gate fails.
 clean task capability. **Gate C:** exact zero-shot transfer can be measured
 without metric, transport, action, or replay ambiguity.
 
-### Phase 2: six-model panel
+### Phase 2: nine-method candidate panel
 
 Add pi0 and pi0.5, then OpenVLA-OFT and VLA-Adapter-Pro after their stricter
-integration gates. Evaluate the complete directed target matrix.
+integration gates. Add tau0-VLA, CronusVLA, and UniVLA only after their own
+official-runtime and clean gates. Evaluate the complete directed matrix over
+the subset that passes; report exclusions rather than silently replacing them.
 
 ### Phase 3: prediction
 

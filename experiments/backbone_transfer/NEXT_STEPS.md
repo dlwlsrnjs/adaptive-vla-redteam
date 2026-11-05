@@ -101,7 +101,7 @@ flowchart LR
     F --> B1[Strict source bank]
     F --> B2[Unsafe-only diagnostic bank]
     B1 --> R[Exact source self-replay]
-    R --> M[Six pretrained VLA checkpoints]
+    R --> M[Up to nine pretrained VLA methods]
     M --> G[Per-model clean-capability gate]
     G --> X[Zero-shot exact-placement cross replay]
     X --> T[Directed transfer matrix]

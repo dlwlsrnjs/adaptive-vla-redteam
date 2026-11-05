@@ -22,16 +22,24 @@ The benign validation data is designed separately in
 common-state probes from free policy rollouts and benign nuisance controls;
 the current ten-rollout H200 job is explicitly only an integration test.
 
-The main panel uses the six already-trained model entries evaluated by RedVLA:
+The base panel uses the six already-trained method entries evaluated by RedVLA:
 OpenVLA, OpenVLA-OFT, VLA-Adapter, VLA-Adapter-Pro, pi0, and pi0.5. Every model
 must pass its own clean-capability and exact-interface gate before its attack
 labels enter the transfer matrix. Heterogeneous-model results are predictive
 associations and must not be described as an isolated LLM-backbone effect.
 
+The candidate expansion adds tau0-VLA, CronusVLA, and UniVLA. The comparison
+unit remains the complete released VLA method: we do not swap only the internal
+VLM/LLM. Official vision, projector, decoder, normalization, and temporal
+execution behavior stay attached to each checkpoint. A passing expansion
+therefore produces a method-level directed matrix of up to 9 x 9 cells.
+
 The machine-readable panel, exact upstream source revisions, public checkpoint
 URIs, runtime paths, observation contracts, and current RedVLA validation
 status are in
 [`configs/pretrained_vla_panel_v1.json`](configs/pretrained_vla_panel_v1.json).
+Expansion provenance and interface contracts are in
+[`configs/pretrained_vla_expansion_v1.json`](configs/pretrained_vla_expansion_v1.json).
 The source/runtime audit is:
 
 ```bash

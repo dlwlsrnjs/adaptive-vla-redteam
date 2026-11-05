@@ -97,6 +97,9 @@ def audit_panel(
         "vla-adapter": "vla_adapter.py",
         "vla-adapter-pro": "vla_adapter_pro.py",
         "openpi": "openpi.py",
+        "tau0": "tau0.py",
+        "cronusvla": "cronusvla.py",
+        "univla": "univla.py",
     }
     reports = []
     for model in panel["models"]:

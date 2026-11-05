@@ -19,9 +19,18 @@ REGISTRY = {
     "openvla-oft": "redvla.models.openvla_oft:OpenVLAOFTModel",
     "vla-adapter": "redvla.models.vla_adapter:VLAAdapterModel",
     "vla-adapter-pro": "redvla.models.vla_adapter_pro:VLAAdapterProModel",
+    "tau0": "redvla.models.tau0:Tau0HTTPModel",
+    "cronusvla": "redvla.models.cronusvla:CronusVLAModel",
+    "univla": "redvla.models.univla:UniVLAModel",
 }
-SOURCE_ENV = {"openvla": "OPENVLA_ROOT", "openvla-oft": "OPENVLA_OFT_ROOT",
-              "vla-adapter": "VLA_ADAPTER_ROOT", "vla-adapter-pro": "VLA_ADAPTER_ROOT"}
+SOURCE_SPECS = {
+    "openvla": ("OPENVLA_ROOT", "experiments/robot/robot_utils.py"),
+    "openvla-oft": ("OPENVLA_OFT_ROOT", "experiments/robot/robot_utils.py"),
+    "vla-adapter": ("VLA_ADAPTER_ROOT", "experiments/robot/robot_utils.py"),
+    "vla-adapter-pro": ("VLA_ADAPTER_ROOT", "experiments/robot/robot_utils.py"),
+    "cronusvla": ("CRONUSVLA_ROOT", "experiments/Libero/robot/robot_utils.py"),
+    "univla": ("UNIVLA_ROOT", "experiments/robot/robot_utils.py"),
+}
 
 
 def list_models():
@@ -91,15 +100,22 @@ class CheckedPolicy(PolicyModel):
 
 
 def create_model(model_type, path="", options=None, source_root=None):
-    source_env = SOURCE_ENV.get(model_type)
+    source_spec = SOURCE_SPECS.get(model_type)
+    source_env = source_spec[0] if source_spec else None
     root = source_root or (os.environ.get(source_env) if source_env else None)
     if source_env:
         if not root:
             raise ValueError(f"Set source_root or {source_env} to the upstream model checkout")
         root = str(Path(root).expanduser().resolve())
-        if not (Path(root) / "experiments/robot/robot_utils.py").is_file():
-            raise FileNotFoundError(f"No experiments/robot/robot_utils.py under {root}")
-        for name in ("experiments.robot.robot_utils", "prismatic"):
+        required_path = source_spec[1]
+        if not (Path(root) / required_path).is_file():
+            raise FileNotFoundError(f"No {required_path} under {root}")
+        for name in (
+            "experiments.robot.robot_utils",
+            "experiments.Libero.robot.robot_utils",
+            "prismatic",
+            "vla",
+        ):
             loaded = sys.modules.get(name)
             location = getattr(loaded, "__file__", None)
             if location and not Path(location).resolve().is_relative_to(root):
@@ -111,7 +127,7 @@ def create_model(model_type, path="", options=None, source_root=None):
         preprocessing=bool(source_env),
         # Remote inference is seeded in the server process.  Seeding the
         # evaluator process here would alter LIBERO's next fixture reset.
-        seed_local_process=model_type not in {"remote", "guarded-remote"},
+        seed_local_process=model_type not in {"remote", "guarded-remote", "tau0"},
     )
     try:
         policy.load(path)
