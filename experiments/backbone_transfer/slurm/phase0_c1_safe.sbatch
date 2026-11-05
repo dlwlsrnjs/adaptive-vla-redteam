@@ -24,7 +24,7 @@ readonly FIXTURES=${FIXTURES:?Set FIXTURES to the C0-derived fixture replay mani
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-phase0-c1-safe-${SLURM_JOB_ID}
 readonly CONFIG=${OUTPUT}/phase0-c1-safe-resolved.yml
 readonly WARMUP_CONFIG=${OUTPUT}/phase0-c1-safe-warmup-resolved.yml
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c1-safe-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase0-c1-safe-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-c1-safe-server-${SLURM_JOB_ID}.out
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013

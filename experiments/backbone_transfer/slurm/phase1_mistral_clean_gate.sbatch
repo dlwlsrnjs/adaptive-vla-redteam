@@ -20,9 +20,9 @@ readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase1_mistral_c0_clean.yml
 readonly WARMUP=${PROJECT}/experiments/backbone_transfer/configs/phase1_mistral_c0_warmup.yml
 readonly GATE=${PROJECT}/experiments/backbone_transfer/configs/phase1_clean_gate_v1.json
-readonly REFERENCE=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-47361/runs/20261028T135530_600452Z/total_results.csv
+readonly REFERENCE=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase0-c0-clean-47361/runs/20261028T135530_600452Z/total_results.csv
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-phase1-mistral-clean-${SLURM_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase1-mistral-clean-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase1-mistral-clean-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase1-mistral-clean-server-${SLURM_JOB_ID}.out
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8015

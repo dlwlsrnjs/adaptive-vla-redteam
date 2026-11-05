@@ -19,7 +19,7 @@ readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
 readonly CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_openvla_unedited.yml
 readonly WARMUP_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_openvla_warmup.yml
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-phase0-openvla-${SLURM_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-openvla-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase0-openvla-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-openvla-server-${SLURM_JOB_ID}.out
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013

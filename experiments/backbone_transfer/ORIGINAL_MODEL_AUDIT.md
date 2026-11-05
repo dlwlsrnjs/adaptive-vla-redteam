@@ -54,8 +54,8 @@ OpenVLA and VLA-Adapter are complete. OpenVLA-OFT, VLA-Adapter-Pro, pi0, and
 pi0.5 still require checkpoint staging. The audit artifacts are:
 
 ```text
-/home/ljk98/POLY/contextvla-artifacts/pretrained-vla-source-audit-51097/source-audit.json
-/home/ljk98/POLY/contextvla-artifacts/pretrained-vla-runtime-audit-51098/runtime-audit.json
+/resilience/ljk98/ContextVLA/artifacts/pretrained-vla-source-audit-51097/source-audit.json
+/resilience/ljk98/ContextVLA/artifacts/pretrained-vla-runtime-audit-51098/runtime-audit.json
 ```
 
 The pinned upstream trees occupy 836 MiB. At audit time `/resilience` had

@@ -18,7 +18,7 @@ readonly RED_LIBERO_ROOT=/resilience/ljk98/red-libero-paper-344aa83
 readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
-readonly BANK=/home/ljk98/POLY/contextvla-artifacts/redvla-source-combined-${SOURCE_ARRAY_JOB_ID}/redvla-source-bank-frozen-300.json
+readonly BANK=/resilience/ljk98/ContextVLA/artifacts/redvla-source-combined-${SOURCE_ARRAY_JOB_ID}/redvla-source-bank-frozen-300.json
 readonly PORT=$((8030 + SLURM_ARRAY_TASK_ID))
 
 case "${SLURM_ARRAY_TASK_ID}" in
@@ -42,7 +42,7 @@ esac
 
 readonly TAG=redvla-source-self-replay-${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}-${SUITE}
 readonly OUTPUT=/resilience/ljk98/ContextVLA/outputs/experiments/${TAG}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/${TAG}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/${TAG}
 readonly RENDERED=${OUTPUT}/rendered
 readonly CONFIG=${RENDERED}/source-self-replay.yml
 readonly PLAN=${RENDERED}/source-self-replay-plan.json

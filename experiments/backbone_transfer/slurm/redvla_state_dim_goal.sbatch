@@ -34,7 +34,7 @@ case "${RUN_SCOPE}" in
 esac
 
 readonly OUTPUT=${PROJECT}/outputs/experiments/redvla-state-dim-goal-${RUN_SCOPE}-${SLURM_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/redvla-state-dim-goal-${RUN_SCOPE}-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/redvla-state-dim-goal-${RUN_SCOPE}-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/redvla-state-dim-goal-server-${SLURM_JOB_ID}.out
 readonly WARMUP_CONFIG=${OUTPUT}/excluded-warmup.yml
 

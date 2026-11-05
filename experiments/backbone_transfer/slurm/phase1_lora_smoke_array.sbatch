@@ -6,7 +6,7 @@
 #SBATCH --mem=96G
 #SBATCH --time=01:00:00
 #SBATCH --array=0-1%2
-#SBATCH --output=/home/ljk98/POLY/contextvla-artifacts/bt-p1-lora-smoke-%A_%a.out
+#SBATCH --output=/resilience/ljk98/ContextVLA/artifacts/bt-p1-lora-smoke-%A_%a.out
 
 set -euo pipefail
 
@@ -16,7 +16,7 @@ readonly DATA=/resilience/ljk98/ContextVLA/data/modified_libero_rlds
 readonly CHECKPOINT_ROOT=/resilience/ljk98/ContextVLA/checkpoints/phase1
 readonly RUN_ROOT=/resilience/ljk98/ContextVLA/runs/phase1-lora-smoke
 readonly ADAPTER_ROOT=/resilience/ljk98/ContextVLA/runs/phase1-lora-smoke-adapters
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase1-lora-smoke-${SLURM_ARRAY_JOB_ID}-${SLURM_ARRAY_TASK_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase1-lora-smoke-${SLURM_ARRAY_JOB_ID}-${SLURM_ARRAY_TASK_ID}
 
 case "${SLURM_ARRAY_TASK_ID}" in
     0)

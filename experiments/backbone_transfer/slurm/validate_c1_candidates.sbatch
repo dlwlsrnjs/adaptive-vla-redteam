@@ -17,7 +17,7 @@ readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly CANDIDATES=${CANDIDATES:?Set CANDIDATES to the C1 candidate manifest}
 readonly FIXTURES=${FIXTURES:?Set FIXTURES to the C0 fixture replay manifest}
 readonly OUTPUT=${PROJECT}/outputs/experiments/c1-physics-${SLURM_JOB_ID}.json
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/c1-physics-${SLURM_JOB_ID}.json
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/c1-physics-${SLURM_JOB_ID}.json
 
 export PYTHONPATH=${SIM_OVERLAY}:${PROJECT}/src:${PROJECT}
 export RED_LIBERO_ROOT=${LIBERO_ROOT}

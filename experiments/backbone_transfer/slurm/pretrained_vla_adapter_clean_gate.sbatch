@@ -20,10 +20,10 @@ readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly CONFIG=${PROJECT}/experiments/backbone_transfer/configs/pretrained_vla_adapter_c0_clean.yml
 readonly WARMUP=${PROJECT}/experiments/backbone_transfer/configs/pretrained_vla_adapter_c0_warmup.yml
 readonly GATE=${PROJECT}/experiments/backbone_transfer/configs/phase1_clean_gate_v1.json
-readonly REFERENCE=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-47361/runs/20261028T135530_600452Z/total_results.csv
+readonly REFERENCE=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase0-c0-clean-47361/runs/20261028T135530_600452Z/total_results.csv
 readonly TAG=pretrained-vla-adapter-clean-${SLURM_JOB_ID}
 readonly OUTPUT=/resilience/ljk98/ContextVLA/outputs/experiments/${TAG}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/${TAG}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/${TAG}
 readonly SERVER_LOG=/resilience/ljk98/ContextVLA/logs/${TAG}-server.out
 readonly PORT=8040
 

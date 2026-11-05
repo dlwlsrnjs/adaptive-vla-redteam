@@ -12,7 +12,7 @@ readonly PROJECT=/resilience/ljk98/ContextVLA
 readonly SOURCE_BASE=/resilience/ljk98/vla-upstreams
 readonly PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
 readonly PANEL=${PROJECT}/experiments/backbone_transfer/configs/pretrained_vla_panel_v1.json
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/pretrained-vla-source-audit-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/pretrained-vla-source-audit-${SLURM_JOB_ID}
 
 mkdir -p "${PROJECT}/logs" "${SOURCE_BASE}" "${LOCAL}"
 
@@ -49,6 +49,6 @@ PYTHONPATH="${PROJECT}/src:${PROJECT}" "${PYTHON}" \
     --source-base "${SOURCE_BASE}" \
     --output "${LOCAL}/source-audit.json"
 
-df -h /resilience/ljk98 /data1/users/ljk98 >"${LOCAL}/capacity.txt" 2>&1 || true
+df -h /resilience/ljk98 >"${LOCAL}/capacity.txt" 2>&1
 du -sh "${SOURCE_BASE}" >"${LOCAL}/source-size.txt"
 echo "PRETRAINED_VLA_SOURCE_AUDIT_OK artifact=${LOCAL}"

@@ -40,6 +40,10 @@ python -m experiments.backbone_transfer.analysis.audit_pretrained_vla_panel \
   --repository-root .
 ```
 
+Persistent data, weights, artifacts, and caches are standardized below
+`/resilience/ljk98`; see [STORAGE_LAYOUT.md](STORAGE_LAYOUT.md) for the exact
+directory contract and non-destructive migration policy.
+
 See [PLAN.md](PLAN.md) for the claim-to-experiment map, [RESULTS.md](RESULTS.md)
 for measured evidence and explicit non-results, and
 [NEXT_STEPS.md](NEXT_STEPS.md) for the current execution order, gates, and the

@@ -311,7 +311,7 @@ similarity is blocked because preprocessing or prompt construction has changed.
 The canonical local artifact is:
 
 ```text
-/home/ljk98/POLY/contextvla-artifacts/beta-goal-c0-initial-v0/
+/resilience/ljk98/ContextVLA/artifacts/beta-goal-c0-initial-v0/
 ```
 
 ## Upstream references

@@ -17,7 +17,7 @@ readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-goal1-official-ep0-probe-${SLURM_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-goal1-official-ep0-probe-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-goal1-official-ep0-probe-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-goal1-official-ep0-probe-server-${SLURM_JOB_ID}.out
 
 export PYTHONPATH=${FLASH_OVERLAY}:${HOME_PROJECT}/src:${HOME_PROJECT}

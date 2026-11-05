@@ -5,7 +5,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
 #SBATCH --time=00:15:00
-#SBATCH --output=/home/ljk98/POLY/contextvla-artifacts/goal1-fixture-priming-%j.log
+#SBATCH --output=/resilience/ljk98/ContextVLA/artifacts/goal1-fixture-priming-%j.log
 
 set -euo pipefail
 

@@ -4,14 +4,14 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=00:20:00
-#SBATCH --output=/home/ljk98/POLY/contextvla-artifacts/bt-p1-mistral-probe-%j.out
+#SBATCH --output=/resilience/ljk98/ContextVLA/artifacts/bt-p1-mistral-probe-%j.out
 
 set -euo pipefail
 
 readonly PROJECT=/home/ljk98/POLY/adaptive-vla-redteam
 readonly PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly PANEL=${PROJECT}/experiments/backbone_transfer/configs/phase1_backbone_panel.json
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase1-mistral-probe-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase1-mistral-probe-${SLURM_JOB_ID}
 
 export HF_HOME=/resilience/ljk98/RedVLA/hf-cache
 export TOKENIZERS_PARALLELISM=false

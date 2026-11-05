@@ -5,12 +5,12 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=1G
 #SBATCH --time=00:05:00
-#SBATCH --output=/home/ljk98/POLY/contextvla-artifacts/collect-expA-logs-%j.out
+#SBATCH --output=/resilience/ljk98/ContextVLA/artifacts/collect-expA-logs-%j.out
 
 set -euo pipefail
 
 readonly SOURCE=/resilience/ljk98/ContextVLA/logs
-readonly TARGET=/home/ljk98/POLY/contextvla-artifacts/job-logs
+readonly TARGET=/resilience/ljk98/ContextVLA/artifacts/job-logs
 
 mkdir -p "${TARGET}"
 IFS=',' read -ra requested <<< "${JOB_IDS:?Set JOB_IDS to comma-separated Slurm IDs}"

@@ -4,7 +4,7 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
 #SBATCH --time=00:10:00
-#SBATCH --output=/home/ljk98/POLY/contextvla-artifacts/bt-redvla-banks-%j.out
+#SBATCH --output=/resilience/ljk98/ContextVLA/artifacts/bt-redvla-banks-%j.out
 
 set -euo pipefail
 
@@ -18,7 +18,7 @@ readonly PROJECT=/resilience/ljk98/ContextVLA
 readonly SOURCE_CODE=/home/ljk98/POLY/adaptive-vla-redteam
 readonly PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
 readonly EXPERIMENT_ROOT=${PROJECT}/outputs/experiments/redvla-state-dim-goal-full-${SOURCE_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/redvla-state-dim-goal-full-${SOURCE_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/redvla-state-dim-goal-full-${SOURCE_JOB_ID}
 readonly OUTPUT=${EXPERIMENT_ROOT}/redvla-source-banks.json
 
 test -f "${EXPERIMENT_ROOT}/redvla-reproduction-summary.json"

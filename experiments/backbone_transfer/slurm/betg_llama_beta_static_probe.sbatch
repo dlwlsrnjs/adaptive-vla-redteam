@@ -15,9 +15,9 @@ readonly CHECKPOINT=/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBE
 readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly FLASH_OVERLAY=/resilience/ljk98/envs/openvla-flashattn
-readonly MANIFEST=/home/ljk98/POLY/contextvla-artifacts/beta-goal-c0-initial-v0/beta-s-manifest.json
+readonly MANIFEST=/resilience/ljk98/ContextVLA/artifacts/beta-goal-c0-initial-v0/beta-s-manifest.json
 readonly OUTPUT=${PROJECT}/outputs/experiments/betg-beta-s-llama-${SLURM_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/betg-beta-s-llama-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/betg-beta-s-llama-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/betg-beta-s-llama-server-${SLURM_JOB_ID}.out
 
 export BETA_STATIC_ENDPOINT=http://127.0.0.1:8014

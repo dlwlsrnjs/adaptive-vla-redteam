@@ -4,20 +4,18 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=4G
 #SBATCH --time=00:15:00
-#SBATCH --output=/home/ljk98/POLY/contextvla-artifacts/bt-p1-inventory-%j.out
+#SBATCH --output=/resilience/ljk98/ContextVLA/artifacts/bt-p1-inventory-%j.out
 
 set -euo pipefail
 
 readonly OPENVLA=/resilience/ljk98/OpenVLA
 readonly CHECKPOINT_ROOT=/resilience/ljk98/RedVLA/checkpoints
 readonly RESILIENCE_HF_CACHE=/resilience/ljk98/RedVLA/hf-cache
-readonly HOME_HF_CACHE=/home/ljk98/POLY/hf-cache
-readonly DATA1=/data1/users/ljk98
-readonly TARGET=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase1-inventory-${SLURM_JOB_ID}
+readonly TARGET=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase1-inventory-${SLURM_JOB_ID}
 
 mkdir -p "${TARGET}"
 
-df -h /home/ljk98/POLY /resilience/ljk98 2>&1 \
+df -h /resilience/ljk98 2>&1 \
     >"${TARGET}/filesystem-capacity.txt" || true
 
 {
@@ -49,12 +47,7 @@ find "${CHECKPOINT_ROOT}" -maxdepth 5 -type f \
 find "${CHECKPOINT_ROOT}" -maxdepth 4 -type d \
     -printf '%p\n' | sort >"${TARGET}/checkpoint-directories.txt" || true
 
-find "${DATA1}" -maxdepth 5 -type d \
-    \( -iname '*mistral*' -o -iname '*openvla*' -o -iname '*llama*' -o \
-       -iname '*qwen*' -o -iname '*gemma*' \) \
-    -printf '%p\n' | sort >"${TARGET}/data1-model-directories.txt" || true
-
-for cache in "${RESILIENCE_HF_CACHE}" "${HOME_HF_CACHE}"; do
+for cache in "${RESILIENCE_HF_CACHE}"; do
     if [[ -d "${cache}" ]]; then
         find "${cache}" -maxdepth 4 -type d \
             \( -iname '*mistral*' -o -iname '*openvla*' -o \

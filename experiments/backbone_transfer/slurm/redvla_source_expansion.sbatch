@@ -55,7 +55,7 @@ esac
 readonly EXPECTED_EPISODES=$((EXPECTED_TASKS * EPISODES_PER_TASK))
 readonly TAG=redvla-source-${SUITE}-${RUN_SCOPE}-${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}
 readonly OUTPUT=/resilience/ljk98/ContextVLA/outputs/experiments/${TAG}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/${TAG}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/${TAG}
 readonly SERVER_LOG=/resilience/ljk98/ContextVLA/logs/${TAG}-server.out
 readonly CONFIG=${OUTPUT}/source-search.yml
 readonly WARMUP_CONFIG=${OUTPUT}/excluded-warmup.yml

@@ -20,9 +20,9 @@ readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c0_clean.yml
 readonly WARMUP_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c0_clean_warmup.yml
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-phase0-c0-clean-${SLURM_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c0-clean-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase0-c0-clean-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/backbone-transfer-phase0-c0-clean-server-${SLURM_JOB_ID}.out
-readonly OFFICIAL_RESULTS=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-libero-goal-upstream-50x10-45166/results.csv
+readonly OFFICIAL_RESULTS=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-libero-goal-upstream-50x10-45166/results.csv
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
 export PYTHONPATH=${SIM_OVERLAY}:${FLASH_OVERLAY}:${PROJECT}/src:${PROJECT}

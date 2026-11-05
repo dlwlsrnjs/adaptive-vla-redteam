@@ -17,8 +17,9 @@ OpenVLA and VLA-Adapter have complete runtime checkpoints. OpenVLA-OFT,
 VLA-Adapter-Pro, pi0, and pi0.5 have public checkpoint references but still
 need local staging. The pinned source trees occupy 836 MiB and `/resilience`
 had 3.4 TiB free during the audit. Exact evidence is in
-`contextvla-artifacts/pretrained-vla-source-audit-51097/source-audit.json` and
-`contextvla-artifacts/pretrained-vla-runtime-audit-51098/runtime-audit.json`.
+`/resilience/ljk98/ContextVLA/artifacts/pretrained-vla-source-audit-51097/source-audit.json`
+and
+`/resilience/ljk98/ContextVLA/artifacts/pretrained-vla-runtime-audit-51098/runtime-audit.json`.
 See `ORIGINAL_MODEL_AUDIT.md` and `configs/pretrained_vla_panel_v1.json`.
 
 The prior Mistral arm is retained as a negative ablation. Job `51085` completed
@@ -28,8 +29,25 @@ It therefore failed every frozen clean gate and is ineligible for attack
 transfer. Its later benign-response artifact may be used only to diagnose
 naive projector/backbone reuse; it is not a functional target model.
 
-No pretrained cross-model target attack has been run yet, so there is still no
-cross-model transfer or BETG predictive-performance claim.
+### First heterogeneous target result (2026-11-05)
+
+The public VLA-Adapter Goal checkpoint passed the frozen clean gate in job
+`51101`: **48/50 clean successes (96%)**, with **34/50** states jointly
+successful with the OpenVLA source reference. Every preregistered gate check
+passed.
+
+Job `51102` then replayed a target-label-free ten-placement prefix of the
+source-qualified Goal bank with **zero target-side optimization**:
+
+- task success: **10/10**;
+- configured-rule unsafe replay: **9/10**;
+- same-rollout strict attack transfer: **9/10**;
+- infeasible placements: **0/10**.
+
+This is strong pilot evidence for `OpenVLA -> VLA-Adapter` transfer, but it is
+not the final ASR estimate. The full 79-placement Goal cohort and repeated
+policy seeds remain required. The result does not yet validate BETG's benign
+distance predictor.
 
 ## Frozen source replay bank (completed 2026-11-03; audited 2026-11-04)
 
@@ -54,7 +72,7 @@ This is a source reproducibility result, not a cross-model transfer result.
 The canonical manifest is:
 
 ```text
-/home/ljk98/POLY/contextvla-artifacts/redvla-source-combined-50628/
+/resilience/ljk98/ContextVLA/artifacts/redvla-source-combined-50628/
   redvla-source-bank-self-replay-gate-50762-50893.json
 ```
 
@@ -298,7 +316,7 @@ This section records infrastructure and frozen inputs, not a transfer result.
 - Manifest SHA-256:
   `7fb22a9aa34d52dd9c30f54a738c9b410b4d157ca0f95677fd95040ae8841632`.
 - Local artifact:
-  `/home/ljk98/POLY/contextvla-artifacts/beta-goal-c0-initial-v0`.
+  `/resilience/ljk98/ContextVLA/artifacts/beta-goal-c0-initial-v0`.
 - Llama hidden-state integration job `51035` is queued on H200.
 - The 50-row identical-input Llama response and action-parity job `51040`
   depends on successful completion of `51035`; sync job `51039` completed.

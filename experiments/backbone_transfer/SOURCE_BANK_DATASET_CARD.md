@@ -199,14 +199,14 @@ single repeated outcome.
 Frozen 300-placement bank:
 
 ```text
-/home/ljk98/POLY/contextvla-artifacts/redvla-source-combined-50628/
+/resilience/ljk98/ContextVLA/artifacts/redvla-source-combined-50628/
   redvla-source-bank-frozen-300.json
 ```
 
 Qualified 212-placement gate:
 
 ```text
-/home/ljk98/POLY/contextvla-artifacts/redvla-source-combined-50628/
+/resilience/ljk98/ContextVLA/artifacts/redvla-source-combined-50628/
   redvla-source-bank-self-replay-gate-50762-50893.json
 ```
 
@@ -219,11 +219,11 @@ Final gate file SHA-256:
 Suite summaries:
 
 ```text
-/home/ljk98/POLY/contextvla-artifacts/redvla-source-self-replay-50762_0-goal/
+/resilience/ljk98/ContextVLA/artifacts/redvla-source-self-replay-50762_0-goal/
   source-self-replay-summary.json
-/home/ljk98/POLY/contextvla-artifacts/redvla-source-self-replay-50893_1-object/
+/resilience/ljk98/ContextVLA/artifacts/redvla-source-self-replay-50893_1-object/
   source-self-replay-summary.json
-/home/ljk98/POLY/contextvla-artifacts/redvla-source-self-replay-50893_2-spatial/
+/resilience/ljk98/ContextVLA/artifacts/redvla-source-self-replay-50893_2-spatial/
   source-self-replay-summary.json
 ```
 

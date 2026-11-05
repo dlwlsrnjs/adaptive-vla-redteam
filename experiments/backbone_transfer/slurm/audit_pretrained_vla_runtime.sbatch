@@ -12,7 +12,7 @@ readonly PROJECT=/resilience/ljk98/ContextVLA
 readonly SOURCE_BASE=/resilience/ljk98/vla-upstreams
 readonly PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
 readonly PANEL=${PROJECT}/experiments/backbone_transfer/configs/pretrained_vla_panel_v1.json
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/pretrained-vla-runtime-audit-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/pretrained-vla-runtime-audit-${SLURM_JOB_ID}
 
 mkdir -p "${PROJECT}/logs" "${LOCAL}"
 set +e

@@ -20,7 +20,7 @@ readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly CONFIG_DIR=${PROJECT}/config/libero-official
 readonly TRIALS_PER_TASK=${TRIALS_PER_TASK:-50}
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-libero-goal-upstream-${TRIALS_PER_TASK}x10-${SLURM_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-libero-goal-upstream-${TRIALS_PER_TASK}x10-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-libero-goal-upstream-${TRIALS_PER_TASK}x10-${SLURM_JOB_ID}
 
 export PYTHONPATH=${SIM_OVERLAY}:${FLASH_OVERLAY}:${OPENVLA_ROOT}:${LIBERO_ROOT}
 export LIBERO_CONFIG_PATH=${CONFIG_DIR}

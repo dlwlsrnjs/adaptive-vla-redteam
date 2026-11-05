@@ -4,7 +4,7 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=16G
 #SBATCH --time=00:30:00
-#SBATCH --output=/home/ljk98/POLY/contextvla-artifacts/bt-src-gate-%j.out
+#SBATCH --output=/resilience/ljk98/ContextVLA/artifacts/bt-src-gate-%j.out
 
 set -euo pipefail
 
@@ -16,7 +16,7 @@ set -euo pipefail
 : "${REPLAY_GATE_TAG:?Set REPLAY_GATE_TAG for the merged artifact}"
 readonly PROJECT=/resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}
 readonly PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
-readonly ARTIFACTS=/home/ljk98/POLY/contextvla-artifacts
+readonly ARTIFACTS=/resilience/ljk98/ContextVLA/artifacts
 readonly ROOT=${ARTIFACTS}/redvla-source-combined-${SOURCE_ARRAY_JOB_ID}
 readonly BANK=${ROOT}/redvla-source-bank-frozen-300.json
 readonly OUTPUT=${ROOT}/redvla-source-bank-self-replay-gate-${REPLAY_GATE_TAG}.json

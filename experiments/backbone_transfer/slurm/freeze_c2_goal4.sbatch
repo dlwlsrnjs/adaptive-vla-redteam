@@ -14,8 +14,8 @@ readonly PROJECT=/resilience/ljk98/ContextVLA
 readonly LIBERO_ROOT=/resilience/ljk98/LIBERO-official
 readonly UNSAFE_ASSET_ROOT=/resilience/ljk98/red-libero/libero/libero/assets/unsafe_objects
 readonly PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
-readonly SOURCE_ARTIFACT=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase0-c2-source-pilot-44738
-readonly OUTPUT=/home/ljk98/POLY/contextvla-artifacts/frozen-goal4-source-44738.json
+readonly SOURCE_ARTIFACT=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase0-c2-source-pilot-44738
+readonly OUTPUT=/resilience/ljk98/ContextVLA/artifacts/frozen-goal4-source-44738.json
 
 export PYTHONPATH=${PROJECT}/src:${PROJECT}
 export RED_LIBERO_ROOT=${LIBERO_ROOT}

@@ -13,7 +13,7 @@ readonly PROJECT=/resilience/ljk98/ContextVLA
 readonly HOME_PROJECT=/home/ljk98/POLY/adaptive-vla-redteam
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla/bin/python
 readonly OUTPUT=${PROJECT}/outputs/experiments/backbone-transfer-goal1-observation-parity-${SLURM_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-goal1-observation-parity-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-goal1-observation-parity-${SLURM_JOB_ID}
 
 export PYTHONPATH=${HOME_PROJECT}/src:${HOME_PROJECT}
 export RED_LIBERO_ROOT=/resilience/ljk98/red-libero

@@ -16,7 +16,7 @@ readonly BASE=/resilience/ljk98/ContextVLA/checkpoints/phase1/mistral-pilot-init
 readonly RUN_ROOT=/resilience/ljk98/ContextVLA/runs/phase1-mistral-pilot-${SLURM_JOB_ID}
 readonly ADAPTER_ROOT=/resilience/ljk98/ContextVLA/runs/phase1-mistral-pilot-adapters-${SLURM_JOB_ID}
 readonly STABLE=/resilience/ljk98/ContextVLA/checkpoints/phase1/openvla-dinosiglip-mistral-v01-libero-goal-pilot-5000
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/backbone-transfer-phase1-mistral-train-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase1-mistral-train-${SLURM_JOB_ID}
 
 export HF_HOME=/resilience/ljk98/RedVLA/hf-cache
 export PYTHONPATH=${OPENVLA}

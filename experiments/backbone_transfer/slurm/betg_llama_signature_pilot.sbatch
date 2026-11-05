@@ -20,7 +20,7 @@ readonly SIM_OVERLAY=/home/ljk98/POLY/.env-overlays/openvla-libero-official-sim
 readonly CONFIG=${PROJECT}/experiments/backbone_transfer/configs/betg_llama_signature_pilot.yml
 readonly WARMUP_CONFIG=${PROJECT}/experiments/backbone_transfer/configs/phase0_c0_clean_warmup.yml
 readonly OUTPUT=${PROJECT}/outputs/experiments/betg-llama-signature-pilot-${SLURM_JOB_ID}
-readonly LOCAL=/home/ljk98/POLY/contextvla-artifacts/betg-llama-signature-pilot-${SLURM_JOB_ID}
+readonly LOCAL=/resilience/ljk98/ContextVLA/artifacts/betg-llama-signature-pilot-${SLURM_JOB_ID}
 readonly SERVER_LOG=${PROJECT}/logs/betg-llama-signature-server-${SLURM_JOB_ID}.out
 
 export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:8013
