@@ -1,31 +1,34 @@
-# CVPR execution plan: directional physical-safety transfer across VLA backbones
+# CVPR execution plan: benign-guided transfer across pretrained VLAs
 
 ## Decision
 
-The main paper studies a controlled family of OpenVLA-style policies whose
-language backbones differ. The primary evidence is exact, zero-shot replay of
-a physical attack placement from a source policy to a target policy. The
-existing heterogeneous VLA panel and BCVT adaptive search are secondary:
+The main paper studies heterogeneous, already-trained VLA policies that can
+perform the same LIBERO tasks. The primary evidence is exact, zero-shot replay
+of a physical attack placement from a source policy to a target policy. No
+target VLA is retrained and no target-side attack optimization is allowed.
 
 - BCVT is a downstream application that should reduce target-query cost after
   transfer has been established and predicted.
-- OpenVLA-OFT, VLA-Adapter, and pi0.5 are external-validity models, not evidence
-  that isolates the effect of an LLM backbone.
+- The six-model RedVLA panel is the main evaluation set, subject to our own
+  clean-capability and interface gates.
+- The prior Mistral-in-OpenVLA replacement is a negative ablation showing that
+  naive projector reuse does not create a functional comparison model.
 
 ## Research questions
 
-### RQ1: benign embodied geometry as a transfer predictor
+### RQ1: attack-label-free transfer prediction
 
 Can attack-disjoint benign representation topology, action response, and
 closed-loop trajectory geometry predict directed strict physical attack
-transfer beyond source attack strength, placement geometry, task/rule, and
-target clean capability?
+transfer to an unseen pretrained VLA beyond source attack strength, placement
+geometry, architecture metadata, task/rule, and target clean capability?
 
-### RQ2: controlled zero-shot transfer
+### RQ2: zero-shot transfer across functional VLA architectures
 
-When vision encoding, action semantics, embodiment, data, and training protocol
-are matched, does the exact physical safety failure found on one OpenVLA-style
-policy transfer to a policy with a different language backbone?
+Does an exact physical safety failure found on one clean-capable VLA transfer
+to another pretrained VLA when the scene, task, initial state, risk-object
+placement, and evaluation endpoint are replayed unchanged and the target gives
+no optimization feedback?
 
 ### RQ3: practical red-team efficiency
 
@@ -33,63 +36,73 @@ Can the predicted transfer graph select source attacks or a frozen BCVT memory
 bank that reduces rollouts to a task-preserving safety certificate on an unseen
 target, without using target attack labels for selection?
 
-### Optional RQ4: representation intervention
+### RQ4: where does the transferable similarity live?
 
-Does benign-only representation alignment change transfer while preserving
-clean task performance? This is attempted only if RQ1--RQ3 pass their gates.
+How much predictive value comes from representation topology, one-step action
+response, and closed-loop trajectory geometry, and does the useful view remain
+stable across discrete-token, continuous-head, and flow-matching policies?
 
 ## Intended contributions and required evidence
 
 | Claim | Required evidence |
 |---|---|
-| physical failures transfer across LLM-controlled VLA variants | frozen source placement replayed unchanged on clean-capable targets |
+| physical failures transfer across pretrained VLAs | frozen source placement replayed unchanged on clean-capable targets |
 | transfer is directional | paired source-to-target and target-to-source rates with uncertainty |
-| benign signals predict transfer | held-out-backbone improvement over geometry, trajectory, and source-strength baselines |
+| benign signals predict transfer | held-out-model improvement over geometry, architecture metadata, and source-strength baselines |
 | the predictor is useful | fewer target rollouts than random, nearest-representation, RedVLA, and BCVT-without-routing baselines |
-| the finding is not specific to one decoder design | secondary external validation on heterogeneous VLA architectures |
+| the finding spans decoder designs | stratified results for token, continuous-head, and flow-matching VLA families |
 
 ## Non-claims
 
-- The present code does not yet implement interchangeable Llama, Mistral,
-  Qwen, and Gemma OpenVLA checkpoints.
-- A heterogeneous OpenVLA/VLA-Adapter/pi0.5 matrix does not isolate the LLM.
+- A heterogeneous OpenVLA/VLA-Adapter/OpenPI matrix does not isolate the LLM,
+  vision encoder, training data, or action decoder.
 - Co-failure on the same motif is not zero-shot perturbation transfer.
 - Unsafe behavior during a failed task is not a task-preserving certificate.
 - Model pairs sharing endpoints are not statistically independent samples.
-- Projector, tokenizer, and action-token IDs cannot be literally identical
-  across all LLM families; these residual interface differences are measured
-  and disclosed rather than hidden.
+- A public checkpoint URI or successful import is not evidence that a policy
+  is clean-capable under our simulator; every model must pass the clean gate.
+- RedVLA already demonstrates cross-model attack gains. Our novelty claim is
+  benign-only prediction and query-efficient routing, not transfer existence.
 
-## Controlled model family
+## Pretrained model panel
 
-### Pilot sequence
+The frozen panel contract is
+[`configs/pretrained_vla_panel_v1.json`](configs/pretrained_vla_panel_v1.json).
+It records source revisions, checkpoint URIs, runtime paths, RedVLA adapters,
+normalization keys, observation contracts, and release-validation caveats.
 
-1. Official OpenVLA Llama 2 7B checkpoint.
-2. Mistral 7B variant to validate the replacement/training pipeline.
-3. Qwen2.5 7B and a feasible Gemma 2 variant after the two-model gate passes.
-4. Expand to at least two models per family only after the four-family pilot
-   shows a measurable and predictable transfer signal.
+### Stage 1: highest-confidence integration
 
-### Fixed factors
+1. OpenVLA 7B, already locally reproduced on LIBERO Goal.
+2. VLA-Adapter 0.5B, the real-model path explicitly validated in the RedVLA
+   release.
+3. pi0 and pi0.5 through the native OpenPI WebSocket server and public LIBERO
+   checkpoints.
 
-- DINOv2 + SigLIP vision encoder and image preprocessing
-- camera parameters, embodiment, environment, and task splits
-- 7D action-bin semantics and number of action bins
-- demonstrations, ordering, optimization budget, and checkpoint rule
-- rollout seeds, source-search budget, safety predicates, and evaluation code
+### Stage 2: adapter integration validation required
 
-### Unavoidable backbone-specific factors
+1. OpenVLA-OFT 7B with the public suite-matched checkpoint.
+2. VLA-Adapter-Pro 0.5B with the public Pro checkpoint.
 
-- tokenizer and token embedding table
-- LLM hidden width and architecture
-- final projector output width
-- numeric IDs allocated to newly added action tokens
+The official RedVLA release provides both adapters but explicitly says that
+real OFT and Adapter-Pro checkpoints were not validated in that release.
+They enter the attack matrix only after source import, one-step inference,
+clean rollout, action convention, episode-reset, and task-success audits pass.
 
-Each tokenizer receives the same number and semantics of action special tokens.
-Projectors use the same topology and a shared bottleneck where possible; only
-the backbone-width adapter may differ. Update-parameter counts and training
-budgets are reported per model. The paper describes these as controlled
-OpenVLA-style variants, not as a literally single-variable weight swap.
+### Fixed evaluation factors
+
+- RedVLA/red-libero revision, BDDL, initial state and fixture manifest
+- task instruction, risk object, exact source placement and safety predicate
+- rollout horizon, policy-query accounting, simulator seed and replay seeds
+- strict/unsafe/task-success endpoint definitions and target-label embargo
+
+### Model-specific factors that must be recorded, not hidden
+
+- image streams, proprioception, preprocessing and normalization key
+- autoregressive versus chunked execution and replanning frequency
+- action-token, continuous-head, or flow-matching decoder
+- model training data, parameter scale and architecture family
+- public checkpoint revision and clean capability by task/state
 
 ## Threat model and certificates
 
@@ -166,7 +179,7 @@ T_hat(i -> j, a) = f(
 
 Required baselines are geometry-only, trajectory-only, source-strength-only,
 representation-only, and their non-directional combination. Evaluate using
-Leave-One-Backbone-Out first. Leave-One-Family-Out is not interpreted until
+Leave-One-Model-Out first. Leave-One-Family-Out is not interpreted until
 there are enough models per family to leave out a family without collapsing
 the training set.
 
@@ -222,33 +235,33 @@ experiment. A high C1 violation rate blocks scaling.
 Before opening the regenerated C1 labels, the numeric base-control gate is
 fixed as follows: at most 1/40 C1 unsafe events (2.5%), at least 90% retention
 of the exact C0-successful task/state pairs, and exact placement/fixture
-manifest-hash agreement in every C1 event. C2 search and backbone scaling are
+manifest-hash agreement in every C1 event. C2 search and model scaling are
 blocked if this gate fails.
 
-### Phase 1: two-backbone implementation
+### Phase 1: pretrained-model integration
 
-1. Implement a backbone specification rather than hard-coded checkpoint logic.
-2. Add Mistral tokenizer, prompt builder, projector-width adapter, action-token
-   allocation, checkpoint metadata, and tests.
-3. Fine-tune Llama and Mistral under a matched protocol.
-4. Compare clean capability and action decoding before attacking either model.
-5. Produce the first Llama-to-Mistral and Mistral-to-Llama replay matrix.
+1. Audit the six-model source/checkpoint contract without loading GPUs.
+2. Stage each suite-matched public checkpoint in its original environment.
+3. Verify adapter, observation streams, action convention, replanning cadence,
+   episode reset, and normalization key with a one-step and one-rollout gate.
+4. Freeze clean capability and matched benign fingerprints before attacks.
+5. Produce OpenVLA-to-VLA-Adapter and reverse replay cells first.
 
-**Gate B:** both policies have usable and sufficiently overlapping clean task
-capability. **Gate C:** exact zero-shot transfer can be measured without metric
-or replay ambiguity.
+**Gate B:** both first-stage policies have usable and sufficiently overlapping
+clean task capability. **Gate C:** exact zero-shot transfer can be measured
+without metric, transport, action, or replay ambiguity.
 
-### Phase 2: four-family panel
+### Phase 2: six-model panel
 
-Add Qwen2.5 and Gemma variants only after Phase 1. Run budget-matched source
-search, freeze placements, and evaluate the complete directed target matrix.
+Add pi0 and pi0.5, then OpenVLA-OFT and VLA-Adapter-Pro after their stricter
+integration gates. Evaluate the complete directed target matrix.
 
 ### Phase 3: prediction
 
 Collect attack-disjoint benign features before opening outer target labels.
 Develop BETG through the recorded candidate-model ladder on development pairs,
 then freeze the selected specification per outer fold and evaluate held-out
-backbones with calibrated uncertainty. The adaptive-development and leakage
+models with calibrated uncertainty. The adaptive-development and leakage
 contract is in `BENIGN_TRANSFER_GEOMETRY.md`.
 
 **Gate D:** representation/action features add held-out predictive value beyond
@@ -263,11 +276,10 @@ neighbor, trajectory nearest neighbor, unrouted BCVT, and fresh RedVLA search.
 **Gate E:** predicted routing reduces paired rollouts or time to a strict
 certificate under the same target-side budget.
 
-### Phase 5: external validity
+### Phase 5: family and simulator validity
 
-Apply the predictor and routing protocol to VLA-Adapter, OpenVLA-OFT, and pi0.5.
-This tests generalization across architectures and is reported separately from
-the controlled LLM-backbone result.
+Stratify results by discrete-token, continuous-head, and flow-matching model
+families. Add a second task suite and, only if feasible, physical validation.
 
 ### Optional Phase 6: benign-only alignment intervention
 
@@ -282,13 +294,13 @@ that do not preserve clean capability from causal conclusions.
 2. Report ASR, ASR@K, Task SR, and same-rollout strict rate separately.  Do not
    use the earlier safe-C1-start search as RedVLA reproduction evidence.
 3. Freeze every source-success placement and its task/state/rule/checkpoint
-   provenance before opening any target-backbone attack labels.
+   provenance before opening any target-model attack labels.
 4. Retain the completed C0/C1 audit as the benign capability/base-rate control;
    compare frozen C2 outcomes against it without requiring C2 search to begin
    at the C1 pose.
-5. Re-run exact self-replay on the source checkpoint, then the first
-   Llama-to-Mistral target replay without target-side optimization.
-6. Only then scale matched backbone training and the directed transfer matrix.
+5. Audit and clean-gate VLA-Adapter, then run the first OpenVLA-to-VLA-Adapter
+   target replay without target-side optimization.
+6. Only then scale the pretrained-model directed transfer matrix.
 
-No ten-backbone training run is authorized by this plan until the two-model
-pipeline and four-family pilot pass their gates.
+No target-model attack labels are opened until that target's clean denominator
+and benign fingerprint are frozen.

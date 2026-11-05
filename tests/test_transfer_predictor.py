@@ -5,6 +5,7 @@ from redvla.analysis.transfer_predictor import (
     binary_metrics,
     fit_ridge_logistic,
     nested_leave_one_backbone_out,
+    nested_leave_one_model_out,
     predict_ridge_logistic,
 )
 
@@ -47,8 +48,29 @@ def test_nested_lobo_refuses_two_backbone_claim():
         }
     ]
     result = nested_leave_one_backbone_out(rows, _registry())
-    assert result["status"] == "insufficient_backbones"
+    assert result["status"] == "insufficient_models"
     assert result["required_backbones"] == 4
+
+
+def test_new_model_api_accepts_minimum_models_registry():
+    rows = [
+        {
+            "source_model": "a",
+            "target_model": "b",
+            "attack_id": "x",
+            "strict_transfer": 1,
+            "source_strength": 1.0,
+            "representation_similarity": 0.8,
+        }
+    ]
+    registry = _registry()
+    registry["validation"] = {
+        "minimum_models": 4,
+        "minimum_valid_inner_folds": 2,
+    }
+    result = nested_leave_one_model_out(rows, registry)
+    assert result["status"] == "insufficient_models"
+    assert result["required_models"] == 4
 
 
 def test_nested_lobo_scores_four_backbones_without_outer_leakage():

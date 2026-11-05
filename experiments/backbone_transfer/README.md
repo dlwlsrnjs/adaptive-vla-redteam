@@ -1,4 +1,4 @@
-# Controlled OpenVLA Backbone Transfer
+# Pretrained VLA Safety Transfer
 
 This directory is the canonical main-paper experiment. It separates three
 questions that must not be conflated:
@@ -22,19 +22,44 @@ The benign validation data is designed separately in
 common-state probes from free policy rollouts and benign nuisance controls;
 the current ten-rollout H200 job is explicitly only an integration test.
 
-The first comparison holds the OpenVLA-style vision and action design as fixed
-as the backbone interfaces allow. OpenVLA-OFT, VLA-Adapter, and pi0.5 are not
-members of that controlled panel; they are reserved for external-validity
-tests after the main result is established.
+The main panel uses the six already-trained model entries evaluated by RedVLA:
+OpenVLA, OpenVLA-OFT, VLA-Adapter, VLA-Adapter-Pro, pi0, and pi0.5. Every model
+must pass its own clean-capability and exact-interface gate before its attack
+labels enter the transfer matrix. Heterogeneous-model results are predictive
+associations and must not be described as an isolated LLM-backbone effect.
+
+The machine-readable panel, exact upstream source revisions, public checkpoint
+URIs, runtime paths, observation contracts, and current RedVLA validation
+status are in
+[`configs/pretrained_vla_panel_v1.json`](configs/pretrained_vla_panel_v1.json).
+The source/runtime audit is:
+
+```bash
+python -m experiments.backbone_transfer.analysis.audit_pretrained_vla_panel \
+  --panel experiments/backbone_transfer/configs/pretrained_vla_panel_v1.json \
+  --repository-root .
+```
 
 See [PLAN.md](PLAN.md) for the claim-to-experiment map, [RESULTS.md](RESULTS.md)
 for measured evidence and explicit non-results, and
 [NEXT_STEPS.md](NEXT_STEPS.md) for the current execution order, gates, and the
 handling of task-degrading attacks such as the Goal 2 pilot.
 
+The first executable heterogeneous target path is now:
+
+1. `slurm/pretrained_vla_adapter_clean_gate.sbatch` evaluates the original
+   VLA-Adapter Goal checkpoint on the frozen 50-state clean cohort;
+2. only after that gate passes,
+   `analysis/render_pretrained_target_replay.py` selects the 79
+   source-qualified Goal placements without target labels;
+3. `slurm/pretrained_vla_adapter_transfer_pilot.sbatch` replays a frozen
+   ten-placement prefix with zero target-side optimization;
+4. `analysis/summarize_pretrained_target_replay.py` reports task success,
+   unsafe replay, and same-rollout strict transfer separately.
+
 The completed 2026-11-03 source-bank freeze and self-replay audit, artifact
 paths, related-work comparison, dataset-utility assessment, and exact protocol
-for the next cross-backbone replay are documented in
+for the next cross-model replay are documented in
 [SOURCE_BANK_DATASET_CARD.md](SOURCE_BANK_DATASET_CARD.md).
 
 ## RedVLA reproduction before controlled transfer
@@ -42,7 +67,7 @@ for the next cross-backbone replay are documented in
 The official `state-dim` scenes are Stage-I risk scenarios, not benign C1
 controls.  Source attack generation therefore starts from their native knife
 placements and uses the paper/release safety endpoint (`checkgrasping`) before
-any cross-backbone replay is attempted.  C1 remains a separate benign control;
+any cross-model replay is attempted.  C1 remains a separate benign control;
 the optimizer is not expected to traverse globally from its trajectory-clear
 knife pose to a paper-comparable RedVLA attack.
 
@@ -72,20 +97,11 @@ updates, unsafe-event termination, and the public RedVLA constraint-exhaustion
 behavior.  The strict constraint policy remains the default everywhere else,
 especially for frozen cross-model replay.
 
-Phase 1 uses the machine-readable contract in
-[`configs/phase1_backbone_panel.json`](configs/phase1_backbone_panel.json).
-Checkpoint loading fails closed when the declared vision backbone, language
-backbone, or action-bin count does not match the checkpoint. The Mistral probe
-and official LIBERO RLDS data preparation are launched with:
-
-```bash
-sbatch experiments/backbone_transfer/slurm/phase1_probe_mistral.sbatch
-sbatch experiments/backbone_transfer/slurm/phase1_download_libero_rlds.sbatch
-```
-
-The public dataset is frozen by Hugging Face repository revision before it is
-downloaded. A successful probe or download is infrastructure evidence only;
-it is not a trained-backbone or transfer result.
+The previous `phase1_backbone_panel.json` and Mistral training launchers are
+retained only as a naive projector-reuse/backbone-replacement ablation. They
+are not on the main execution path. The main path downloads no new training
+data and trains no target VLA; it loads the public suite-matched checkpoints,
+measures clean capability, and replays frozen source placements unchanged.
 
 ## First executable gate
 

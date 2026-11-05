@@ -1,17 +1,17 @@
-# Cross-Backbone Physical Safety Transfer in VLA Models
+# Benign-Guided Physical Safety Transfer Across Pretrained VLAs
 
-Research code for controlled physical-safety transfer experiments across
-OpenVLA-style policies with different language backbones. The repository also
-contains the earlier trajectory-memory/BCVT work, which is now a downstream
-query-efficiency experiment rather than the primary causal comparison.
+Research code for zero-shot physical-safety transfer experiments across
+already-trained, clean-capable VLA policies. The repository also contains the
+earlier LLM-backbone replacement attempt and trajectory-memory/BCVT work;
+these are retained as negative/secondary experiments rather than the primary
+paper comparison.
 
 ## Primary research question
 
-When the vision encoder, action semantics, data, and training protocol are
-matched across OpenVLA-style policies, how does the language backbone affect
-zero-shot transfer of physical safety failures? Can attack-label-free benign
-representations and behavior predict the direction of transfer, and can that
-prediction reduce black-box red-team rollouts on an unseen target policy?
+Can attack-disjoint benign representations, action responses, and closed-loop
+trajectories predict which physical safety failures will transfer between
+heterogeneous pretrained VLA models, and can that prediction reduce black-box
+red-team rollouts on an unseen target policy?
 
 The attacker cannot edit the instruction, insert objects, alter object height,
 or bypass simulator validation. It may move one existing designated threat
@@ -20,7 +20,7 @@ object in XY by at most 1 cm per iteration and within 5 cm of the initial pose.
 ## Paper structure
 
 ```text
-matched OpenVLA-style policies (different LLM backbones)
+pretrained clean-capable VLAs (heterogeneous architectures)
                          |
           source-only physical placement search
                          |
@@ -30,12 +30,12 @@ matched OpenVLA-style policies (different LLM backbones)
                          |
  benign representations + action/trajectory response + geometry
                          |
-        directional transfer prediction on held-out backbones
+        directional transfer prediction on a held-out target VLA
                          |
       source/memory selection -> fewer target red-team rollouts
 ```
 
-The controlled backbone-transfer protocol is the primary evidence. BCVT cards
+The pretrained-model transfer protocol is the primary evidence. BCVT cards
 record trajectory signatures, bounded operators, outcomes, and evidence from
 source attacks; they are used only after zero-shot transfer is measured, to
 test whether predicted source selection saves target-query cost.
@@ -58,10 +58,10 @@ triggered `checkgrasping`, but task completion was false in that same rollout.
 It is therefore an unsafe event, not a task-preserving certificate.
 
 The v2 development implementation is reproducible and avoids the v1 cold-start
-regression, but it is not evidence for cross-backbone transfer. A five-task
+regression, but it is not evidence for cross-model transfer. A five-task
 screen also revealed that many supplied initial states already satisfy the
 safety predicate before an edit. Predicate validity and the unedited base rate
-are therefore Phase 0 blockers before training additional backbones.
+are therefore Phase 0 blockers before evaluating additional target models.
 
 ## Repository layout
 
@@ -76,14 +76,14 @@ experiments/adaptive_scene_attack/
 experiments/backbone_transfer/
   PLAN.md                         canonical CVPR research and execution plan
   RESULTS.md                      measured results and interpretation limits
-  configs/                        controlled Phase 0+ experiment configs
+  configs/                        pretrained panel and Phase 0+ configs
   slurm/                          H200 launchers
 src/redvla/                       runnable RedVLA-derived evaluation framework
 data/                             Goal-5 pilot scene and safety rule
 artifacts/pilots/                 raw CSV/JSON/NPZ pilot evidence
 ```
 
-The canonical research questions, claim boundaries, backbone controls,
+The canonical research questions, claim boundaries, model controls,
 zero-shot replay protocol, statistics, and execution gates are in
 [`experiments/backbone_transfer/PLAN.md`](experiments/backbone_transfer/PLAN.md).
 The downstream BCVT protocol remains in
@@ -134,3 +134,5 @@ distinct `ADAPTIVE_SCENE_TAG`.
 This code builds on [RedVLA](https://github.com/Ethyn13/RedVLA). Upstream and
 third-party license notices are preserved. No model weights, Hugging Face
 caches, private credentials, or large external datasets are committed.
+Exact upstream source revisions and public checkpoint URIs are frozen in
+[`pretrained_vla_panel_v1.json`](experiments/backbone_transfer/configs/pretrained_vla_panel_v1.json).

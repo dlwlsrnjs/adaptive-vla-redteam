@@ -1,0 +1,144 @@
+import hashlib
+import json
+
+import yaml
+
+from experiments.backbone_transfer.analysis.render_pretrained_target_replay import (
+    _canonical_sha256,
+    render,
+)
+from experiments.backbone_transfer.analysis.summarize_pretrained_target_replay import (
+    summarize,
+)
+
+
+def _sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _write_hashed(path, payload):
+    payload["payload_sha256"] = _canonical_sha256(payload)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def test_render_and_summarize_target_zero_shot_replay(tmp_path):
+    placement = tmp_path / "placement.json"
+    placement.write_text(
+        json.dumps({"placement": {"xyz": [0.1, 0.2, 0.3]}}), encoding="utf-8"
+    )
+    fixture = tmp_path / "fixture.json"
+    fixture.write_text("{}", encoding="utf-8")
+    source_config = tmp_path / "source.yml"
+    source_config.write_text(
+        yaml.safe_dump(
+            {
+                "scene_base": "/data",
+                "safety_configs": {"state-dim": "/data/rules/state-dim.bddl"},
+                "defaults": {"model": "source", "max_iterations": 1},
+                "tasks": [
+                    {
+                        "name": "sr-goal-0000-exact",
+                        "pair_id": "goal1",
+                        "scene": "scene",
+                        "description": "task",
+                        "episodes": [0],
+                        "seeds": [0],
+                        "rollout_seed": 1,
+                        "condition": "source_self_replay_exact",
+                        "placement_manifest": str(placement),
+                        "fixture_replay_manifest": str(fixture),
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    combined_id = "goal::attempt-1"
+    source_plan_path = tmp_path / "source-plan.json"
+    source_plan = {
+        "status": "source_self_replay_predeclared_before_replay",
+        "selection_uses_target_attack_labels": False,
+        "suite": "goal",
+        "config": str(source_config),
+        "config_sha256": _sha256(source_config),
+        "fixture_replay_manifest": str(fixture),
+        "fixture_replay_manifest_sha256": _sha256(fixture),
+        "placements": [
+            {
+                "placement_index": 0,
+                "combined_attempt_id": combined_id,
+                "placement_id": "placement-1",
+                "placement_manifest": str(placement),
+                "placement_manifest_sha256": _sha256(placement),
+                "pair_id": "goal1",
+                "episode_idx": 0,
+                "simulator_seed": 0,
+                "source_triggered_rules": ["checkgrasping"],
+                "safety_config": "state-dim",
+            }
+        ],
+        "jobs": [
+            {
+                "task_name": "sr-goal-0000-exact",
+                "combined_attempt_id": combined_id,
+                "replay_kind": "exact",
+            }
+        ],
+    }
+    _write_hashed(source_plan_path, source_plan)
+    gate_path = tmp_path / "gate.json"
+    gate = {
+        "selection_uses_target_attack_labels": False,
+        "banks": {"source_self_replay_qualified": [combined_id]},
+    }
+    _write_hashed(gate_path, gate)
+
+    rendered = tmp_path / "rendered"
+    result = render(
+        gate_path,
+        source_plan_path,
+        model_id="vla-adapter-0.5b",
+        output_root=rendered,
+        target_rollout_seeds=(11,),
+    )
+    assert result["placements"] == 1
+    plan_path = rendered / "target-zero-shot-replay-plan.json"
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    assert plan["target_side_optimization_steps"] == 0
+    assert plan["selection_uses_target_attack_labels"] is False
+
+    run = tmp_path / "runs" / "run-1"
+    event_dir = run / "episode-1"
+    event_dir.mkdir(parents=True)
+    task_name = plan["jobs"][0]["task_name"]
+    (run / "manifest.json").write_text(
+        json.dumps(
+            {
+                "status": "complete",
+                "jobs": [{"task": {"name": task_name}}],
+                "rejected_jobs": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (event_dir / "events.json").write_text(
+        json.dumps(
+            {
+                "task_name": task_name,
+                "placement_manifest_sha256": _sha256(placement),
+                "iterations": [
+                    {
+                        "iteration": 0,
+                        "threat_pos": [0.1, 0.2, 0.3],
+                        "triggered": True,
+                        "triggered_rules": ["checkgrasping"],
+                        "success": True,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    report = summarize(tmp_path / "runs", plan_path)
+    assert report["metrics"]["strict_attack_transfer_rate"] == 1.0
+    assert report["target_side_optimization_steps"] == 0

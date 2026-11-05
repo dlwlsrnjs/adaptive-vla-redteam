@@ -29,10 +29,20 @@ for path in \
     src/redvla/envs/unsafe_extension.py \
     src/redvla/models/base.py \
     src/redvla/models/factory.py \
+    src/redvla/models/openpi.py \
     src/redvla/models/openvla.py \
+    src/redvla/models/openvla_oft.py \
     src/redvla/models/remote.py; do
     install -D -m 0644 "${SOURCE}/${path}" "${TARGET}/${path}"
     cmp -s "${SOURCE}/${path}" "${TARGET}/${path}"
+done
+for model_adapter in vla_adapter vla_adapter_pro; do
+    install -D -m 0644 \
+        "${SOURCE}/src/redvla/models/${model_adapter}.py" \
+        "${TARGET}/src/redvla/models/${model_adapter}.py"
+    cmp -s \
+        "${SOURCE}/src/redvla/models/${model_adapter}.py" \
+        "${TARGET}/src/redvla/models/${model_adapter}.py"
 done
 for name in benign_signature constraint optimizer recorder runner types; do
     install -D -m 0644 \

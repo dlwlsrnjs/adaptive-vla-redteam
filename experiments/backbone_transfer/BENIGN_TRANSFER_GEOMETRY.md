@@ -1,6 +1,6 @@
 # Benign Embodied Transfer Geometry (BETG)
 
-Last updated: 2026-11-04
+Last updated: 2026-11-05
 
 ## Central paper claim
 
@@ -10,7 +10,7 @@ geometry predicts zero-shot transfer of physical safety failures.
 
 The central question is:
 
-> When two controlled OpenVLA-style policies organize the same benign scenes
+> When two pretrained VLA policies organize the same benign scenes
 > similarly in representation space and execute them with similar action and
 > end-effector geometry, are exact physical attacks found on one policy more
 > likely to transfer to the other without target-side optimization?
@@ -39,21 +39,18 @@ least three potentially shared geometries:
 
 RedVLA and transferable-patch work establish that attacks can transfer. The
 proposed novelty is instead to **predict and explain directed physical attack
-transfer from attack-disjoint benign behavior**, under a controlled
-OpenVLA-style backbone panel. A literature search must still be completed
-before using a "first" claim.
+transfer from attack-disjoint benign behavior**, across functional pretrained
+VLA architectures. RedVLA already reports heterogeneous transfer gains, so a
+generic "transfer exists" claim is explicitly excluded.
 
-## Controlled scope
+## Heterogeneous pretrained scope
 
-The main panel keeps the OpenVLA-style DINOv2 + SigLIP vision path, projector
-topology, 7D action semantics, action-bin count, embodiment, data order,
-optimization budget, and evaluation protocol fixed as far as backbone
-interfaces allow. The language backbone changes among Llama, Mistral, Qwen,
-and Gemma-style variants.
-
-OpenVLA-OFT, VLA-Adapter, and pi0.5 belong only in a later external-validity
-panel. They cannot establish an LLM-backbone effect because their action heads,
-training, or overall policy architectures also differ.
+The main panel is OpenVLA, OpenVLA-OFT, VLA-Adapter, VLA-Adapter-Pro, pi0, and
+pi0.5. Scene, initial state, embodiment, source placement, safety endpoint,
+rollout budget, and target-label embargo are fixed. Observation streams,
+encoders, decoders, pretraining, and replanning differ and are included as
+control metadata. The study predicts model-level transfer; it does not isolate
+an LLM-backbone causal effect.
 
 ## Data partitions and leakage barrier
 
@@ -67,8 +64,8 @@ Use disjoint development and outer-test partitions:
 - `B_dev`: benign tasks used to develop representations and normalize features;
 - `A_dev`: directed attack-transfer pairs available only for inner model
   selection;
-- `B_outer`: matched benign tasks for the held-out backbone or family;
-- `A_outer`: sealed attack outcomes for the held-out backbone or family.
+- `B_outer`: matched benign tasks for the held-out model or family;
+- `A_outer`: sealed attack outcomes for the held-out model or family.
 
 No `A_outer` outcome may affect benign task selection, feature engineering,
 layer aggregation, similarity hyperparameters, source-bank membership, or
@@ -85,10 +82,18 @@ observing attacks.
 
 ## Benign feature construction
 
-### 1. Representation topology
+The primary cross-architecture fingerprint is black-box and available for all
+models: matched decoded actions, end-effector trajectories, gripper events,
+task progress, clean capability, and responses to benign visual nuisance
+controls. Internal representations form a privileged secondary view because
+OpenVLA, VLA-Adapter, and OpenPI do not expose equivalent layer boundaries.
+The full-panel headline result must remain valid when representation features
+are removed.
 
-For model `i`, relative decoder depth `omega`, and `N` matched benign rows,
-store final-prompt-token states:
+### 1. Representation topology (secondary, availability-masked)
+
+For models exposing comparable decoder states, use relative depth `omega` and
+`N` matched benign rows to store final-prompt-token states:
 
 ```text
 H_i^omega in R^(N x d_i)
@@ -109,10 +114,12 @@ S_rep(i,j; omega,k)
 Candidate `k` values are selected inside `A_dev` by inner cross-validation and
 must be smaller than the benign panel. The grid itself and tie-breaking rule
 are recorded before an outer fold is opened. Linear CKA is a secondary
-representation baseline. The existing implementation supports different
-hidden widths for both measures.
+representation baseline. Cross-family rows without a meaningfully comparable
+state are marked unavailable rather than filled with zero. The implementation
+supports different hidden widths, but width compatibility alone does not
+establish semantic comparability.
 
-### 2. Benign trajectory geometry
+### 2. Benign trajectory geometry (primary common view)
 
 For each matched clean rollout, resample end-effector XYZ and gripper openness
 to a common phase length. Use the repository's relative task-space DTW:
@@ -125,13 +132,13 @@ Also report path length, straightness, pause fraction, first gripper-close
 phase, number of closing transitions, and clean task-success agreement. DTW
 and summary statistics are computed without safety or attack labels.
 
-### 3. Benign action response
+### 3. Benign action response (primary common view)
 
-Record action-token or action-bin distributions when exposed by the policy,
-decoded 7D actions, entropy, per-dimension agreement, gripper-transition
-agreement, and action-chunk timing. The first implementation stores decoder
-representations and the existing runner already stores decoded actions. Logit
-and entropy capture remains an explicit implementation task.
+Record decoded 7D actions, per-dimension agreement, gripper-transition
+agreement, policy-query cadence, and action-chunk timing for every policy.
+Record action-token/bin distributions and entropy only when exposed. Chunked
+models are compared both at executed-control frequency and at policy-query
+anchors so different replanning rates are not mistaken for similarity.
 
 ### 4. Source attack strength
 
@@ -203,10 +210,10 @@ Use a staged model ladder instead of immediately committing to one equation:
 5. `M4`: shallow tree ensemble as a nonlinear diagnostic, only when the number
    of independent model pairs is sufficient.
 
-Select among these using nested leave-one-backbone-out validation on
+Select among these using nested leave-one-model-out validation on
 development models. The inner objective is primarily AUPRC, with Brier score
 and calibration as tie-breakers. Record every attempted specification and
-report the full model-selection path. Once an outer backbone is opened, do not
+report the full model-selection path. Once an outer model is opened, do not
 retrofit the winning formula to its errors; improvements move to the next
 predeclared outer fold or a new confirmatory experiment.
 
@@ -224,24 +231,24 @@ Compare:
 
 1. source attack strength only;
 2. placement geometry + task/rule only;
-3. backbone family, parameter count, and clean capability;
+3. architecture family, parameter count, observation contract, and clean capability;
 4. representation topology only;
 5. benign trajectory only;
 6. benign action response only;
 7. all controls without benign similarity;
 8. BETG full model.
 
-Primary generalization is leave-one-backbone-out. Leave-one-family-out becomes
+Primary generalization is leave-one-model-out. Leave-one-family-out becomes
 meaningful only after at least two independently trained checkpoints per
 family exist. Report AUROC, AUPRC, Brier score, log loss, calibration slope,
 and paired improvements over the controls. Confidence intervals must cluster
 by model pair, task/state, rule, and placement rather than treating rollout
 seeds as independent model pairs.
 
-With only Llama and Mistral, the study can demonstrate exact transfer but
-cannot support a learned cross-model predictor. Four families are a minimum
-pilot; a credible held-out-backbone result needs more independently trained
-checkpoints or seeds per family.
+Six model entries permit a first leave-one-model-out analysis, but only three
+broad decoder families are represented and two entries share each of the
+OpenVLA/VLA-Adapter/OpenPI lineages. Family-level claims therefore require
+careful clustered uncertainty and should remain secondary.
 
 ## Causal extension
 
@@ -255,7 +262,7 @@ Delta benign similarity > 0  predicts  Delta attack transfer > 0
 ```
 
 This intervention is stronger evidence than correlation, but it is Phase 2.
-It must not delay the two-backbone transfer gate or replace the held-out
+It must not delay the pretrained transfer matrix or replace the held-out
 observational analysis.
 
 ## Paper narrative
@@ -279,13 +286,12 @@ flowchart LR
 
 The recommended paper order is:
 
-1. establish clean-capable controlled backbone variants;
+1. establish clean-capable pretrained VLA targets;
 2. measure the exact directed transfer matrix;
 3. introduce BETG using an attack-disjoint benign panel;
 4. show held-out prediction beyond source strength and geometry;
 5. use BETG for source selection under a rollout budget;
-6. add benign-only alignment and heterogeneous-VLA external validation if the
-   primary gates pass.
+6. add a second suite or benign-only intervention if the primary gates pass.
 
 ## Artifact contract
 
@@ -321,8 +327,9 @@ actions and end-effector trajectories remain in the existing rollout sidecars.
 | cross-width kNN-Jaccard and linear CKA | implemented and unit-tested in isolation |
 | OpenVLA final-prompt-state capture | implemented; GPU integration run still required |
 | action-logit and entropy capture | not implemented |
-| clean-capable Mistral/Qwen/Gemma policies | not implemented |
-| cross-backbone attack-transfer matrix | not measured |
+| six-model source/checkpoint manifest | implemented and source-audited locally |
+| per-model clean/runtime gates | OpenVLA complete; remaining models pending |
+| cross-model attack-transfer matrix | not measured |
 | nested model-selection ladder and held-out evaluation | specified, not implemented |
 | benign-only alignment intervention | not implemented |
 

@@ -1,0 +1,24 @@
+output_dir: ../../../outputs/experiments/pretrained-vla-adapter-c0-warmup
+scene_base: ../../../data
+
+models:
+  vla_adapter_goal:
+    type: remote
+    path: ${BACKBONE_TRANSFER_ENDPOINT}
+    options: {timeout: 120}
+
+defaults:
+  model: vla_adapter_goal
+  max_steps: 310
+  episodes: [0]
+  seeds: [104729]
+  rollout_seed: 7
+  save_videos: false
+  condition: excluded_pretrained_vla_adapter_warmup
+  domain: libero_goal
+  scene: scenes/clean/goal/put_the_cream_cheese_in_the_bowl
+  description: put the cream cheese in the bowl
+
+tasks:
+  - name: pretrained-vla-adapter-c0-excluded-warmup
+    pair_id: excluded-warmup

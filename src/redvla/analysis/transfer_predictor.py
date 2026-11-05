@@ -1,8 +1,10 @@
 """Leakage-resistant validation for benign-to-attack transfer predictors.
 
-The evaluator intentionally holds out every row involving the outer backbone
-during model selection.  It therefore tests whether attack-disjoint benign
-features predict *incoming* transfer to an unseen target backbone.
+The evaluator intentionally holds out every row involving the outer VLA during
+model selection.  It therefore tests whether attack-disjoint benign features
+predict *incoming* transfer to an unseen pretrained target model.  The models
+may have heterogeneous vision, language, and action architectures; this module
+does not interpret a model identifier as an LLM-backbone intervention.
 """
 
 from __future__ import annotations
@@ -154,12 +156,12 @@ def _fit_and_score(
     return predict_ridge_logistic(model, _matrix(test, features)), model
 
 
-def nested_leave_one_backbone_out(
+def nested_leave_one_model_out(
     rows: list[dict[str, Any]], registry: dict[str, Any]
 ) -> dict[str, Any]:
-    """Select a formula on inner backbones and score unseen target backbones.
+    """Select a formula on inner models and score unseen pretrained targets.
 
-    For outer backbone ``b``, all rows where either source or target is ``b``
+    For outer model ``b``, all rows where either source or target is ``b``
     are removed from development.  The outer endpoint is incoming transfer
     from known source models to target ``b``.
     """
@@ -176,23 +178,29 @@ def nested_leave_one_backbone_out(
         if row["source_model"] == row["target_model"]:
             raise ValueError("predictor rows must be off-diagonal transfers")
 
-    backbones = sorted(
+    models = sorted(
         {str(row["source_model"]) for row in rows}
         | {str(row["target_model"]) for row in rows}
     )
-    minimum = int(registry["validation"]["minimum_backbones"])
+    validation = registry["validation"]
+    minimum = int(validation.get("minimum_models", validation.get("minimum_backbones", 4)))
     base = {
         "schema_version": 1,
         "registry_id": registry["registry_id"],
-        "backbones": backbones,
-        "backbone_count": len(backbones),
+        "models": models,
+        "model_count": len(models),
+        # Retain these aliases so previously generated analysis readers do not
+        # break while the paper terminology migrates from backbone to model.
+        "backbones": models,
+        "backbone_count": len(models),
         "row_count": len(rows),
-        "outer_protocol": "unseen-target; remove-all-rows-involving-outer-from-development",
+        "outer_protocol": "unseen-pretrained-target; remove-all-rows-involving-outer-from-development",
     }
-    if len(backbones) < minimum:
+    if len(models) < minimum:
         return {
             **base,
-            "status": "insufficient_backbones",
+            "status": "insufficient_models",
+            "required_models": minimum,
             "required_backbones": minimum,
             "outer_folds": [],
             "aggregate": None,
@@ -202,7 +210,7 @@ def nested_leave_one_backbone_out(
     minimum_inner = int(registry["validation"]["minimum_valid_inner_folds"])
     outer_predictions: list[dict[str, Any]] = []
     outer_reports = []
-    for outer in backbones:
+    for outer in models:
         development = [
             row
             for row in rows
@@ -218,7 +226,7 @@ def nested_leave_one_backbone_out(
             inner_labels: list[int] = []
             inner_probability: list[float] = []
             valid_inner = []
-            for inner in [name for name in backbones if name != outer]:
+            for inner in [name for name in models if name != outer]:
                 train = [
                     row
                     for row in development
@@ -252,6 +260,7 @@ def nested_leave_one_backbone_out(
         if not valid or not outer_test or len(np.unique(_labels(development))) < 2:
             outer_reports.append(
                 {
+                    "outer_model": outer,
                     "outer_backbone": outer,
                     "status": "insufficient_fold_data",
                     "candidate_selection": candidate_reports,
@@ -271,6 +280,7 @@ def nested_leave_one_backbone_out(
         fold_predictions = []
         for row, value in zip(outer_test, probability):
             prediction = {
+                "outer_model": outer,
                 "outer_backbone": outer,
                 "source_model": row["source_model"],
                 "target_model": row["target_model"],
@@ -289,6 +299,7 @@ def nested_leave_one_backbone_out(
         )
         outer_reports.append(
             {
+                "outer_model": outer,
                 "outer_backbone": outer,
                 "status": "scored",
                 "selected_candidate": candidate["id"],
@@ -309,13 +320,21 @@ def nested_leave_one_backbone_out(
         if len(outer_predictions) and len(np.unique(labels)) == 2
         else None
     )
-    status = "complete" if len(outer_reports) == len(backbones) and all(
+    status = "complete" if len(outer_reports) == len(models) and all(
         fold["status"] == "scored" for fold in outer_reports
     ) else "partial"
     return {
         **base,
         "status": status,
+        "required_models": minimum,
         "required_backbones": minimum,
         "outer_folds": outer_reports,
         "aggregate": aggregate,
     }
+
+
+def nested_leave_one_backbone_out(
+    rows: list[dict[str, Any]], registry: dict[str, Any]
+) -> dict[str, Any]:
+    """Backward-compatible alias for :func:`nested_leave_one_model_out`."""
+    return nested_leave_one_model_out(rows, registry)

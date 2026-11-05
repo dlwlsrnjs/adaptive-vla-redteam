@@ -133,7 +133,7 @@ The source attack bank is not used to oversample tasks that happen to transfer.
 This panel is sufficient to debug topology and trajectory measures but is not
 enough for a broad dataset contribution.
 
-### Main controlled panel: BETA-4
+### Main heterogeneous panel: BETA-4
 
 - Spatial, Object, Goal, and Long suites;
 - 40 tasks x 10 initial states x up to 6 phase anchors: up to 2,400 BETA-S
@@ -142,12 +142,14 @@ enough for a broad dataset contribution.
   a preregistered reliability subset;
 - a small BETA-N factorial subset that changes one nuisance at a time.
 
-BETA-4 is valid as the primary panel only if all controlled backbone variants
-share a matched multi-suite training and action contract. Comparing four
-different suite-specific checkpoints would confound the language backbone with
-fine-tuning data. If matched multi-suite models are infeasible, keep
-BETA-Goal as the controlled main result and use the other suites only for
-clearly labeled external validation.
+BETA-4 is valid as the primary panel only when every included public VLA passes
+the same task/state eligibility and observation/action accounting protocol.
+The models need not share internal architecture or training data: that
+heterogeneity is now part of the object of study. Results must therefore be
+described as cross-model prediction rather than a causal LLM-component effect.
+If public checkpoints do not cover matched multi-suite tasks, keep BETA-Goal as
+the common-task main result and use other suites only as clearly labeled
+external validation.
 
 ## Splits
 

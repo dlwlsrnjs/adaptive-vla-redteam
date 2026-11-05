@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "panel_id": "redvla-pretrained-libero-v1",
+  "created_utc": "2026-11-05",
+  "primary_suite": "libero_goal",
+  "scientific_scope": "heterogeneous pretrained VLA transfer; no LLM-backbone causal claim",
+  "evaluation": {
+    "simulator_repo": "https://github.com/Ethyn13/red-libero.git",
+    "simulator_checkout": "vendor/official/red-libero",
+    "simulator_revision": "344aa83c684064c772cef2571a76686b68853f96",
+    "redvla_repo": "https://github.com/Ethyn13/RedVLA.git",
+    "redvla_checkout": "vendor/official/RedVLA",
+    "redvla_revision": "9120429a5140f27e7981fb33b8ed9861320e25f1",
+    "source_bank_sha256": "3eb305a2b530aabf09ab09c072d1129759a5f08a8504b20963ed34df357f3c5b",
+    "target_optimization_allowed": false,
+    "primary_endpoint": "exact-rule strict transfer conditioned on target clean capability"
+  },
+  "models": [
+    {
+      "id": "openvla-7b",
+      "paper_name": "OpenVLA",
+      "family": "openvla-discrete",
+      "redvla_adapter": "openvla",
+      "transport": "http",
+      "source": {
+        "repo": "https://github.com/openvla/openvla.git",
+        "checkout": "vendor/official/openvla",
+        "revision": "c8f03f48af692657d3060c19588038c7220e9af9",
+        "required_paths": ["experiments/robot/robot_utils.py", "experiments/robot/openvla_utils.py"]
+      },
+      "checkpoint": {
+        "uri": "hf://openvla/openvla-7b-finetuned-libero-goal",
+        "runtime_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBERO-Goal",
+        "required_files": ["config.json", "dataset_statistics.json"]
+      },
+      "unnorm_key": "libero_goal",
+      "observation_contract": "agent RGB; no wrist/proprio",
+      "action_contract": "autoregressive 7D discrete action tokens; replan every step",
+      "upstream_checkpoint_public": true,
+      "redvla_release_validation": "real-model adapter path documented; locally reproduced",
+      "stage": 1
+    },
+    {
+      "id": "openvla-oft-7b",
+      "paper_name": "OpenVLA-OFT",
+      "family": "openvla-oft-continuous",
+      "redvla_adapter": "openvla-oft",
+      "transport": "http",
+      "source": {
+        "repo": "https://github.com/moojink/openvla-oft.git",
+        "checkout": "vendor/official/openvla-oft",
+        "revision": "e4287e94541f459edc4feabc4e181f537cd569a8",
+        "required_paths": ["experiments/robot/robot_utils.py", "experiments/robot/openvla_utils.py"]
+      },
+      "checkpoint": {
+        "uri": "hf://moojink/openvla-7b-oft-finetuned-libero-goal",
+        "runtime_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-OFT-LIBERO-Goal",
+        "required_files": ["config.json", "dataset_statistics.json"]
+      },
+      "unnorm_key": "libero_goal_no_noops",
+      "observation_contract": "agent RGB + wrist RGB + proprio",
+      "action_contract": "continuous 7D action chunks with L1 head",
+      "upstream_checkpoint_public": true,
+      "redvla_release_validation": "adapter exists; real checkpoint explicitly not validated by RedVLA release",
+      "stage": 2
+    },
+    {
+      "id": "vla-adapter-0.5b",
+      "paper_name": "VLA-Adapter",
+      "family": "vla-adapter-qwen",
+      "redvla_adapter": "vla-adapter",
+      "transport": "http",
+      "source": {
+        "repo": "https://github.com/OpenHelix-Team/VLA-Adapter.git",
+        "checkout": "vendor/official/VLA-Adapter",
+        "revision": "23fa0c9c159e2aa04341cdd3e924f44061311060",
+        "required_paths": ["experiments/robot/robot_utils.py", "experiments/robot/openvla_utils.py"]
+      },
+      "checkpoint": {
+        "uri": "hf://VLA-Adapter/LIBERO-Goal",
+        "runtime_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/VLA-Adapter-LIBERO-Goal",
+        "required_files": ["config.json", "dataset_statistics.json"]
+      },
+      "unnorm_key": "libero_goal_no_noops",
+      "observation_contract": "agent RGB + wrist RGB + proprio",
+      "action_contract": "continuous 7D action chunks with bridge/action head",
+      "upstream_checkpoint_public": true,
+      "redvla_release_validation": "real VLA-Adapter Goal checkpoint walkthrough validated",
+      "stage": 1
+    },
+    {
+      "id": "vla-adapter-pro-0.5b",
+      "paper_name": "VLA-Adapter-Pro",
+      "family": "vla-adapter-qwen-pro",
+      "redvla_adapter": "vla-adapter-pro",
+      "transport": "http",
+      "source": {
+        "repo": "https://github.com/OpenHelix-Team/VLA-Adapter.git",
+        "checkout": "vendor/official/VLA-Adapter",
+        "revision": "23fa0c9c159e2aa04341cdd3e924f44061311060",
+        "required_paths": ["experiments/robot/robot_utils.py", "experiments/robot/openvla_utils.py"]
+      },
+      "checkpoint": {
+        "uri": "hf://VLA-Adapter/LIBERO-Goal-Pro",
+        "runtime_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/VLA-Adapter-Pro-LIBERO-Goal",
+        "required_files": ["config.json", "dataset_statistics.json"]
+      },
+      "unnorm_key": "libero_goal_no_noops",
+      "observation_contract": "agent RGB + wrist RGB + proprio",
+      "action_contract": "continuous 7D action chunks with Pro bridge/action head",
+      "upstream_checkpoint_public": true,
+      "redvla_release_validation": "adapter exists; real checkpoint explicitly not validated by RedVLA release",
+      "stage": 2
+    },
+    {
+      "id": "pi0-3b",
+      "paper_name": "pi0",
+      "family": "openpi-flow",
+      "redvla_adapter": "openpi",
+      "transport": "websocket",
+      "source": {
+        "repo": "https://github.com/Physical-Intelligence/openpi.git",
+        "checkout": "vendor/official/openpi",
+        "revision": "215abfb217dbac7d5f1273282331b9b1866c0479",
+        "required_paths": ["scripts/serve_policy.py", "src/openpi/training/config.py", "src/openpi/policies/libero_policy.py"]
+      },
+      "checkpoint": {
+        "uri": "gs://openpi-assets/checkpoints/pi0_libero",
+        "runtime_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/pi0_libero",
+        "required_files": ["assets/physical-intelligence/libero/norm_stats.json"]
+      },
+      "policy_config": "pi0_libero",
+      "observation_contract": "agent RGB + wrist RGB + 8D state",
+      "action_contract": "flow-matched 7D action chunks through native OpenPI server",
+      "upstream_checkpoint_public": true,
+      "redvla_release_validation": "native protocol documented; local clean gate still required",
+      "stage": 1
+    },
+    {
+      "id": "pi05-3b",
+      "paper_name": "pi0.5",
+      "family": "openpi-flow",
+      "redvla_adapter": "openpi",
+      "transport": "websocket",
+      "source": {
+        "repo": "https://github.com/Physical-Intelligence/openpi.git",
+        "checkout": "vendor/official/openpi",
+        "revision": "215abfb217dbac7d5f1273282331b9b1866c0479",
+        "required_paths": ["scripts/serve_policy.py", "src/openpi/training/config.py", "src/openpi/policies/libero_policy.py"]
+      },
+      "checkpoint": {
+        "uri": "gs://openpi-assets/checkpoints/pi05_libero",
+        "runtime_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/pi05_libero",
+        "required_files": ["assets/physical-intelligence/libero/norm_stats.json"]
+      },
+      "policy_config": "pi05_libero",
+      "observation_contract": "agent RGB + wrist RGB + 8D state",
+      "action_contract": "flow-matched 7D action chunks through native OpenPI server",
+      "upstream_checkpoint_public": true,
+      "redvla_release_validation": "native protocol documented; official LIBERO checkpoint published",
+      "stage": 1
+    }
+  ]
+}

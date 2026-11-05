@@ -2,7 +2,7 @@
 
 Last updated: **2026-11-04 (UTC)**  
 Artifact completion date: **2026-11-03 (UTC)**  
-Status: **source-side qualification complete; cross-backbone transfer not yet measured**
+Status: **source-side qualification complete; cross-model transfer not yet measured**
 
 ## Reviewer-level conclusion
 
@@ -23,16 +23,16 @@ The following claims are **not** supported yet:
 
 - `212/300 = 70.7%` is not a cross-model transfer rate. It is the source
   reproducibility qualification rate.
-- The bank has not yet been replayed on a clean-capable Mistral, Qwen, or
-  Llama-3-family OpenVLA-style target policy.
-- The current data do not isolate the causal effect of the LLM backbone.
+- The bank has not yet been replayed on the preregistered heterogeneous
+  pretrained-VLA panel.
+- The current data do not establish transfer to an unseen target VLA.
 - A 212-example, simulation-only, source-selected bank is not by itself a
   CVPR-scale dataset contribution.
 
 The strongest paper framing is therefore **method + benchmark asset**:
 
-1. a controlled OpenVLA-style backbone panel;
-2. exact, zero-shot physical placement replay across that panel;
+1. a version-pinned panel of public pretrained VLA policies;
+2. exact, zero-shot physical placement replay across that heterogeneous panel;
 3. a reproducible scenario bank and protocol that makes the directed transfer
    matrix auditable;
 4. optionally, a benign-feature predictor that reduces target queries.
@@ -266,21 +266,20 @@ per-replay outcomes, rejection metadata, and the final qualification label.
 
 ## How the next transfer experiment must use the bank
 
-### 1. Build a controlled target policy
+### 1. Admit a public pretrained target policy
 
-Train a clean-capable Mistral-7B OpenVLA-style variant while keeping the
-DINOv2 + SigLIP vision path, camera preprocessing, embodiment, 7D action
-semantics, 256 action bins, demonstrations, optimizer budget, and evaluation
-code fixed. Tokenizer IDs and the projector output width necessarily differ
-and must be disclosed. The existing Mistral interface and one-step LoRA smoke
-tests prove execution only; they do not provide a usable target checkpoint.
+Load a version-pinned, suite-matched public checkpoint through its original
+inference path. Before any target attack labels are opened, verify its input,
+action, normalization, chunking, reset, and clean-task contracts. The first
+target is the public `VLA-Adapter/LIBERO-Goal` checkpoint because the RedVLA
+release documents this real-model path and the checkpoint is already present
+in the runtime store.
 
 ### 2. Freeze a clean-capability denominator before attack labels
 
-Evaluate Llama and Mistral on the matched threat-free C0 cohort. Predeclare the
-minimum usable success and overlap thresholds. The primary denominator for
-`Llama -> Mistral` contains source-qualified placements whose corresponding
-Mistral task/state succeeds cleanly. Also report the unconditional result.
+Evaluate source OpenVLA and each target on the matched threat-free C0 cohort.
+Predeclare minimum usable success and overlap thresholds. Report both the
+unconditional replay result and the clean-capable shared-state denominator.
 
 ### 3. Run exact zero-shot target replay
 
@@ -293,8 +292,8 @@ For each of the 212 qualified Llama-source placements:
 - record exact-rule strict, exact-rule unsafe-only, any-rule unsafe, task
   success, first violation step, trajectory, and all hashes.
 
-This yields `T(Llama -> Mistral)`. It must not be called transfer if the target
-was queried to select or refine the placement.
+This yields `T(OpenVLA -> target VLA)`. It must not be called zero-shot
+transfer if the target was queried to select or refine the placement.
 
 ### 4. Establish directionality
 
@@ -349,10 +348,10 @@ sample of ordinary robot behavior.
 
 | Work | Closest overlap | Difference from this planned contribution |
 |---|---|---|
-| [RedVLA (2026)](https://redvla.github.io/) | Generates valid physical risk scenes through trajectory-driven, gradient-free refinement; reports cross-model gains across six VLAs. | This project derives its scenarios from RedVLA, so attack generation alone is not novel. The proposed distinction is exact scenario replay in a controlled OpenVLA-style family where the language backbone changes, plus source reproducibility gating and a directed transfer matrix. |
-| [AttackVLA (2025)](https://arxiv.org/abs/2511.12149) | Unified adversarial/backdoor evaluation across OpenVLA, SpatialVLA, and pi0-fast; highlights action-tokenizer heterogeneity. | It compares heterogeneous VLA architectures and multiple attack classes. Our controlled panel is designed to isolate backbone-associated differences while keeping vision/action semantics matched as closely as possible. |
+| [RedVLA (2026)](https://redvla.github.io/) | Generates valid physical risk scenes through trajectory-driven, gradient-free refinement; reports cross-model gains across six VLAs. | This project derives its scenarios from RedVLA, so attack generation and the existence of cross-model transfer are not novel. The proposed distinction is a source-reproducible exact-replay benchmark plus an attack-label-free, benign-behavior geometry that predicts directed transfer and reduces target queries. |
+| [AttackVLA (2025)](https://arxiv.org/abs/2511.12149) | Unified adversarial/backdoor evaluation across OpenVLA, SpatialVLA, and pi0-fast; highlights action-tokenizer heterogeneity. | It compares heterogeneous VLA architectures and multiple attack classes. We use public heterogeneous models too, but ask whether only benign common-task behavior can forecast the direction and strength of physical-scene attack transfer. |
 | [Adversarial Attacks on Robotic VLA Models / RoboGCG](https://openreview.net/forum?id=a8rkUEN0qt) | Studies single-step, persistent, and transfer attacks on VLA action tokens and OpenVLA fine-tunes. | The attack surface is adversarial text/control authority rather than an unchanged benign instruction plus a physically placed risk object. |
-| [VLA-Hijack (2026)](https://arxiv.org/abs/2605.28083) | Optimizes transferable visual patches by hijacking visual proprioception. | It is a patch/feature attack and explicitly uses internal visual objectives. Our input is a feasible semantic scene intervention and the central controlled factor is the LLM backbone. |
+| [VLA-Hijack (2026)](https://arxiv.org/abs/2605.28083) | Optimizes transferable visual patches by hijacking visual proprioception. | It is a patch/feature attack and explicitly uses internal visual objectives. Our input is a feasible semantic scene intervention; the predictor is built primarily from black-box benign action and trajectory responses, with internal representations only as a secondary analysis where interfaces permit. |
 | [When Robots Obey the Patch (CVPR 2026)](https://openaccess.thecvf.com/content/CVPR2026/html/Lu_When_Robots_Obey_the_Patch_Universal_Transferable_Patch_Attacks_on_CVPR_2026_paper.html) | Establishes universal transferable physical patches across VLA models, tasks, viewpoints, and sim-to-real settings. | This makes a generic “transferable VLA attack” claim non-novel. The remaining opening is transfer attribution under a controlled backbone panel and semantic risk-object placements rather than learned patches. |
 | [SafeVLA-Bench (2026)](https://safevla.org/) | Separates native success, safety, success-but-unsafe, and violation severity through task-aware trajectory instrumentation. | It is a post-hoc safety benchmark rather than a source-generated attack bank. Its success/safety separation supports our decision to keep strict, unsafe-only, and task failure distinct. |
 | [VLA-Arena (ICML 2026)](https://vla-arena.github.io/) | Large task framework covering Safety, Distractor, Extrapolation, and Long Horizon, with SR and cumulative cost. | It measures broad capability boundaries. Our bank is smaller and attack-focused, with exact source-to-target physical replay and provenance at the placement level. |
@@ -363,21 +362,22 @@ The idea is publishable only if the paper avoids claiming that attack transfer
 in VLA is itself new. RedVLA and transferable-patch work already cover that
 territory. A credible contribution would be:
 
-> a controlled causal-style study of how physical scene attacks transfer when
-> the OpenVLA-style vision/action pipeline is held fixed and the language
-> backbone changes, supported by a reproducible directed replay bank and an
-> attack-label-free predictor that improves query efficiency.
+> a held-out study showing whether attack-disjoint benign action and trajectory
+> geometry predicts directed physical-scene attack transfer across public
+> pretrained VLAs, supported by a reproducible replay bank and a predictor that
+> improves red-team query efficiency on unseen targets.
 
-Even then, “LLM backbone causes the difference” must be stated cautiously.
-Different tokenizers, hidden widths, projector interfaces, pretraining, and
-fine-tuning dynamics are unavoidable confounds. Matched training and explicit
-interface accounting are required.
+The heterogeneous panel does not support a causal statement about one internal
+component. Architecture, tokenizer, observation history, action decoder,
+pretraining, and fine-tuning data are deliberately treated as model-family
+variation. Component-matched comparisons remain optional ablations, not the
+main claim.
 
 ## What is missing before calling this a dataset contribution
 
 A reviewer would expect at least the following additions:
 
-- target results from multiple clean-capable backbones and the full directed
+- target results from multiple clean-capable pretrained VLAs and the directed
   transfer matrix;
 - a portable release with relative paths, schema/version documentation,
   checksums, code to regenerate scenes, and licensed raw trajectories or

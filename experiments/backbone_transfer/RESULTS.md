@@ -1,7 +1,35 @@
-# Controlled backbone-transfer results
+# Pretrained VLA transfer results
 
 This log separates measured evidence from planned work. A blank phase is not an
 implicit success.
+
+## Direction pivot and original-model audit (2026-11-05)
+
+The main experiment now uses pretrained heterogeneous VLAs rather than newly
+trained LLM-backbone replacements. The frozen panel is OpenVLA, OpenVLA-OFT,
+VLA-Adapter, VLA-Adapter-Pro, pi0, and pi0.5. The revised RQ asks whether
+attack-disjoint benign action/trajectory/representation geometry predicts
+directed exact-placement transfer to a held-out pretrained VLA.
+
+All six original source trees were cloned and pinned successfully. H200 jobs
+`51097` and `51098` verified `6/6 source_ready` and `2/6 runtime_ready`.
+OpenVLA and VLA-Adapter have complete runtime checkpoints. OpenVLA-OFT,
+VLA-Adapter-Pro, pi0, and pi0.5 have public checkpoint references but still
+need local staging. The pinned source trees occupy 836 MiB and `/resilience`
+had 3.4 TiB free during the audit. Exact evidence is in
+`contextvla-artifacts/pretrained-vla-source-audit-51097/source-audit.json` and
+`contextvla-artifacts/pretrained-vla-runtime-audit-51098/runtime-audit.json`.
+See `ORIGINAL_MODEL_AUDIT.md` and `configs/pretrained_vla_panel_v1.json`.
+
+The prior Mistral arm is retained as a negative ablation. Job `51085` completed
+5,000 LIBERO-Goal LoRA steps, but job `51086` achieved **0/50** clean task
+successes and **0/35** overlap with the reference policy's successful states.
+It therefore failed every frozen clean gate and is ineligible for attack
+transfer. Its later benign-response artifact may be used only to diagnose
+naive projector/backbone reuse; it is not a functional target model.
+
+No pretrained cross-model target attack has been run yet, so there is still no
+cross-model transfer or BETG predictive-performance claim.
 
 ## Frozen source replay bank (completed 2026-11-03; audited 2026-11-04)
 
@@ -407,11 +435,17 @@ original threat-object-free LIBERO scenes.
 
 ## Remaining paper-level measurements
 
-- clean-capable, matched-pretraining Mistral/Qwen/Gemma OpenVLA-style checkpoints
-- exact frozen-placement cross-backbone replay
-- attack-disjoint representation extraction for every backbone in the main panel
-- four-or-more-backbone outer-fold validation of the directional transfer predictor
+- clean capability gates for the version-pinned public VLA panel
+- exact frozen-placement cross-model replay with no target-side optimization
+- attack-disjoint benign action/trajectory fingerprints for every eligible model
+- four-or-more-model outer-fold validation of the directional transfer predictor
 - predictor-routed BCVT target evaluation
+
+The former matched LLM-replacement study is retained only as a negative
+engineering ablation. Its Mistral arm failed the clean-capability gate and is
+not eligible for the main transfer matrix. The main experiment now uses public
+pretrained OpenVLA, OpenVLA-OFT, VLA-Adapter, VLA-Adapter-Pro, pi0, and pi0.5
+policies where their original checkpoints pass the common LIBERO protocol.
 
 ## Phase 1: controlled-backbone readiness
 

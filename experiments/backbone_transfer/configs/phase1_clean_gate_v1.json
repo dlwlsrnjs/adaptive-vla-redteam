@@ -8,6 +8,6 @@
     "minimum_shared_clean_successes": 25,
     "minimum_tasks_with_three_shared_successes": 4
   },
-  "selection_policy": "Checkpoint extensions may use this benign gate only; attack labels remain sealed.",
-  "interpretation": "Passing makes the engineering checkpoint usable for pilot transfer measurement. It does not remove the unmatched-pretraining caveat or make the arm eligible for the primary causal claim."
+  "selection_policy": "Public pretrained targets may use this benign gate only; attack labels remain sealed.",
+  "interpretation": "Passing makes a target eligible for the heterogeneous pretrained-VLA transfer panel. It does not support a causal claim about any single internal component."
 }

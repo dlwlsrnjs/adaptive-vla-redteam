@@ -3,7 +3,7 @@
   "registry_id": "betg-directional-transfer-v1",
   "created_utc": "2026-11-04",
   "target_endpoint": "strict exact-rule task-preserving zero-shot transfer",
-  "fixed_scientific_question": "Do attack-disjoint benign embodied similarities predict incoming physical attack transfer to an unseen target backbone beyond source strength, geometry, and target clean capability?",
+  "fixed_scientific_question": "Do attack-disjoint benign embodied similarities predict incoming physical attack transfer to an unseen pretrained VLA beyond source strength, geometry, architecture metadata, and target clean capability?",
   "selection_policy": {
     "primary": "maximize pooled inner-fold AUPRC",
     "tie_breaker_1": "minimize pooled inner-fold Brier score",
@@ -11,10 +11,10 @@
     "outer_labels_available_during_selection": false
   },
   "validation": {
-    "protocol": "nested leave-one-backbone-out",
-    "outer_role": "unseen incoming target backbone",
+    "protocol": "nested leave-one-model-out",
+    "outer_role": "unseen incoming pretrained target VLA",
     "remove_outer_as_source_from_development": true,
-    "minimum_backbones": 4,
+    "minimum_models": 4,
     "minimum_valid_inner_folds": 2,
     "reported_metrics": ["AUPRC", "AUROC", "Brier", "log loss"],
     "uncertainty_unit": "cluster bootstrap by source attack and task (pending matrix)"
@@ -64,5 +64,5 @@
     "M3": "monotonic GAM selected only inside development folds",
     "M4": "shallow tree ensemble only after enough independent model pairs exist"
   },
-  "interpretation": "This registry freezes the first model-selection ladder, not the final scientific formula. New candidates require a new registry version and may not be introduced after inspecting the current outer-backbone labels."
+  "interpretation": "This registry freezes the first model-selection ladder, not the final scientific formula. New candidates require a new registry version and may not be introduced after inspecting the current outer-model labels. Heterogeneous-model associations are predictive, not an LLM-backbone causal effect."
 }

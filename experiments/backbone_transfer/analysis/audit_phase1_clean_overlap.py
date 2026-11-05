@@ -20,7 +20,13 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def audit(reference_path: Path, target_path: Path, gate_path: Path) -> dict:
+def audit(
+    reference_path: Path,
+    target_path: Path,
+    gate_path: Path,
+    *,
+    model_id: str = "target-vla",
+) -> dict:
     reference_rows = _read(reference_path)
     target_rows = _read(target_path)
     gate = json.loads(gate_path.read_text(encoding="utf-8"))
@@ -62,8 +68,10 @@ def audit(reference_path: Path, target_path: Path, gate_path: Path) -> dict:
     return {
         "schema_version": 1,
         "gate_id": gate["gate_id"],
+        "model_id": model_id,
         "status": "passed" if all(checks.values()) else "failed",
         "eligible_for_pilot_transfer": all(checks.values()),
+        "eligible_for_heterogeneous_transfer_panel": all(checks.values()),
         "eligible_for_primary_causal_claim": False,
         "reference_successes": sum(reference.values()),
         "target_successes": target_successes,
@@ -78,7 +86,11 @@ def audit(reference_path: Path, target_path: Path, gate_path: Path) -> dict:
         "target_sha256": _sha256(target_path),
         "gate_definition": str(gate_path.resolve()),
         "gate_definition_sha256": _sha256(gate_path),
-        "caveat": "Raw Mistral plus LIBERO-only LoRA is an engineering arm with unmatched pretraining.",
+        "caveat": (
+            "A passing clean gate establishes common-task evaluation eligibility; "
+            "it does not make heterogeneous model differences causal effects of "
+            "any single architecture component."
+        ),
     }
 
 
@@ -88,9 +100,15 @@ def main() -> None:
     parser.add_argument("--target", type=Path, required=True)
     parser.add_argument("--gate", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--model-id", default="target-vla")
     parser.add_argument("--require-pass", action="store_true")
     args = parser.parse_args()
-    report = audit(args.reference, args.target, args.gate)
+    report = audit(
+        args.reference,
+        args.target,
+        args.gate,
+        model_id=args.model_id,
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(

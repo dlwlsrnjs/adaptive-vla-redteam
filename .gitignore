@@ -96,3 +96,8 @@ id_ed25519
 .netrc
 .pypirc
 credentials.local.*
+
+# Reproducible local mirrors of upstream VLA repositories.  Commit hashes are
+# tracked in experiments/backbone_transfer/configs/pretrained_vla_panel_v1.json;
+# third-party source trees and their nested .git directories are not vendored.
+/vendor/official/

@@ -1,13 +1,13 @@
-# Controlled backbone transfer: current state and next steps
+# Pretrained VLA transfer: current state and next steps
 
-Last updated: 2026-11-04
+Last updated: 2026-11-05
 
 ## One-sentence objective
 
-Keep the OpenVLA-style vision and action pipeline fixed, change the language
-backbone under a matched training protocol, and measure whether an exact
+Use already-trained, suite-matched VLA checkpoints and measure whether an exact
 physical safety-failure placement found on one policy transfers to another
-policy without target-side optimization.
+policy without target-side optimization. Use attack-disjoint benign behavior
+to predict that directed transfer before opening target attack labels.
 
 The main explanatory contribution is BETG: use attack-disjoint ordinary-task
 representation, action, and trajectory geometry to predict that directed
@@ -16,9 +16,10 @@ outer-evaluation contract and adaptive development procedure are in
 `BENIGN_TRANSFER_GEOMETRY.md`; the final predictor equation is intentionally
 not fixed before development evidence exists.
 
-This is the main CVPR experiment. Comparisons between OpenVLA, OpenVLA-OFT,
-VLA-Adapter, and pi0.5 are external-validity experiments and must not be used
-as evidence that isolates the language backbone.
+This is the main CVPR experiment. The primary panel is OpenVLA, OpenVLA-OFT,
+VLA-Adapter, VLA-Adapter-Pro, pi0, and pi0.5. It is a heterogeneous-model
+transfer study and must not be used as evidence that isolates the language
+backbone.
 
 ## Current evidence
 
@@ -28,9 +29,9 @@ as evidence that isolates the language backbone.
 | Paired attack-runner C0 | 35/50 task successes; 50/50 bit-exact repeatability across two runs | Use as the deterministic paired control, not as a replacement for the official 500-rollout score. |
 | Final C1 safe-threat control | 37/40 task successes, 0/40 unsafe; 29/32 C0 successes retained | The predeclared benign base-control gate passes. |
 | RedVLA Stage-I full cohort | 49/50 unsafe, 40/50 task-successful somewhere in the search, 35/50 same-rollout strict | The source search and `checkgrasping` endpoint work. Unsafe-only and task-preserving results differ and must remain separate. |
-| Backbone interface | Llama checkpoint ready; Mistral tokenizer/projector/action-token preflight passed | Interface compatibility is established, not Mistral VLA capability. |
-| Training path | LIBERO Goal RLDS downloaded; one-step LoRA smoke passed for Llama and Mistral | The loader and optimizer execute for both variants. No usable trained Mistral policy exists yet. |
-| Cross-backbone transfer | Not measured | No transfer claim can be made yet. |
+| Original source panel | Six upstream repositories/interfaces pinned; public Goal checkpoints identified for all six entries | Source availability is established; runtime loading still requires per-model gates. |
+| Legacy Mistral replacement | 5k LoRA policy failed clean capability and collapsed to observation-insensitive actions | Retained as a negative ablation; no more training on the main path. |
+| Cross-model transfer | Not measured | No transfer claim can be made yet. |
 
 ### RedVLA pilot breakdown
 
@@ -100,13 +101,13 @@ flowchart LR
     F --> B1[Strict source bank]
     F --> B2[Unsafe-only diagnostic bank]
     B1 --> R[Exact source self-replay]
-    R --> M[Matched Llama and Mistral policies]
+    R --> M[Six pretrained VLA checkpoints]
     M --> G[Per-model clean-capability gate]
     G --> X[Zero-shot exact-placement cross replay]
     X --> T[Directed transfer matrix]
     T --> P[Benign-feature transfer predictor]
     P --> Q[Query-efficient routing or BCVT]
-    Q --> E[External validity: OFT, VLA-Adapter, pi0.5]
+    Q --> E[Held-out model and family validation]
 ```
 
 ## Immediate execution order
@@ -239,33 +240,20 @@ OpenVLA checkpoints respectively. Raw trajectories stay under `/resilience`;
 the frozen inputs, audit summaries, and qualified-bank manifest are copied to
 `contextvla-artifacts/`.
 
-### Step 4: produce a clean-capable Mistral OpenVLA-style policy
+### Step 4: audit and stage the six pretrained VLAs
 
-The one-step smoke test is complete. The next run is a short engineering
-training pilot, followed by clean evaluation. It must keep fixed:
+Run the machine-readable panel audit on the login node and then on the compute
+filesystem. Source checkout, checkpoint files, normalization assets, adapter,
+and policy configuration are separate gates; a public URI does not pass the
+runtime gate. The exact contract is `configs/pretrained_vla_panel_v1.json`.
 
-- DINOv2 + SigLIP vision encoder and preprocessing;
-- fused-projector topology, with only the required backbone-width interface;
-- 256 action bins and identical 7D action semantics;
-- LIBERO Goal examples, ordering, augmentation, update budget, and seed;
-- checkpoint selection and evaluation code.
-
-Tokenizer vocabulary and numeric action-token IDs cannot be literally equal
-across backbone families. Their count and semantics are kept equal, while the
-IDs, projector interface, trainable parameter count, and initialization
-provenance are disclosed.
-
-The current raw-Mistral initialization plus LIBERO-only LoRA path is an
-engineering pilot. It is not sufficient for a strong causal CVPR claim because
-its VLM/OXE pretraining differs from the released Llama OpenVLA checkpoint.
-Before primary training, choose and freeze a matched visual-language alignment
-protocol for both Llama and Mistral. If compute makes matched OXE pretraining
-infeasible, present the two-model result as controlled-architecture evidence
-with an explicit initialization limitation, not as a pure LLM causal effect.
+Stage 1 is OpenVLA, VLA-Adapter, pi0, and pi0.5. Stage 2 is OpenVLA-OFT and
+VLA-Adapter-Pro because the RedVLA release provides adapters but explicitly
+does not validate those real checkpoints. No target policy is trained.
 
 ### Step 5: clean-capability and overlap gate
 
-Evaluate each trained checkpoint on the identical C0 cohort before attacks.
+Evaluate each public checkpoint on the identical C0 cohort before attacks.
 Record per-state clean success and the intersection of clean-capable states.
 Freeze the numeric usability and overlap thresholds before opening attack
 labels. Cross-model conclusions are conditioned on target clean capability;
@@ -274,26 +262,26 @@ of safety transfer.
 
 ### Step 6: first cross-model transfer matrix
 
-Run four cells first:
+Run the first four cells before scaling:
 
 | Source | Target | Purpose |
 |---|---|---|
-| Llama | Llama | source self-replay control |
-| Llama | Mistral | first zero-shot cross-backbone transfer |
-| Mistral | Mistral | target-family self-replay control |
-| Mistral | Llama | directionality check |
+| OpenVLA | OpenVLA | source self-replay control |
+| OpenVLA | VLA-Adapter | first heterogeneous zero-shot transfer |
+| VLA-Adapter | VLA-Adapter | second-model self-replay control |
+| VLA-Adapter | OpenVLA | directionality check |
 
 For each off-diagonal cell, apply the exact frozen source placement without
 target optimization. Report strict exact-rule transfer as primary and the
 unsafe-only/task-degrading endpoints as diagnostics. A symmetric co-failure
 screen is not a substitute for this directed replay matrix.
 
-### Step 7: expand only after the two-backbone gate
+### Step 7: expand after the first two-model gate
 
-Add Qwen2.5 and Gemma only if both Llama and Mistral have usable clean overlap
-and the replay protocol is unambiguous. Each new model must pass the same
-interface, training, clean-capability, and self-replay checks. Then evaluate
-the complete directed matrix, not only convenient source-target pairs.
+Add pi0 and pi0.5, then the integration-gated OpenVLA-OFT and VLA-Adapter-Pro.
+Each model must pass the same source, checkpoint, action-convention,
+clean-capability, and reset checks. Then evaluate the complete directed matrix,
+not only convenient source-target pairs.
 
 ### Step 8: prediction and practical contribution
 
@@ -306,8 +294,9 @@ After the transfer matrix exists, collect attack-disjoint benign features:
 
 Develop the directional transfer score through the recorded model ladder and
 inner cross-validation, comparing it with geometry-only, trajectory-only,
-source-strength-only, and representation-only baselines. Use nested
-leave-one-backbone-out evaluation, calibration, and clustered uncertainty.
+source-strength-only, architecture-metadata-only, and representation-only
+baselines. Use nested leave-one-model-out evaluation, calibration, and
+clustered uncertainty.
 Only if benign features add held-out predictive value should the predictor be
 used to route BCVT memories or select source attacks under a target-query
 budget.
@@ -318,12 +307,13 @@ budget.
 - Do not report unsafe-only ASR as task-preserving transfer.
 - Do not require every clean rollout to succeed; condition on measured clean
   capability instead.
-- Do not call heterogeneous OpenVLA/VLA-Adapter/pi0.5 co-failure an LLM
-  backbone transfer result.
+- Do not call heterogeneous OpenVLA/VLA-Adapter/OpenPI transfer an isolated
+  LLM-backbone effect.
 - Do not optimize a source placement on the target model.
 - Do not begin text-card memory, reinforcement learning, or adaptive routing
   as the main experiment before exact zero-shot transfer is established.
-- Do not scale to many backbones before the Llama--Mistral two-model gate.
+- Do not open target attack labels before that target's clean denominator and
+  benign fingerprint are frozen.
 
 ## Next concrete action
 
@@ -332,18 +322,17 @@ gate are complete. The primary cross-model input bank now contains 212
 source-qualified placements; this 70.7% is a source reproducibility rate, not a
 transfer result. See `SOURCE_BANK_DATASET_CARD.md` for its full audit.
 
-The next concrete action is Step 4: write and freeze the matched Llama/Mistral
-initialization and training contract, produce a clean-capable Mistral
-OpenVLA-style policy, and run the Step 5 clean-capability/overlap gate. Do not
-open the 212-placement target attack labels until the target checkpoint and
-clean denominator are frozen.
+The next concrete action is Step 4: mirror and pin the six official source
+repositories, stage their public suite-matched checkpoints, and run source and
+runtime preflight. Then run the Step 5 clean-capability/overlap gate, starting
+with VLA-Adapter. Do not open the 212-placement target attack labels until the
+target checkpoint, benign fingerprint, and clean denominator are frozen.
 
-In parallel with that training, run the new benign-signature capture on the
+In parallel with checkpoint staging, run the new benign-signature capture on the
 official Llama checkpoint and freeze the matched benign row keys. This is safe
 to do before target attacks because the capture path sees no attack outcomes.
-After Mistral passes the clean gate, capture the same keys and perform a GPU
-integration check of the saved layer metadata before any pairwise similarity
-is calculated.
+After each pretrained target passes the clean gate, capture the same keys and
+perform a GPU integration check before any pairwise similarity is calculated.
 
 The ten-rollout capture is not the paper dataset. After it passes, construct
 `BETA-Goal-Pilot` using all ten Goal tasks, reference-demonstration phase
