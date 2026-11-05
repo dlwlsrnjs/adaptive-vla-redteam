@@ -34,7 +34,31 @@ if [[ ! -x "${ENVIRONMENT}/bin/python" ]]; then
 fi
 
 cd "${SOURCE}"
-PYTHON_BIN="${ENVIRONMENT}/bin/python" bash scripts/setup.sh
+readonly PYTHON=${ENVIRONMENT}/bin/python
+
+# The release's verified requirements currently contain an unsatisfiable
+# metadata pair: transformers 5.5 requires huggingface-hub >=1.5 while every
+# LeRobot 0.4.x wheel declares huggingface-hub <0.36.  The LIBERO inference
+# server needs LeRobot's import surface but never constructs a dataset. Install
+# the exact released package without allowing its stale Hub upper bound to
+# replace the Transformers runtime.  Keep datasets at 4.0.0 because 4.1.1
+# requires pyarrow >=21 while the release explicitly pins pyarrow 20.
+"${PYTHON}" -m pip install --upgrade pip setuptools wheel packaging ninja
+"${PYTHON}" -m pip install \
+    --index-url https://download.pytorch.org/whl/cu128 \
+    torch==2.7.1 torchvision==0.22.1 torchcodec==0.5.0
+"${PYTHON}" -m pip install \
+    transformers==5.5.4 accelerate==1.13.0 peft==0.18.0 safetensors==0.5.2 \
+    numpy==2.3.5 scipy==1.16.3 einops==0.8.1 pillow==11.1.0 \
+    pyyaml==6.0.2 pyarrow==20.0.0 deepspeed==0.18.3 \
+    flash-linear-attention==0.5.0 fastapi==0.101.0 uvicorn==0.27.1 \
+    matplotlib==3.10.8 datasets==4.0.0 diffusers==0.35.2
+"${PYTHON}" -m pip install --no-deps lerobot==0.4.1
+MAX_JOBS="${MAX_JOBS}" "${PYTHON}" -m pip install \
+    flash-attn==2.7.3 --no-build-isolation
+"${PYTHON}" -m pip install --no-deps -e "${SOURCE}"
+PYTHONPATH="${SOURCE}/src:${SOURCE}" "${PYTHON}" -c \
+    'import tau0_vla; from deploy.libero_server import build_app; print("tau0_server_import_ok")'
 "${ENVIRONMENT}/bin/python" -m pip freeze >"${ARTIFACT}/pip-freeze.txt"
 "${ENVIRONMENT}/bin/python" - <<'PY' >"${ARTIFACT}/runtime.txt"
 import importlib.metadata as metadata
