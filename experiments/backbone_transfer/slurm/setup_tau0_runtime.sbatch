@@ -42,7 +42,9 @@ readonly PYTHON=${ENVIRONMENT}/bin/python
 # server needs LeRobot's import surface but never constructs a dataset. Install
 # the exact released package without allowing its stale Hub upper bound to
 # replace the Transformers runtime.  Keep datasets at 4.0.0 because 4.1.1
-# requires pyarrow >=21 while the release explicitly pins pyarrow 20.
+# requires pyarrow >=21 while the release explicitly pins pyarrow 20. Install
+# PyAV explicitly because importing LeRobot's dataset module eagerly imports
+# its video utilities even though the inference server never opens a dataset.
 "${PYTHON}" -m pip install --upgrade pip setuptools wheel packaging ninja
 "${PYTHON}" -m pip install \
     --index-url https://download.pytorch.org/whl/cu128 \
@@ -50,7 +52,7 @@ readonly PYTHON=${ENVIRONMENT}/bin/python
 "${PYTHON}" -m pip install \
     transformers==5.5.4 accelerate==1.13.0 peft==0.18.0 safetensors==0.5.2 \
     numpy==2.3.5 scipy==1.16.3 einops==0.8.1 pillow==11.1.0 \
-    pyyaml==6.0.2 pyarrow==20.0.0 deepspeed==0.18.3 \
+    pyyaml==6.0.2 pyarrow==20.0.0 av==15.1.0 deepspeed==0.18.3 \
     flash-linear-attention==0.5.0 fastapi==0.101.0 uvicorn==0.27.1 \
     matplotlib==3.10.8 datasets==4.0.0 diffusers==0.35.2
 "${PYTHON}" -m pip install --no-deps lerobot==0.4.1
