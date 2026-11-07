@@ -26,6 +26,7 @@ class _CronusConfig:
     use_bf16: bool = False
     use_wrist_image: bool = False
     center_crop: bool = True
+    llama_base_path: str = "/resilience/ljk98/RedVLA/checkpoints/runtime/Llama-2-7b-hf-local"
 
 
 class CronusVLAModel(PolicyModel):
@@ -56,7 +57,20 @@ class CronusVLAModel(PolicyModel):
             checkpoint = candidates[0]
         if not checkpoint.is_file():
             raise FileNotFoundError(checkpoint)
+        llama_base = Path(self._cfg.llama_base_path)
+        required = ("config.json", "tokenizer.json", "tokenizer_config.json")
+        missing = [name for name in required if not (llama_base / name).is_file()]
+        if missing:
+            raise FileNotFoundError(
+                f"Incomplete local Llama-2 base at {llama_base}: missing {missing}"
+            )
         self._cfg.pretrained_checkpoint = str(checkpoint)
+        from prismatic.models.backbones.llm.llama2 import LLAMA2_MODELS
+
+        # The Cronus checkpoint supplies the full LLM state dict. Its upstream
+        # loader nevertheless requests the gated Meta repository for config and
+        # tokenizer metadata; point that request at the locally staged assets.
+        LLAMA2_MODELS["llama2-7b-pure"]["hf_hub_path"] = str(llama_base)
         from experiments.Libero.robot.cronus_utils import CronusServer
 
         self._server = CronusServer(self._cfg)

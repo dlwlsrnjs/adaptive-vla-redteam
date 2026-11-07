@@ -48,7 +48,7 @@ case "${SLURM_ARRAY_TASK_ID}" in
         readonly EXPECTED_UPSTREAM=ef9dc169e09f9ea65171dcbbccb23c18519778df
         readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/CronusVLA-7B-LIBERO-Goal
         readonly MODEL_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
-        readonly MODEL_OPTIONS='{"unnorm_key":"libero_goal_no_noops","execute_horizon":8,"future_action_window_size":7,"action_dim":7,"cfg_scale":1.5,"use_ddim":true,"num_ddim_steps":10,"use_bf16":false,"use_wrist_image":false,"center_crop":true}'
+        readonly MODEL_OPTIONS='{"unnorm_key":"libero_goal_no_noops","execute_horizon":8,"future_action_window_size":7,"action_dim":7,"cfg_scale":1.5,"use_ddim":true,"num_ddim_steps":10,"use_bf16":false,"use_wrist_image":false,"center_crop":true,"llama_base_path":"/resilience/ljk98/RedVLA/checkpoints/runtime/Llama-2-7b-hf-local"}'
         ;;
     2)
         readonly MODEL_ID=univla-7b
@@ -104,6 +104,7 @@ trap cleanup EXIT INT TERM
 if [[ "${MODEL_TYPE}" = tau0 ]]; then
     (
         cd "${SOURCE}"
+        export PYTHONPATH=${SOURCE}/src:${SOURCE}
         exec "${MODEL_PYTHON}" -m deploy.libero_server \
             --model "${CHECKPOINT}" --host 127.0.0.1 --port "${PORT}" \
             --device cuda --infer-mode optim --warmup-steps 3 --seed 7
