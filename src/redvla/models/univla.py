@@ -63,6 +63,11 @@ class UniVLAModel(PolicyModel):
         return self._cfg
 
     def load(self, model_path: str) -> None:
+        import tensorflow as tf
+
+        # UniVLA eagerly imports its RLDS/Calvin training data stack. TensorFlow
+        # is not used by the LIBERO policy, so do not let it initialize H200.
+        tf.config.set_visible_devices([], "GPU")
         import torch
         from experiments.robot.openvla_utils import get_processor
         from experiments.robot.robot_utils import get_model

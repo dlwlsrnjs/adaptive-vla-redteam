@@ -42,6 +42,12 @@ class CronusVLAModel(PolicyModel):
         return self._cfg
 
     def load(self, model_path: str) -> None:
+        import tensorflow as tf
+
+        # Cronus imports RLDS training modules during policy materialization.
+        # They are unused for serving; keeping TensorFlow off the GPU avoids a
+        # long H200 PTX JIT and leaves the accelerator exclusively to PyTorch.
+        tf.config.set_visible_devices([], "GPU")
         checkpoint = Path(model_path)
         if checkpoint.is_dir():
             candidates = sorted((checkpoint / "checkpoints").glob("*.pt"))

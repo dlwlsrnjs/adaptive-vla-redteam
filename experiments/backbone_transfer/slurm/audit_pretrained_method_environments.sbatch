@@ -28,14 +28,14 @@ case "${SLURM_ARRAY_TASK_ID}" in
         readonly PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
         readonly SOURCE=${STORAGE}/vla-upstreams/CronusVLA
         readonly EXTRA_PYTHONPATH=${OPENVLA_FAMILY_OVERLAY}
-        readonly IMPORTS='import torch, transformers, tensorflow, flash_attn, vla; from experiments.Libero.robot.cronus_utils import CronusServer'
+        readonly IMPORTS='import tensorflow as tf; tf.config.set_visible_devices([], "GPU"); import torch, transformers, flash_attn, tensorflow_io, vla; from experiments.Libero.robot.cronus_utils import CronusServer'
         ;;
     2)
         readonly MODEL_ID=univla-7b
         readonly PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
         readonly SOURCE=${STORAGE}/vla-upstreams/UniVLA
         readonly EXTRA_PYTHONPATH=${OPENVLA_FAMILY_OVERLAY}
-        readonly IMPORTS='import torch, transformers, tensorflow, flash_attn; from experiments.robot.robot_utils import get_model, get_latent_action; from prismatic.models.policy.transformer_utils import MAPBlock'
+        readonly IMPORTS='import tensorflow as tf; tf.config.set_visible_devices([], "GPU"); import torch, transformers, flash_attn, braceexpand; from experiments.robot.robot_utils import get_model, get_latent_action; from prismatic.models.policy.transformer_utils import MAPBlock'
         ;;
     *) exit 2 ;;
 esac
