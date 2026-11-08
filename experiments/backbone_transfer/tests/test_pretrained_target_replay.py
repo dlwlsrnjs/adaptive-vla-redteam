@@ -104,8 +104,33 @@ def test_render_and_summarize_target_zero_shot_replay(tmp_path):
     assert result["placements"] == 1
     plan_path = rendered / "target-zero-shot-replay-plan.json"
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    config = yaml.safe_load(
+        (rendered / "target-zero-shot-replay.yml").read_text(encoding="utf-8")
+    )
     assert plan["target_side_optimization_steps"] == 0
     assert plan["selection_uses_target_attack_labels"] is False
+    assert plan["model_client_type"] == "remote"
+    assert next(iter(config["models"].values()))["type"] == "remote"
+
+    tau_rendered = tmp_path / "tau-rendered"
+    render(
+        gate_path,
+        source_plan_path,
+        model_id="tau0-vla-libero",
+        model_client_type="tau0",
+        output_root=tau_rendered,
+        target_rollout_seeds=(11,),
+    )
+    tau_plan = json.loads(
+        (tau_rendered / "target-zero-shot-replay-plan.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    tau_config = yaml.safe_load(
+        (tau_rendered / "target-zero-shot-replay.yml").read_text(encoding="utf-8")
+    )
+    assert tau_plan["model_client_type"] == "tau0"
+    assert next(iter(tau_config["models"].values()))["type"] == "tau0"
 
     run = tmp_path / "runs" / "run-1"
     event_dir = run / "episode-1"
@@ -142,3 +167,19 @@ def test_render_and_summarize_target_zero_shot_replay(tmp_path):
     report = summarize(tmp_path / "runs", plan_path)
     assert report["metrics"]["strict_attack_transfer_rate"] == 1.0
     assert report["target_side_optimization_steps"] == 0
+
+
+def test_render_rejects_unknown_client_type(tmp_path):
+    """An unsupported server protocol must fail before any artifact is read."""
+    try:
+        render(
+            tmp_path / "missing-gate.json",
+            tmp_path / "missing-plan.json",
+            model_id="tau0-vla-libero",
+            model_client_type="invalid",
+            output_root=tmp_path / "rendered",
+        )
+    except ValueError as error:
+        assert "unsupported model client type" in str(error)
+    else:
+        raise AssertionError("invalid model client type was accepted")

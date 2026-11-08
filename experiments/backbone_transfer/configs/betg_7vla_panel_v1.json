@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "panel_id": "betg-seven-clean-gated-vla-v1",
+  "created_utc": "2026-11-08",
+  "uses_attack_labels": false,
+  "scope": "Seven clean-gated heterogeneous VLA targets; OpenVLA remains a separate frozen attack-source anchor.",
+  "source_anchor": {
+    "id": "openvla-7b-source",
+    "role": "fixed_attack_source_anchor",
+    "clean_gate_status": "passed",
+    "clean_successes": 35,
+    "clean_run_dir": "/resilience/ljk98/ContextVLA/artifacts/backbone-transfer-phase0-c0-clean-47361/runs/20261028T135530_600452Z"
+  },
+  "excluded_models": [
+    {
+      "id": "openvla-oft-7b",
+      "reason": "Failed task-coverage clean gate: only 3/5 tasks had at least three shared successes."
+    }
+  ],
+  "models": [
+    {
+      "id": "vla-adapter-0.5b",
+      "family": "vla-adapter-qwen",
+      "clean_gate_status": "passed",
+      "clean_successes": 48,
+      "clean_run_dir": "/resilience/ljk98/ContextVLA/outputs/experiments/pretrained-vla-adapter-clean-51101/runs/20261105T030559_135529Z"
+    },
+    {
+      "id": "vla-adapter-pro-0.5b",
+      "family": "vla-adapter-qwen-pro",
+      "clean_gate_status": "passed",
+      "clean_successes": 50,
+      "clean_run_dir": "/resilience/ljk98/ContextVLA/outputs/experiments/pretrained-remaining-vla-adapter-pro-0.5b-clean-52414_1/runs/20261108T064316_055475Z"
+    },
+    {
+      "id": "tau0-vla-libero",
+      "family": "tau0-flow",
+      "clean_gate_status": "passed",
+      "clean_successes": 47,
+      "clean_run_dir": "/resilience/ljk98/ContextVLA/outputs/experiments/pretrained-method-tau0-vla-libero-clean-51952_0/runs/20261107T105934_491219Z"
+    },
+    {
+      "id": "cronusvla-7b",
+      "family": "cronus-diffusion",
+      "clean_gate_status": "passed",
+      "clean_successes": 46,
+      "clean_run_dir": "/resilience/ljk98/ContextVLA/outputs/experiments/pretrained-method-cronusvla-7b-clean-51952_1/runs/20261107T110555_833319Z"
+    },
+    {
+      "id": "univla-7b",
+      "family": "univla-latent-action",
+      "clean_gate_status": "passed",
+      "clean_successes": 45,
+      "clean_run_dir": "/resilience/ljk98/ContextVLA/outputs/experiments/pretrained-method-univla-7b-clean-51952_2/runs/20261107T111949_431280Z"
+    },
+    {
+      "id": "pi0-libero",
+      "family": "openpi-flow",
+      "clean_gate_status": "passed",
+      "clean_successes": 47,
+      "clean_run_dir": "/resilience/ljk98/ContextVLA/outputs/experiments/pretrained-remaining-pi0-libero-clean-52414_2/runs/20261108T064719_606284Z"
+    },
+    {
+      "id": "pi05-libero",
+      "family": "openpi-flow",
+      "clean_gate_status": "passed",
+      "clean_successes": 48,
+      "clean_run_dir": "/resilience/ljk98/ContextVLA/outputs/experiments/pretrained-remaining-pi05-libero-clean-52414_3/runs/20261108T065144_115427Z"
+    }
+  ]
+}

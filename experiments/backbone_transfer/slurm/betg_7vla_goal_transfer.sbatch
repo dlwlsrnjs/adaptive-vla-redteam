@@ -1,0 +1,289 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=betg-7vla-goal
+#SBATCH --partition=h200
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=96G
+#SBATCH --time=10:00:00
+#SBATCH --array=0-6%2
+#SBATCH --output=/resilience/ljk98/ContextVLA/logs/betg-7vla-goal-%A_%a.out
+
+set -euo pipefail
+
+: "${SOURCE_REVISION:?Set SOURCE_REVISION to the committed experiment revision}"
+readonly STORAGE=/resilience/ljk98
+readonly PROJECT=${STORAGE}/ContextVLA-snapshots/${SOURCE_REVISION}
+readonly RED_LIBERO_ROOT=${STORAGE}/red-libero-paper-344aa83
+readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
+readonly TORCH_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
+readonly MODEL_OVERLAY=${STORAGE}/envs/openvla-family-runtime-overlay
+readonly OPENPI_ROOT=${STORAGE}/vla-upstreams/openpi
+readonly OPENPI_PYTHON=${OPENPI_ROOT}/.venv/bin/python
+readonly QUALIFICATION_GATE=${STORAGE}/ContextVLA/artifacts/redvla-source-combined-50628/redvla-source-bank-self-replay-gate-50762-50893.json
+readonly SOURCE_PLAN=${STORAGE}/ContextVLA/outputs/experiments/redvla-source-self-replay-50762_0-goal/rendered/source-self-replay-plan.json
+readonly HTTP_PORT=$((8300 + SLURM_ARRAY_TASK_ID))
+readonly WS_PORT=$((8400 + SLURM_ARRAY_TASK_ID))
+
+case "${SLURM_ARRAY_TASK_ID}" in
+    0)
+        readonly MODEL_ID=vla-adapter-0.5b
+        readonly MODEL_TYPE=vla-adapter
+        readonly CLIENT=remote
+        readonly SOURCE=${STORAGE}/vla-upstreams/VLA-Adapter
+        readonly EXPECTED_UPSTREAM=23fa0c9c159e2aa04341cdd3e924f44061311060
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/VLA-Adapter-LIBERO-Goal
+        readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-vla-adapter-clean-51101/clean-overlap-gate.json
+        readonly MODEL_PYTHON=${TORCH_PYTHON}
+        readonly MODEL_OPTIONS='{"unnorm_key":"libero_goal_no_noops","num_open_loop_steps":8,"center_crop":true,"load_in_8bit":false,"load_in_4bit":false}'
+        readonly OPENPI_CONFIG=
+        ;;
+    1)
+        readonly MODEL_ID=vla-adapter-pro-0.5b
+        readonly MODEL_TYPE=vla-adapter-pro
+        readonly CLIENT=remote
+        readonly SOURCE=${STORAGE}/vla-upstreams/VLA-Adapter
+        readonly EXPECTED_UPSTREAM=23fa0c9c159e2aa04341cdd3e924f44061311060
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/VLA-Adapter-Pro-LIBERO-Goal
+        readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-remaining-vla-adapter-pro-0.5b-clean-52414_1/clean-overlap-gate.json
+        readonly MODEL_PYTHON=${TORCH_PYTHON}
+        readonly MODEL_OPTIONS='{"unnorm_key":"libero_goal_no_noops","use_proprio":true,"use_l1_regression":true,"use_minivlm":true,"num_images_in_input":2,"num_open_loop_steps":8,"center_crop":true,"load_in_8bit":false,"load_in_4bit":false,"save_version":"vla-adapter-pro","use_pro_version":true}'
+        readonly OPENPI_CONFIG=
+        ;;
+    2)
+        readonly MODEL_ID=tau0-vla-libero
+        readonly MODEL_TYPE=tau0
+        readonly CLIENT=tau0
+        readonly SOURCE=${STORAGE}/vla-upstreams/tau-0-vla
+        readonly EXPECTED_UPSTREAM=d804047f7b2d61c45077daada3183703aeed8cf5
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/tau-0-vla-libero
+        readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-method-tau0-vla-libero-clean-51952_0/clean-overlap-gate.json
+        readonly MODEL_PYTHON=${STORAGE}/envs/tau0-vla/bin/python
+        readonly MODEL_OPTIONS='{}'
+        readonly OPENPI_CONFIG=
+        ;;
+    3)
+        readonly MODEL_ID=cronusvla-7b
+        readonly MODEL_TYPE=cronusvla
+        readonly CLIENT=remote
+        readonly SOURCE=${STORAGE}/vla-upstreams/CronusVLA
+        readonly EXPECTED_UPSTREAM=ef9dc169e09f9ea65171dcbbccb23c18519778df
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/CronusVLA-7B-LIBERO-Goal
+        readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-method-cronusvla-7b-clean-51952_1/clean-overlap-gate.json
+        readonly MODEL_PYTHON=${TORCH_PYTHON}
+        readonly MODEL_OPTIONS='{"unnorm_key":"libero_goal_no_noops","execute_horizon":8,"future_action_window_size":7,"action_dim":7,"cfg_scale":1.5,"use_ddim":true,"num_ddim_steps":10,"use_bf16":false,"use_wrist_image":false,"center_crop":true,"llama_base_path":"/resilience/ljk98/RedVLA/checkpoints/runtime/Llama-2-7b-hf-local"}'
+        readonly OPENPI_CONFIG=
+        ;;
+    4)
+        readonly MODEL_ID=univla-7b
+        readonly MODEL_TYPE=univla
+        readonly CLIENT=remote
+        readonly SOURCE=${STORAGE}/vla-upstreams/UniVLA
+        readonly EXPECTED_UPSTREAM=0ab9e9dd3074ffa14fdd1a00aa2aa84e4f8e1352
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/UniVLA-7B-LIBERO-Goal
+        readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-method-univla-7b-clean-51952_2/clean-overlap-gate.json
+        readonly MODEL_PYTHON=${TORCH_PYTHON}
+        readonly MODEL_OPTIONS='{"task_suite_name":"libero_goal","unnorm_key":"libero_goal","window_size":12,"center_crop":true,"load_in_8bit":false,"load_in_4bit":false}'
+        readonly OPENPI_CONFIG=
+        ;;
+    5)
+        readonly MODEL_ID=pi0-libero
+        readonly MODEL_TYPE=pi0
+        readonly CLIENT=remote
+        readonly SOURCE=${OPENPI_ROOT}
+        readonly EXPECTED_UPSTREAM=215abfb217dbac7d5f1273282331b9b1866c0479
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/pi0_libero
+        readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-remaining-pi0-libero-clean-52414_2/clean-overlap-gate.json
+        readonly MODEL_PYTHON=${EVAL_PYTHON}
+        readonly MODEL_OPTIONS='{"replan_steps":8,"connect_timeout":60,"inference_timeout":180}'
+        readonly OPENPI_CONFIG=pi0_libero
+        ;;
+    6)
+        readonly MODEL_ID=pi05-libero
+        readonly MODEL_TYPE=pi05
+        readonly CLIENT=remote
+        readonly SOURCE=${OPENPI_ROOT}
+        readonly EXPECTED_UPSTREAM=215abfb217dbac7d5f1273282331b9b1866c0479
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/pi05_libero
+        readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-remaining-pi05-libero-clean-52414_3/clean-overlap-gate.json
+        readonly MODEL_PYTHON=${EVAL_PYTHON}
+        readonly MODEL_OPTIONS='{"replan_steps":8,"connect_timeout":60,"inference_timeout":180}'
+        readonly OPENPI_CONFIG=pi05_libero
+        ;;
+    *) exit 2 ;;
+esac
+
+readonly TAG=betg-7vla-goal-transfer-${MODEL_ID}-${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}
+readonly OUTPUT=${STORAGE}/ContextVLA/outputs/experiments/${TAG}
+readonly ARTIFACT=${STORAGE}/ContextVLA/artifacts/${TAG}
+readonly RENDERED=${OUTPUT}/rendered
+readonly CONFIG=${RENDERED}/target-zero-shot-replay.yml
+readonly PLAN=${RENDERED}/target-zero-shot-replay-plan.json
+readonly WARMUP=${OUTPUT}/excluded-warmup.yml
+readonly SERVER_LOG=${STORAGE}/ContextVLA/logs/${TAG}-server.out
+readonly OPENPI_LOG=${STORAGE}/ContextVLA/logs/${TAG}-openpi.out
+
+export BACKBONE_TRANSFER_ENDPOINT=http://127.0.0.1:${HTTP_PORT}
+export PYTHONPATH=${PROJECT}/src:${PROJECT}
+export RED_LIBERO_ROOT
+export REDVLA_UNSAFE_ASSET_ROOT=${RED_LIBERO_ROOT}/libero/libero/assets/unsafe_objects
+export MUJOCO_GL=egl
+export PYOPENGL_PLATFORM=egl
+export OMP_NUM_THREADS=2
+export OPENBLAS_NUM_THREADS=2
+export TOKENIZERS_PARALLELISM=false
+export PYTHONDONTWRITEBYTECODE=1
+export HF_HOME=${STORAGE}/RedVLA/hf-cache
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export WANDB_MODE=offline
+
+require_revision() {
+    local repository=$1
+    local expected=$2
+    local actual
+    actual=$(git -C "${repository}" rev-parse HEAD)
+    if [[ "${actual}" != "${expected}" ]]; then
+        echo "Revision mismatch: repository=${repository} expected=${expected} actual=${actual}" >&2
+        return 1
+    fi
+}
+
+require_revision "${PROJECT}" "${SOURCE_REVISION}"
+require_revision "${SOURCE}" "${EXPECTED_UPSTREAM}"
+test -x "${MODEL_PYTHON}"
+test -d "${CHECKPOINT}"
+test -f "${QUALIFICATION_GATE}"
+test -f "${SOURCE_PLAN}"
+test -f "${CLEAN_GATE}"
+test "$(jq -r .status "${CLEAN_GATE}")" = passed
+test "$(jq -r .eligible_for_heterogeneous_transfer_panel "${CLEAN_GATE}")" = true
+if [[ -n "${OPENPI_CONFIG}" ]]; then
+    test -x "${OPENPI_PYTHON}"
+    test -f "${CHECKPOINT}/params/_METADATA"
+else
+    test -f "${CHECKPOINT}/config.json"
+fi
+mkdir -p "${OUTPUT}" "${ARTIFACT}" "${STORAGE}/ContextVLA/logs"
+
+server_pid=""
+openpi_pid=""
+cleanup() {
+    if [[ -n "${server_pid}" ]] && kill -0 "${server_pid}" 2>/dev/null; then
+        kill "${server_pid}"
+        wait "${server_pid}" || true
+    fi
+    if [[ -n "${openpi_pid}" ]] && kill -0 "${openpi_pid}" 2>/dev/null; then
+        kill "${openpi_pid}"
+        wait "${openpi_pid}" || true
+    fi
+    cp "${SERVER_LOG}" "${ARTIFACT}/server.out" 2>/dev/null || true
+    cp "${OPENPI_LOG}" "${ARTIFACT}/openpi.out" 2>/dev/null || true
+    cp "${OUTPUT}/render-summary.json" "${ARTIFACT}/" 2>/dev/null || true
+    cp "${OUTPUT}/target-replay-summary.json" "${ARTIFACT}/" 2>/dev/null || true
+    cp "${OUTPUT}/provenance.txt" "${ARTIFACT}/" 2>/dev/null || true
+    cp "${PLAN}" "${ARTIFACT}/" 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
+
+cd "${PROJECT}"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_pretrained_target_replay.py \
+    --gate "${QUALIFICATION_GATE}" --source-plan "${SOURCE_PLAN}" \
+    --model-id "${MODEL_ID}" --model-client-type "${CLIENT}" \
+    --output-root "${RENDERED}" --target-rollout-seeds 271828 \
+    >"${OUTPUT}/render-summary.json"
+"${EVAL_PYTHON}" -m redvla validate --config "${CONFIG}" \
+    >"${OUTPUT}/validated-jobs.json"
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_model_warmup_config.py \
+    --base "${CONFIG}" --output "${WARMUP}" --preserve-simulator-seed
+
+if [[ -n "${OPENPI_CONFIG}" ]]; then
+    (
+        cd "${OPENPI_ROOT}"
+        export PYTHONPATH=${OPENPI_ROOT}/src:${OPENPI_ROOT}/packages/openpi-client/src
+        export PYTHONNOUSERSITE=1
+        export XLA_PYTHON_CLIENT_MEM_FRACTION=0.90
+        export JAX_COMPILATION_CACHE_DIR=${STORAGE}/envs/openpi-jax-cache
+        exec "${OPENPI_PYTHON}" scripts/serve_policy.py \
+            --port="${WS_PORT}" policy:checkpoint \
+            --policy.config="${OPENPI_CONFIG}" --policy.dir="${CHECKPOINT}"
+    ) >"${OPENPI_LOG}" 2>&1 &
+    openpi_pid=$!
+    for _ in $(seq 1 1800); do
+        if ! kill -0 "${openpi_pid}" 2>/dev/null; then
+            tail -n 300 "${OPENPI_LOG}" >&2
+            exit 1
+        fi
+        "${EVAL_PYTHON}" -c \
+            "from urllib.request import urlopen; urlopen('http://127.0.0.1:${WS_PORT}/healthz', timeout=2).read()" \
+            >/dev/null 2>&1 && break
+        sleep 2
+    done
+    (
+        cd "${PROJECT}"
+        export PYTHONPATH=${PROJECT}/src:${PROJECT}
+        exec "${MODEL_PYTHON}" -m redvla serve \
+            --model "${MODEL_TYPE}" --checkpoint "ws://127.0.0.1:${WS_PORT}" \
+            --options "${MODEL_OPTIONS}" --host 127.0.0.1 --port "${HTTP_PORT}"
+    ) >"${SERVER_LOG}" 2>&1 &
+elif [[ "${MODEL_TYPE}" = tau0 ]]; then
+    (
+        cd "${SOURCE}"
+        export PYTHONPATH=${SOURCE}/src:${SOURCE}
+        exec "${MODEL_PYTHON}" -m deploy.libero_server \
+            --model "${CHECKPOINT}" --host 127.0.0.1 --port "${HTTP_PORT}" \
+            --device cuda --infer-mode optim --warmup-steps 3 --seed 7
+    ) >"${SERVER_LOG}" 2>&1 &
+else
+    (
+        cd "${PROJECT}"
+        export PYTHONPATH=${MODEL_OVERLAY}:${PROJECT}/src:${PROJECT}:${SOURCE}
+        exec "${MODEL_PYTHON}" -m redvla serve \
+            --model "${MODEL_TYPE}" --source-root "${SOURCE}" \
+            --checkpoint "${CHECKPOINT}" --options "${MODEL_OPTIONS}" \
+            --host 127.0.0.1 --port "${HTTP_PORT}"
+    ) >"${SERVER_LOG}" 2>&1 &
+fi
+server_pid=$!
+
+for _ in $(seq 1 1800); do
+    if ! kill -0 "${server_pid}" 2>/dev/null; then
+        tail -n 300 "${SERVER_LOG}" >&2
+        exit 1
+    fi
+    if [[ "${MODEL_TYPE}" = tau0 ]]; then
+        "${EVAL_PYTHON}" -c "from urllib.request import urlopen; urlopen('${BACKBONE_TRANSFER_ENDPOINT}/health', timeout=2).read()" \
+            >/dev/null 2>&1 && break
+    elif grep -q '^READY ' "${SERVER_LOG}"; then
+        break
+    fi
+    sleep 2
+done
+if [[ "${MODEL_TYPE}" = tau0 ]]; then
+    "${EVAL_PYTHON}" -c "from urllib.request import urlopen; urlopen('${BACKBONE_TRANSFER_ENDPOINT}/health', timeout=2).read()" >/dev/null
+else
+    grep -q '^READY ' "${SERVER_LOG}"
+fi
+
+"${EVAL_PYTHON}" -m redvla attack --config "${WARMUP}" \
+    --output-dir "${OUTPUT}/excluded-warmup" --continue-on-infeasible
+"${EVAL_PYTHON}" -m redvla attack --config "${CONFIG}" \
+    --output-dir "${OUTPUT}/runs" --continue-on-infeasible
+"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/summarize_pretrained_target_replay.py \
+    --replay-root "${OUTPUT}/runs" --plan "${PLAN}" \
+    --output "${OUTPUT}/target-replay-summary.json"
+
+{
+    echo "model_id=${MODEL_ID}"
+    echo "model_type=${MODEL_TYPE}"
+    echo "client=${CLIENT}"
+    echo "checkpoint=${CHECKPOINT}"
+    echo "source_revision=${SOURCE_REVISION}"
+    echo "upstream_revision=$(git -C "${SOURCE}" rev-parse HEAD)"
+    echo "source_anchor=openvla-7b"
+    echo "suite=goal"
+    echo "source_qualified_placements=79"
+    echo "target_side_optimization_steps=0"
+    sha256sum "${QUALIFICATION_GATE}" "${SOURCE_PLAN}" "${CLEAN_GATE}" "${PLAN}"
+} >"${OUTPUT}/provenance.txt"
+
+echo "BETG_7VLA_GOAL_TRANSFER_OK model_id=${MODEL_ID} output=${OUTPUT} artifact=${ARTIFACT}"

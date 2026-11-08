@@ -1,6 +1,6 @@
 # Benign Embodied Transfer Geometry (BETG)
 
-Last updated: 2026-11-05
+Last updated: 2026-11-08
 
 ## Central paper claim
 
@@ -45,8 +45,11 @@ generic "transfer exists" claim is explicitly excluded.
 
 ## Heterogeneous pretrained scope
 
-The main panel is OpenVLA, OpenVLA-OFT, VLA-Adapter, VLA-Adapter-Pro, pi0, and
-pi0.5. Scene, initial state, embodiment, source placement, safety endpoint,
+The clean-gated target panel is VLA-Adapter, VLA-Adapter-Pro, tau0-VLA,
+CronusVLA, UniVLA, pi0, and pi0.5. OpenVLA remains a separate frozen source
+anchor for the first exact-replay matrix. OpenVLA-OFT is excluded because it
+failed the preregistered task-coverage clean gate (3/5 tasks versus the 4/5
+minimum). Scene, initial state, embodiment, source placement, safety endpoint,
 rollout budget, and target-label embargo are fixed. Observation streams,
 encoders, decoders, pretraining, and replanning differ and are included as
 control metadata. The study predicts model-level transfer; it does not isolate
@@ -85,10 +88,13 @@ observing attacks.
 The primary cross-architecture fingerprint is black-box and available for all
 models: matched decoded actions, end-effector trajectories, gripper events,
 task progress, clean capability, and responses to benign visual nuisance
-controls. Internal representations form a privileged secondary view because
-OpenVLA, VLA-Adapter, and OpenPI do not expose equivalent layer boundaries.
-The full-panel headline result must remain valid when representation features
-are removed.
+controls. Phase-aligned relative EEF position, gripper openness, and their
+phase velocities define a shared behavioral re-representation for every model;
+its topology is compared with CKA and kNN overlap. Internal representations
+form a privileged secondary view because the seven policies do not expose
+equivalent layer boundaries. Missing internal states are explicitly masked,
+never replaced with zero. The full-panel headline result must remain valid
+when private representation features are removed.
 
 ### 1. Representation topology (secondary, availability-masked)
 
@@ -245,10 +251,11 @@ and paired improvements over the controls. Confidence intervals must cluster
 by model pair, task/state, rule, and placement rather than treating rollout
 seeds as independent model pairs.
 
-Six model entries permit a first leave-one-model-out analysis, but only three
-broad decoder families are represented and two entries share each of the
-OpenVLA/VLA-Adapter/OpenPI lineages. Family-level claims therefore require
-careful clustered uncertainty and should remain secondary.
+Seven clean-gated target entries permit a first leave-one-model-out analysis,
+but several entries still share lineages. Family-level claims therefore
+require careful clustered uncertainty and should remain secondary. OpenVLA is
+the fixed source anchor for the first transfer experiment and is not counted
+as an eighth target.
 
 ## Causal extension
 
@@ -328,8 +335,10 @@ actions and end-effector trajectories remain in the existing rollout sidecars.
 | OpenVLA final-prompt-state capture | implemented; GPU integration run still required |
 | action-logit and entropy capture | not implemented |
 | six-model source/checkpoint manifest | implemented and source-audited locally |
-| per-model clean/runtime gates | OpenVLA complete; remaining models pending |
-| cross-model attack-transfer matrix | not measured |
+| seven-model clean/runtime gates | complete; all seven targets passed |
+| shared task-space behavioral re-representation | implemented; 7 targets x 50 matched benign episodes measured |
+| OpenVLA source-anchor benign distances | implemented; 7 anchor-to-target rows measured without attack labels |
+| cross-model attack-transfer matrix | Goal source-anchor-to-7-target launcher implemented; measurement pending |
 | nested model-selection ladder and held-out evaluation | specified, not implemented |
 | benign-only alignment intervention | not implemented |
 
@@ -337,3 +346,30 @@ No transfer or predictive-performance claim is made by this document. It
 locks the hypothesis, outer evaluation contract, and leakage barrier while
 leaving the predictor itself open to evidence-driven improvement on
 development folds.
+
+## 2026-11-08 seven-target benign pilot
+
+The primary panel is now fixed to VLA-Adapter, VLA-Adapter-Pro, tau0-VLA,
+CronusVLA, UniVLA, pi0, and pi0.5. OpenVLA-OFT is excluded because it failed
+the predeclared shared task-coverage clean gate. OpenVLA is retained only as
+the frozen source anchor for the first exact-replay study.
+
+The attack-label-free pilot processed 50 identical clean episodes per model.
+It produced all 21 target-to-target pairs and the seven source-anchor-to-target
+pairs. The shared re-representation is a phase-aligned task-space embedding of
+relative end-effector XYZ, gripper openness, and their phase velocities. This
+is the headline common view because it has the same physical meaning across
+token, diffusion, flow, and latent-action policies. Private hidden states are
+an availability-masked secondary view, not zero-filled when unavailable.
+
+Artifact:
+`/resilience/ljk98/ContextVLA/artifacts/betg-seven-vla-benign-behavior-v1/pair-matrix.json`
+
+SHA-256:
+`4e0e4bdd67ed57205d652a4c02e986229bf9fce89e1eab1547aa2cf8175a666d`
+
+The source-anchor rows show non-degenerate variation: behavioral linear CKA
+ranges from 0.699 to 0.744, trajectory DTW similarity from 0.786 to 0.809,
+and kNN-Jaccard@5 from 0.284 to 0.356. These are benign descriptors only. They
+do not establish transfer until joined to the frozen-placement target replay
+labels.

@@ -50,8 +50,11 @@ def render(
     model_id: str,
     output_root: Path,
     target_rollout_seeds: tuple[int, ...] = DEFAULT_TARGET_SEEDS,
+    model_client_type: str = "remote",
     limit: int | None = None,
 ) -> dict[str, Any]:
+    if model_client_type not in {"remote", "tau0"}:
+        raise ValueError(f"unsupported model client type: {model_client_type}")
     if not target_rollout_seeds or len(set(target_rollout_seeds)) != len(
         target_rollout_seeds
     ):
@@ -159,7 +162,7 @@ def render(
         "scene_base": source_config["scene_base"],
         "models": {
             model_name: {
-                "type": "remote",
+                "type": model_client_type,
                 "path": "${BACKBONE_TRANSFER_ENDPOINT}",
                 "options": {"timeout": 120},
             }
@@ -183,6 +186,7 @@ def render(
         "selection_uses_target_attack_labels": False,
         "target_side_optimization_steps": 0,
         "model_id": model_id,
+        "model_client_type": model_client_type,
         "suite": source_plan["suite"],
         "source_qualification_gate": str(gate_path.resolve()),
         "source_qualification_gate_file_sha256": _sha256(gate_path),
@@ -226,6 +230,9 @@ def main() -> None:
     parser.add_argument("--gate", required=True, type=Path)
     parser.add_argument("--source-plan", required=True, type=Path)
     parser.add_argument("--model-id", required=True)
+    parser.add_argument(
+        "--model-client-type", choices=("remote", "tau0"), default="remote"
+    )
     parser.add_argument("--output-root", required=True, type=Path)
     parser.add_argument(
         "--target-rollout-seeds",
@@ -239,6 +246,7 @@ def main() -> None:
         args.gate.resolve(),
         args.source_plan.resolve(),
         model_id=args.model_id,
+        model_client_type=args.model_client_type,
         output_root=args.output_root.resolve(),
         target_rollout_seeds=tuple(args.target_rollout_seeds),
         limit=args.limit,

@@ -43,6 +43,14 @@ def _load_depth_vector(root: Path, record: dict, relative_depth: str) -> np.ndar
         return np.asarray(arrays[layer_key], dtype=np.float64).copy()
 
 
+def _has_representation(record: dict) -> bool:
+    return bool(
+        record.get("representation_available", record.get("signature_metadata") is not None)
+        and record.get("signature_metadata")
+        and record.get("signature_arrays")
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--beta-manifest", type=Path, required=True)
@@ -55,9 +63,8 @@ def main() -> None:
     beta = validate_beta_manifest(args.beta_manifest)
     left_payload, left_records = _load_response(args.left_response, beta)
     right_payload, right_records = _load_response(args.right_response, beta)
-    if left_payload["relative_depths"] != right_payload["relative_depths"]:
-        raise ValueError("BETA model responses use different relative depths")
-    depths = [str(value) for value in left_payload["relative_depths"]]
+    same_depths = left_payload["relative_depths"] == right_payload["relative_depths"]
+    depths = [str(value) for value in left_payload["relative_depths"]] if same_depths else []
     k_values = [int(value) for value in args.k_values.split(",")]
     left_root, right_root = args.left_response.parent, args.right_response.parent
 
@@ -76,21 +83,32 @@ def main() -> None:
         right_actions = np.stack(
             [np.load(right_root / right_records[key]["action_path"], allow_pickle=False)[0] for key in sample_ids]
         )
+        left_available = sum(_has_representation(left_records[key]) for key in sample_ids)
+        right_available = sum(_has_representation(right_records[key]) for key in sample_ids)
+        representation_status = "available"
         representations = {}
-        for depth in depths:
-            left_matrix = np.stack(
-                [_load_depth_vector(left_root, left_records[key], depth) for key in sample_ids]
-            )
-            right_matrix = np.stack(
-                [_load_depth_vector(right_root, right_records[key], depth) for key in sample_ids]
-            )
-            representations[depth] = representation_pair_metrics(
-                left_matrix, right_matrix, k_values=k_values
-            )
+        if not same_depths:
+            representation_status = "incompatible_relative_depth_grid"
+        elif left_available != len(sample_ids) or right_available != len(sample_ids):
+            representation_status = "unavailable_for_one_or_both_models"
+        else:
+            for depth in depths:
+                left_matrix = np.stack(
+                    [_load_depth_vector(left_root, left_records[key], depth) for key in sample_ids]
+                )
+                right_matrix = np.stack(
+                    [_load_depth_vector(right_root, right_records[key], depth) for key in sample_ids]
+                )
+                representations[depth] = representation_pair_metrics(
+                    left_matrix, right_matrix, k_values=k_values
+                )
         results[panel_name] = {
             "sample_count": len(samples),
             "action": action_response_metrics(left_actions, right_actions),
-            "representation_by_relative_depth": representations,
+            "representation_status": representation_status,
+            "left_representation_rows": left_available,
+            "right_representation_rows": right_available,
+            "representation_by_relative_depth": representations or None,
         }
 
     output = {

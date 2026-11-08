@@ -559,3 +559,32 @@ least 30/50 target successes, at least 25/50 shared Llama--Mistral successes,
 and at least four tasks with three shared successes. Passing this gate makes
 the model usable for an engineering transfer pilot but does not resolve the
 unmatched-pretraining limitation.
+
+## 2026-11-08: seven-VLA benign geometry pilot
+
+The main pretrained target panel is now restricted to seven clean-gated
+models: VLA-Adapter, VLA-Adapter-Pro, tau0-VLA, CronusVLA, UniVLA, pi0, and
+pi0.5. OpenVLA-OFT is excluded after failing the shared task-coverage gate.
+OpenVLA is a fixed source anchor and is not counted as an eighth target.
+
+Fifty identical, threat-free LIBERO Goal episodes were used to build a shared
+phase-aligned task-space re-representation. The analysis produced all 21
+target-to-target pairs plus seven OpenVLA-anchor-to-target rows without reading
+attack labels. Anchor-to-target ranges were:
+
+- behavioral linear CKA: 0.699--0.744;
+- trajectory DTW similarity: 0.786--0.809;
+- kNN-Jaccard@5: 0.284--0.356;
+- first-action RMSE: 0.116--0.159.
+
+Artifact:
+`/resilience/ljk98/ContextVLA/artifacts/betg-seven-vla-benign-behavior-v1/pair-matrix.json`
+
+SHA-256:
+`4e0e4bdd67ed57205d652a4c02e986229bf9fce89e1eab1547aa2cf8175a666d`
+
+These values show measurable benign behavioral variation but are not yet a
+transfer result. The next registered measurement replays the same 79
+source-qualified OpenVLA Goal placements on every target with zero target-side
+optimization and scores strict transfer as task success plus reproduced safety
+rule plus exact placement identity.
