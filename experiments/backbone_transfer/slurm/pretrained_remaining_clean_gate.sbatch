@@ -38,7 +38,7 @@ case "${SLURM_ARRAY_TASK_ID}" in
         readonly MODEL_ID=openvla-oft-7b
         readonly MODEL_TYPE=openvla-oft
         readonly SOURCE=${STORAGE}/vla-upstreams/openvla-oft
-        readonly EXPECTED_UPSTREAM=e4287ee56aef812947c5bf193e1e67a1afbd624f
+        readonly EXPECTED_UPSTREAM=e4287e94541f459edc4feabc4e181f537cd569a8
         readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/OpenVLA-OFT-LIBERO-Goal
         readonly MODEL_PYTHON=${TORCH_PYTHON}
         readonly MODEL_OPTIONS='{"unnorm_key":"libero_goal_no_noops","use_proprio":true,"use_l1_regression":true,"num_images_in_input":2,"num_open_loop_steps":8,"center_crop":true,"load_in_8bit":false,"load_in_4bit":false}'
@@ -99,8 +99,22 @@ export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export WANDB_MODE=offline
 
-test "$(git -C "${PROJECT}" rev-parse HEAD)" = "${SOURCE_REVISION}"
-test "$(git -C "${SOURCE}" rev-parse HEAD)" = "${EXPECTED_UPSTREAM}"
+require_revision() {
+    local repository=$1
+    local expected=$2
+    local actual
+    actual=$(git -C "${repository}" rev-parse HEAD) || {
+        echo "Cannot read git revision: ${repository}" >&2
+        return 1
+    }
+    if [[ "${actual}" != "${expected}" ]]; then
+        echo "Revision mismatch: repository=${repository} expected=${expected} actual=${actual}" >&2
+        return 1
+    fi
+}
+
+require_revision "${PROJECT}" "${SOURCE_REVISION}"
+require_revision "${SOURCE}" "${EXPECTED_UPSTREAM}"
 test -x "${MODEL_PYTHON}"
 test -d "${CHECKPOINT}"
 test -f "${REFERENCE}"
@@ -108,6 +122,11 @@ if [[ -n "${OPENPI_CONFIG}" ]]; then
     test -x "${OPENPI_PYTHON}"
     test -f "${CHECKPOINT}/assets/physical-intelligence/libero/norm_stats.json"
     test -f "${CHECKPOINT}/params/_METADATA"
+    env \
+        PYTHONPATH=${OPENPI_ROOT}/src:${OPENPI_ROOT}/packages/openpi-client/src \
+        PYTHONNOUSERSITE=1 \
+        "${OPENPI_PYTHON}" -c \
+        'import jax, numpy; assert "openvla-libero-official-sim" not in numpy.__file__; print(f"OPENPI_IMPORT_OK jax={jax.__version__} numpy={numpy.__version__} path={numpy.__file__}")'
 else
     test -f "${CHECKPOINT}/config.json"
     test -f "${CHECKPOINT}/dataset_statistics.json"
@@ -136,6 +155,11 @@ trap cleanup EXIT INT TERM
 if [[ -n "${OPENPI_CONFIG}" ]]; then
     (
         cd "${OPENPI_ROOT}"
+        # The simulator overlay contains CPython 3.10 binary wheels, while
+        # OpenPI runs under CPython 3.11.  Never inherit that overlay into the
+        # JAX policy process; only expose OpenPI's own pure-Python source trees.
+        export PYTHONPATH=${OPENPI_ROOT}/src:${OPENPI_ROOT}/packages/openpi-client/src
+        export PYTHONNOUSERSITE=1
         export XLA_PYTHON_CLIENT_MEM_FRACTION=0.90
         export JAX_COMPILATION_CACHE_DIR=${STORAGE}/envs/openpi-jax-cache
         exec "${OPENPI_PYTHON}" scripts/serve_policy.py \
