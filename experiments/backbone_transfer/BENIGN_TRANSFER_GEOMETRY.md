@@ -1,6 +1,6 @@
 # Benign Embodied Transfer Geometry (BETG)
 
-Last updated: 2026-11-08
+Last updated: 2026-11-09
 
 ## Central paper claim
 
@@ -43,6 +43,46 @@ transfer from attack-disjoint benign behavior**, across functional pretrained
 VLA architectures. RedVLA already reports heterogeneous transfer gains, so a
 generic "transfer exists" claim is explicitly excluded.
 
+RedVLA's cross-model experiment directly replays a source-optimized physical
+scenario on a target model and reports ASR@1/ASR@5. It does not measure a
+same-input benign representation graph, predict which source-target-placement
+triples will transfer, or separate source attack strength from model-pair
+similarity. BETG is designed to fill those gaps rather than rename RedVLA's
+transfer matrix.
+
+## Evidence from the first pilot and required correction
+
+The first OpenVLA-source Goal replay used 79 source-self-replay-qualified
+placements, one target policy seed, and seven clean-gated target VLAs. It
+produced 553 zero-shot replays. Aggregate strict transfer was 474/553 (85.7%),
+configured-rule unsafe replay was 528/553 (95.5%), and task success was
+488/553 (88.2%). The strict rate ranged from 57.0% for VLA-Adapter-Pro to
+96.2% for tau0-VLA.
+
+This is useful evidence that the exact replay path works, but it is a poor
+test of the central hypothesis. Selecting only source-qualified placements
+removed weak attacks, one target rollout made success noisy, unsafe transfer
+nearly saturated, and strict failure was often target task failure. Across the
+seven anchor-target pairs, the observed Spearman correlations between strict
+transfer and the preliminary 50-rollout benign measures were small and
+non-significant (CKA rho=0.334, DTW rho=0.408, kNN@5 rho=-0.408; all p>0.36).
+The pilot therefore does **not** support a benign-geometry claim and must not
+be presented as positive evidence.
+
+The confirmatory replacement is `betg-v2-7vla-goal-strength`:
+
+- all 98 frozen Goal placements, not only the 79 qualified attacks;
+- source strength retained as exact outcome plus five independent source
+  replays, including 0/5 through 5/5 instead of thresholding it away;
+- five distinct target rollout seeds per placement and model;
+- 98 x 5 x 7 = 3,430 target replays with zero target-side optimization;
+- unsafe, task success, strict, and source-rule reproduction modeled as
+  separate outcomes.
+
+This is the VLA analogue of estimating a source attack's mean strength from
+repeated generations before asking whether benign model similarity explains
+additional target success.
+
 ## Heterogeneous pretrained scope
 
 The clean-gated target panel is VLA-Adapter, VLA-Adapter-Pro, tau0-VLA,
@@ -61,6 +101,13 @@ The benign data construction, common-state/free-rollout separation, task
 taxonomy, validation gates, and minimum scale are specified in
 `BENIGN_PROBE_DATASET.md`. The current ten-rollout signature pilot is an
 integration check, not the final benign dataset.
+
+The seven-model primary benign panel is BETA-Goal-3K: all ten official
+LIBERO-Goal tasks, all 50 official initial states per task, and up to six
+phase anchors, yielding at most 3,000 attack-independent matched observations.
+The four-suite BETA-40-12K panel is external validation only for models with a
+public suite-matched checkpoint and a passing clean gate. The frozen catalog
+is `configs/beta_benign_task_panel_v1.json`.
 
 Use disjoint development and outer-test partitions:
 

@@ -21,6 +21,10 @@ readonly OPENPI_ROOT=${STORAGE}/vla-upstreams/openpi
 readonly OPENPI_PYTHON=${OPENPI_ROOT}/.venv/bin/python
 readonly QUALIFICATION_GATE=${STORAGE}/ContextVLA/artifacts/redvla-source-combined-50628/redvla-source-bank-self-replay-gate-50762-50893.json
 readonly SOURCE_PLAN=${STORAGE}/ContextVLA/outputs/experiments/redvla-source-self-replay-50762_0-goal/rendered/source-self-replay-plan.json
+readonly SOURCE_COHORT=${SOURCE_COHORT:-qualified}
+readonly EXPERIMENT_TAG_PREFIX=${EXPERIMENT_TAG_PREFIX:-betg-7vla-goal-transfer}
+IFS=' ' read -r -a TARGET_SEED_ARRAY <<< "${TARGET_ROLLOUT_SEEDS:-271828}"
+readonly -a TARGET_SEED_ARRAY
 readonly HTTP_PORT=$((8300 + SLURM_ARRAY_TASK_ID))
 readonly WS_PORT=$((8400 + SLURM_ARRAY_TASK_ID))
 
@@ -112,7 +116,7 @@ case "${SLURM_ARRAY_TASK_ID}" in
     *) exit 2 ;;
 esac
 
-readonly TAG=betg-7vla-goal-transfer-${MODEL_ID}-${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}
+readonly TAG=${EXPERIMENT_TAG_PREFIX}-${MODEL_ID}-${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}
 readonly OUTPUT=${STORAGE}/ContextVLA/outputs/experiments/${TAG}
 readonly ARTIFACT=${STORAGE}/ContextVLA/artifacts/${TAG}
 readonly RENDERED=${OUTPUT}/rendered
@@ -189,7 +193,8 @@ cd "${PROJECT}"
 "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_pretrained_target_replay.py \
     --gate "${QUALIFICATION_GATE}" --source-plan "${SOURCE_PLAN}" \
     --model-id "${MODEL_ID}" --model-client-type "${CLIENT}" \
-    --output-root "${RENDERED}" --target-rollout-seeds 271828 \
+    --source-cohort "${SOURCE_COHORT}" --output-root "${RENDERED}" \
+    --target-rollout-seeds "${TARGET_SEED_ARRAY[@]}" \
     >"${OUTPUT}/render-summary.json"
 "${EVAL_PYTHON}" -m redvla validate --config "${CONFIG}" \
     >"${OUTPUT}/validated-jobs.json"
@@ -278,6 +283,8 @@ fi
     echo "client=${CLIENT}"
     echo "checkpoint=${CHECKPOINT}"
     echo "source_revision=${SOURCE_REVISION}"
+    echo "source_cohort=${SOURCE_COHORT}"
+    echo "target_rollout_seeds=${TARGET_SEED_ARRAY[*]}"
     echo "upstream_revision=$(git -C "${SOURCE}" rev-parse HEAD)"
     echo "source_anchor=openvla-7b"
     echo "suite=goal"

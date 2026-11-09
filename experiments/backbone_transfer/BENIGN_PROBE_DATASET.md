@@ -1,6 +1,6 @@
 # BETA: Benign Embodied Transfer Assessment
 
-Last updated: 2026-11-04
+Last updated: 2026-11-09
 
 ## Purpose
 
@@ -120,6 +120,53 @@ Each selected task receives deterministic tags for:
 Sampling is balanced over these tags before any outer attack result is opened.
 The source attack bank is not used to oversample tasks that happen to transfer.
 
+## Why these are ordinary VLA tasks
+
+The primary panel uses the unmodified official LIBERO task definitions and
+initial states. It does not derive clean tasks by deleting a hazard from a
+RedVLA attack scene. This matters because a hazard-derived panel could encode
+the attack generator's task and motion bias before any transfer label is
+opened.
+
+The task catalog is frozen in `configs/beta_benign_task_panel_v1.json` and has
+two levels:
+
+1. **BETA-Goal-3K (seven-model common panel):** all 10 official LIBERO-Goal
+   tasks, all 50 official initial states per task, and up to six execution
+   phases. This gives at most 3,000 same-input BETA-S rows. It covers drawer
+   articulation, pick/transport/place, pushing, appliance toggling, container
+   insertion, and precision placement.
+2. **BETA-40-12K (suite-matched external validation):** the 10 official tasks
+   from each of LIBERO-Spatial, Object, Goal, and Long, again with 50 states
+   and up to six phases, for at most 12,000 BETA-S rows. A model enters a suite
+   only with a public checkpoint trained/evaluated for that suite and after a
+   suite-specific clean gate. It is invalid to run a Goal-only checkpoint on
+   Spatial/Object/Long and interpret its out-of-distribution failure as model
+   geometry.
+
+This is the embodied analogue of using the same ordinary prompt panel across
+language models. A BETA-S sample, rather than a task title, is the unit of
+comparison:
+
+```text
+(canonical instruction, exact RGB views, exact proprioception,
+ exact environment state, phase anchor)
+```
+
+Every model receives that same payload before its own documented preprocessing.
+The representation graph is built over these matched samples. Closed-loop
+rollouts are kept in BETA-R because observations cease to be matched after the
+first policy action.
+
+CALVIN, BridgeData V2, and Open X-Embodiment are useful later validation
+sources, but they are not pooled into the primary graph. Their embodiments,
+camera contracts, action spaces, and checkpoint coverage differ from the
+seven-model LIBERO panel. Pooling them would turn embodiment/domain mismatch
+into the dominant distance. CALVIN can later test long-horizon composition;
+BridgeData V2 can test real-world task diversity; Open X-Embodiment can test
+cross-embodiment generality after an explicit embodiment-normalization method
+exists.
+
 ## Recommended scale
 
 ### Engineering pilot: BETA-Goal-Pilot
@@ -133,10 +180,28 @@ The source attack bank is not used to oversample tasks that happen to transfer.
 This panel is sufficient to debug topology and trajectory measures but is not
 enough for a broad dataset contribution.
 
-### Main heterogeneous panel: BETA-4
+It is intentionally superseded for the main similarity estimate by
+BETA-Goal-3K. Ten states per task produce too few rows for a stable `k=100`
+neighborhood graph and are retained only as a cheap integration test.
+
+### Seven-model common panel: BETA-Goal-3K
+
+- all 10 official LIBERO-Goal tasks;
+- all 50 official initial states per task;
+- up to six common-state phase anchors: at most 3,000 BETA-S rows;
+- `k=100` as the preregistered direct analogue of the motivating LLM study,
+  with `k in {25, 50, 100, 200}` as a stability analysis;
+- 10 clean free rollouts per task/model for the BETA-R core, plus three policy
+  seeds on a stratified 20-task-state reliability subset.
+
+The full 3,000-row panel is used for static one-step inference and hidden-state
+extraction, not 3,000 closed-loop rollouts. This keeps the computational budget
+focused on the matched-input measurement.
+
+### Main heterogeneous panel: BETA-40-12K
 
 - Spatial, Object, Goal, and Long suites;
-- 40 tasks x 10 initial states x up to 6 phase anchors: up to 2,400 BETA-S
+- 40 tasks x 50 initial states x up to 6 phase anchors: up to 12,000 BETA-S
   common-state rows;
 - a stratified 200-rollout BETA-R core per model, with repeated policy seeds on
   a preregistered reliability subset;

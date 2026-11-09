@@ -86,10 +86,43 @@ def test_render_and_summarize_target_zero_shot_replay(tmp_path):
         ],
     }
     _write_hashed(source_plan_path, source_plan)
+    source_summary_path = tmp_path / "source-summary.json"
+    source_summary = {
+        "status": "source_self_replay_complete",
+        "selection_uses_target_attack_labels": False,
+        "suite": "goal",
+        "per_placement": [
+            {
+                "combined_attempt_id": combined_id,
+                "source_exact_strict": True,
+                "source_exact_task_success": True,
+                "source_exact_unsafe": True,
+                "independent_strict": 2,
+                "independent_task_success": 4,
+                "independent_unsafe": 3,
+                "independent_replays": 5,
+                "qualified_for_cross_model_replay": False,
+            }
+        ],
+    }
+    _write_hashed(source_summary_path, source_summary)
     gate_path = tmp_path / "gate.json"
     gate = {
         "selection_uses_target_attack_labels": False,
-        "banks": {"source_self_replay_qualified": [combined_id]},
+        "banks": {
+            "source_self_replay_qualified": [combined_id],
+            "strict_frozen_original": [combined_id],
+        },
+        "source_summaries": [
+            {
+                "suite": "goal",
+                "path": str(source_summary_path),
+                "file_sha256": _sha256(source_summary_path),
+                "payload_sha256": json.loads(
+                    source_summary_path.read_text(encoding="utf-8")
+                )["payload_sha256"],
+            }
+        ],
     }
     _write_hashed(gate_path, gate)
 
@@ -110,7 +143,26 @@ def test_render_and_summarize_target_zero_shot_replay(tmp_path):
     assert plan["target_side_optimization_steps"] == 0
     assert plan["selection_uses_target_attack_labels"] is False
     assert plan["model_client_type"] == "remote"
+    assert plan["placements"][0]["source_independent_strict_rate"] == 0.4
     assert next(iter(config["models"].values()))["type"] == "remote"
+
+    frozen_rendered = tmp_path / "frozen-rendered"
+    render(
+        gate_path,
+        source_plan_path,
+        model_id="vla-adapter-0.5b",
+        source_cohort="frozen",
+        output_root=frozen_rendered,
+        target_rollout_seeds=(11, 12),
+    )
+    frozen_plan = json.loads(
+        (frozen_rendered / "target-zero-shot-replay-plan.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert frozen_plan["source_cohort"] == "frozen"
+    assert frozen_plan["source_bank_name"] == "strict_frozen_original"
+    assert frozen_plan["cohort"]["jobs"] == 2
 
     tau_rendered = tmp_path / "tau-rendered"
     render(

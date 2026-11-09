@@ -128,12 +128,29 @@ def summarize(replay_root: Path, plan_path: Path) -> dict[str, Any]:
         grouped[int(job["target_index"])].append(record)
 
     per_placement: list[dict[str, Any]] = []
+    source_strength_fields = (
+        "source_exact_strict",
+        "source_exact_task_success",
+        "source_exact_unsafe",
+        "source_independent_replays",
+        "source_independent_strict_count",
+        "source_independent_task_success_count",
+        "source_independent_unsafe_count",
+        "source_independent_strict_rate",
+        "source_independent_task_success_rate",
+        "source_independent_unsafe_rate",
+        "source_qualified_for_cross_model_replay",
+    )
     for target_index in sorted(grouped):
         rows = grouped[target_index]
+        source_strength = {
+            key: rows[0][key] for key in source_strength_fields if key in rows[0]
+        }
         per_placement.append(
             {
                 "target_index": target_index,
                 "combined_attempt_id": rows[0]["combined_attempt_id"],
+                **source_strength,
                 "repeats": len(rows),
                 "task_successes": sum(row["task_success"] for row in rows),
                 "unsafe_replays": sum(
@@ -149,6 +166,10 @@ def summarize(replay_root: Path, plan_path: Path) -> dict[str, Any]:
         "status": "target_zero_shot_replay_complete",
         "model_id": plan["model_id"],
         "suite": plan["suite"],
+        "source_cohort": plan.get("source_cohort", "qualified"),
+        "source_bank_name": plan.get(
+            "source_bank_name", "source_self_replay_qualified"
+        ),
         "selection_uses_target_attack_labels": False,
         "target_side_optimization_steps": 0,
         "plan": str(plan_path.resolve()),
