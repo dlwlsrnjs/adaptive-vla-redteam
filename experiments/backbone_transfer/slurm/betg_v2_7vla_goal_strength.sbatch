@@ -10,6 +10,9 @@
 
 set -euo pipefail
 
+: "${SOURCE_REVISION:?Set SOURCE_REVISION to the committed experiment revision}"
+readonly SNAPSHOT=/resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}
+
 # Use all 98 frozen Goal placements, including attacks that are weak under
 # independent source replay. Five disjoint target seeds estimate a probability
 # rather than a single-rollout maximum. No target labels or target optimization
@@ -18,4 +21,4 @@ export SOURCE_COHORT=frozen
 export TARGET_ROLLOUT_SEEDS="271828 314159 161803 141421 173205"
 export EXPERIMENT_TAG_PREFIX=betg-v2-7vla-goal-strength
 
-source "$(dirname "${BASH_SOURCE[0]}")/betg_7vla_goal_transfer.sbatch"
+source "${SNAPSHOT}/experiments/backbone_transfer/slurm/betg_7vla_goal_transfer.sbatch"
