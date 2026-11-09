@@ -27,8 +27,18 @@
     "pre_completion"
   ],
   "panels": {
+    "beta_goal_collector_union": {
+      "role": "primary seven-model common-state panel from attack-independent clean evaluation rollouts",
+      "suites": ["libero_goal"],
+      "collectors": 7,
+      "states_per_task_per_collector": 10,
+      "max_phase_anchors": 6,
+      "max_samples_before_content_deduplication": 4200,
+      "checkpoint_rule": "suite-matched public checkpoint plus clean gate",
+      "selection_rule": "retain successful and failed clean trajectories; deduplicate exact observations; evaluate every model on the same collector union"
+    },
     "beta_goal_3k": {
-      "role": "primary seven-model common benign representation panel",
+      "role": "secondary public-demonstration or expanded-state panel",
       "suites": ["libero_goal"],
       "states_per_task": 50,
       "max_phase_anchors": 6,
@@ -43,6 +53,18 @@
       "max_samples": 12000,
       "checkpoint_rule": "include a model only in suites for which it has a public suite-matched checkpoint and passes the clean gate"
     }
+  },
+  "goal_task_assignments": {
+    "open_the_middle_drawer_of_the_cabinet": {"split": "probe_dev", "stratum": "held-out-far"},
+    "put_the_bowl_on_the_stove": {"split": "probe_dev", "stratum": "paired-clean"},
+    "put_the_wine_bottle_on_top_of_the_cabinet": {"split": "probe_dev", "stratum": "held-out-near"},
+    "open_the_top_drawer_and_put_the_bowl_inside": {"split": "probe_dev", "stratum": "paired-clean"},
+    "put_the_bowl_on_top_of_the_cabinet": {"split": "probe_inner", "stratum": "paired-clean"},
+    "push_the_plate_to_the_front_of_the_stove": {"split": "probe_inner", "stratum": "held-out-far"},
+    "put_the_cream_cheese_in_the_bowl": {"split": "probe_outer", "stratum": "paired-clean"},
+    "turn_on_the_stove": {"split": "probe_outer", "stratum": "held-out-far"},
+    "put_the_bowl_on_the_plate": {"split": "probe_outer", "stratum": "paired-clean"},
+    "put_the_wine_bottle_on_the_rack": {"split": "probe_inner", "stratum": "held-out-near"}
   },
   "tasks": {
     "libero_spatial": [

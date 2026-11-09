@@ -102,9 +102,14 @@ taxonomy, validation gates, and minimum scale are specified in
 `BENIGN_PROBE_DATASET.md`. The current ten-rollout signature pilot is an
 integration check, not the final benign dataset.
 
-The seven-model primary benign panel is BETA-Goal-3K: all ten official
-LIBERO-Goal tasks, all 50 official initial states per task, and up to six
-phase anchors, yielding at most 3,000 attack-independent matched observations.
+The seven-model primary benign panel is BETA-Goal-Collector-Union. Each policy
+collects clean trajectories on all ten official Goal tasks and the same ten
+evaluation initial states. Six cumulative path-fraction frames are retained
+from successful and failed trajectories, exact duplicate observations are
+removed, and every model is evaluated on the identical merged union. This
+yields at most 4,200 attack-independent rows before deduplication and supports
+leave-one-collector-out analysis. BETA-Goal-3K remains a secondary expanded-
+state panel rather than the sole primary result.
 The four-suite BETA-40-12K panel is external validation only for models with a
 public suite-matched checkpoint and a passing clean gate. The frozen catalog
 is `configs/beta_benign_task_panel_v1.json`.

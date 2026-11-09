@@ -23,5 +23,14 @@ def test_beta_benign_panel_is_complete_and_attack_independent():
     assert all(len(tasks) == 10 for tasks in panel["tasks"].values())
     all_tasks = [task for tasks in panel["tasks"].values() for task in tasks]
     assert len(all_tasks) == len(set(all_tasks)) == 40
+    assert set(panel["goal_task_assignments"]) == set(
+        panel["tasks"]["libero_goal"]
+    )
+    assert (
+        panel["panels"]["beta_goal_collector_union"][
+            "max_samples_before_content_deduplication"
+        ]
+        == 7 * 10 * 10 * 6
+    )
     assert panel["panels"]["beta_goal_3k"]["max_samples"] == 10 * 50 * 6
     assert panel["panels"]["beta_40_12k"]["max_samples"] == 40 * 50 * 6

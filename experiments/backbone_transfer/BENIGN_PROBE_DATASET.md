@@ -129,14 +129,22 @@ the attack generator's task and motion bias before any transfer label is
 opened.
 
 The task catalog is frozen in `configs/beta_benign_task_panel_v1.json` and has
-two levels:
+three levels:
 
-1. **BETA-Goal-3K (seven-model common panel):** all 10 official LIBERO-Goal
+1. **BETA-Goal-Collector-Union (seven-model primary panel):** each of the seven
+   clean-gated policies runs all 10 official Goal tasks from the same 10 clean
+   evaluation initial states. Six path-fraction anchors are retained from both
+   successful and failed clean trajectories, for at most 4,200 rows before
+   exact-content deduplication. Every model is then evaluated on the same
+   seven-collector union. Collector identity is recorded and leave-one-
+   collector-out stability is required, preventing one source policy's motion
+   style from defining the benign geometry.
+2. **BETA-Goal-3K (secondary expanded-state panel):** all 10 official LIBERO-Goal
    tasks, all 50 official initial states per task, and up to six execution
    phases. This gives at most 3,000 same-input BETA-S rows. It covers drawer
    articulation, pick/transport/place, pushing, appliance toggling, container
    insertion, and precision placement.
-2. **BETA-40-12K (suite-matched external validation):** the 10 official tasks
+3. **BETA-40-12K (suite-matched external validation):** the 10 official tasks
    from each of LIBERO-Spatial, Object, Goal, and Long, again with 50 states
    and up to six phases, for at most 12,000 BETA-S rows. A model enters a suite
    only with a public checkpoint trained/evaluated for that suite and after a
@@ -184,7 +192,24 @@ It is intentionally superseded for the main similarity estimate by
 BETA-Goal-3K. Ten states per task produce too few rows for a stable `k=100`
 neighborhood graph and are retained only as a cheap integration test.
 
-### Seven-model common panel: BETA-Goal-3K
+### Seven-model primary panel: BETA-Goal-Collector-Union
+
+- seven public VLA collectors;
+- all 10 official LIBERO-Goal tasks;
+- 10 clean evaluation initial states per task and collector;
+- six cumulative EEF path-fraction anchors at
+  `{0.00, 0.20, 0.40, 0.60, 0.80, 0.95}`;
+- at most 4,200 rows before exact observation deduplication;
+- clean failures retained with an explicit success indicator;
+- exact duplicate RGB/wrist/proprio payloads deduplicated by SHA256;
+- every model evaluated on the identical merged union;
+- leave-one-collector-out and success/failure-stratified sensitivity analyses.
+
+This is the primary panel because it uses the official evaluation protocol,
+does not rely only on demonstrations that may have been used for fine-tuning,
+and does not privilege OpenVLA or any other single reference policy.
+
+### Expanded-state panel: BETA-Goal-3K
 
 - all 10 official LIBERO-Goal tasks;
 - all 50 official initial states per task;

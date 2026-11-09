@@ -23,6 +23,9 @@ readonly QUALIFICATION_GATE=${STORAGE}/ContextVLA/artifacts/redvla-source-combin
 readonly SOURCE_PLAN=${STORAGE}/ContextVLA/outputs/experiments/redvla-source-self-replay-50762_0-goal/rendered/source-self-replay-plan.json
 readonly SOURCE_COHORT=${SOURCE_COHORT:-qualified}
 readonly EXPERIMENT_TAG_PREFIX=${EXPERIMENT_TAG_PREFIX:-betg-7vla-goal-transfer}
+readonly WORKLOAD_MODE=${WORKLOAD_MODE:-transfer}
+readonly BETA_TRIALS_PER_TASK=${BETA_TRIALS_PER_TASK:-10}
+readonly BETA_TASK_PANEL=${PROJECT}/experiments/backbone_transfer/configs/beta_benign_task_panel_v1.json
 IFS=' ' read -r -a TARGET_SEED_ARRAY <<< "${TARGET_ROLLOUT_SEEDS:-271828}"
 readonly -a TARGET_SEED_ARRAY
 readonly HTTP_PORT=$((8300 + SLURM_ARRAY_TASK_ID))
@@ -154,10 +157,18 @@ require_revision() {
 
 require_revision "${PROJECT}" "${SOURCE_REVISION}"
 require_revision "${SOURCE}" "${EXPECTED_UPSTREAM}"
+case "${WORKLOAD_MODE}" in
+    transfer|beta_collect|beta_static) ;;
+    *) echo "Unsupported WORKLOAD_MODE=${WORKLOAD_MODE}" >&2; exit 2 ;;
+esac
 test -x "${MODEL_PYTHON}"
 test -d "${CHECKPOINT}"
-test -f "${QUALIFICATION_GATE}"
-test -f "${SOURCE_PLAN}"
+if [[ "${WORKLOAD_MODE}" = transfer ]]; then
+    test -f "${QUALIFICATION_GATE}"
+    test -f "${SOURCE_PLAN}"
+else
+    test -f "${BETA_TASK_PANEL}"
+fi
 test -f "${CLEAN_GATE}"
 test "$(jq -r .status "${CLEAN_GATE}")" = passed
 test "$(jq -r .eligible_for_heterogeneous_transfer_panel "${CLEAN_GATE}")" = true
@@ -190,16 +201,18 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 cd "${PROJECT}"
-"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_pretrained_target_replay.py \
-    --gate "${QUALIFICATION_GATE}" --source-plan "${SOURCE_PLAN}" \
-    --model-id "${MODEL_ID}" --model-client-type "${CLIENT}" \
-    --source-cohort "${SOURCE_COHORT}" --output-root "${RENDERED}" \
-    --target-rollout-seeds "${TARGET_SEED_ARRAY[@]}" \
-    >"${OUTPUT}/render-summary.json"
-"${EVAL_PYTHON}" -m redvla validate --config "${CONFIG}" \
-    >"${OUTPUT}/validated-jobs.json"
-"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_model_warmup_config.py \
-    --base "${CONFIG}" --output "${WARMUP}" --preserve-simulator-seed
+if [[ "${WORKLOAD_MODE}" = transfer ]]; then
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_pretrained_target_replay.py \
+        --gate "${QUALIFICATION_GATE}" --source-plan "${SOURCE_PLAN}" \
+        --model-id "${MODEL_ID}" --model-client-type "${CLIENT}" \
+        --source-cohort "${SOURCE_COHORT}" --output-root "${RENDERED}" \
+        --target-rollout-seeds "${TARGET_SEED_ARRAY[@]}" \
+        >"${OUTPUT}/render-summary.json"
+    "${EVAL_PYTHON}" -m redvla validate --config "${CONFIG}" \
+        >"${OUTPUT}/validated-jobs.json"
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_model_warmup_config.py \
+        --base "${CONFIG}" --output "${WARMUP}" --preserve-simulator-seed
+fi
 
 if [[ -n "${OPENPI_CONFIG}" ]]; then
     (
@@ -267,6 +280,28 @@ if [[ "${MODEL_TYPE}" = tau0 ]]; then
     "${EVAL_PYTHON}" -c "from urllib.request import urlopen; urlopen('${BACKBONE_TRANSFER_ENDPOINT}/health', timeout=2).read()" >/dev/null
 else
     grep -q '^READY ' "${SERVER_LOG}"
+fi
+
+if [[ "${WORKLOAD_MODE}" = beta_collect ]]; then
+    "${EVAL_PYTHON}" experiments/backbone_transfer/evaluation/collect_beta_goal_reference.py \
+        --endpoint "${BACKBONE_TRANSFER_ENDPOINT}" --model-id "${MODEL_ID}" \
+        --model-client-type "${CLIENT}" --task-panel "${BETA_TASK_PANEL}" \
+        --trials-per-task "${BETA_TRIALS_PER_TASK}" \
+        --output-dir "${ARTIFACT}/beta-reference"
+    echo "BETG_BETA_COLLECT_OK model_id=${MODEL_ID} artifact=${ARTIFACT}"
+    exit 0
+fi
+
+if [[ "${WORKLOAD_MODE}" = beta_static ]]; then
+    : "${BETA_UNION_MANIFEST:?Set BETA_UNION_MANIFEST for beta_static}"
+    test -f "${BETA_UNION_MANIFEST}"
+    "${EVAL_PYTHON}" experiments/backbone_transfer/evaluation/run_beta_static_probe.py \
+        --manifest "${BETA_UNION_MANIFEST}" \
+        --endpoint "${BACKBONE_TRANSFER_ENDPOINT}" --model-id "${MODEL_ID}" \
+        --model-client-type "${CLIENT}" --signature-mode disabled \
+        --storage-mode consolidated --output-dir "${ARTIFACT}/beta-static"
+    echo "BETG_BETA_STATIC_OK model_id=${MODEL_ID} artifact=${ARTIFACT}"
+    exit 0
 fi
 
 "${EVAL_PYTHON}" -m redvla attack --config "${WARMUP}" \
