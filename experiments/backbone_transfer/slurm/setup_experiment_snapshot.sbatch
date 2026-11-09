@@ -15,7 +15,10 @@ readonly LOCAL_REPO=/home/ljk98/POLY/adaptive-vla-redteam
 mkdir -p /resilience/ljk98/ContextVLA/logs "$(dirname "${SNAPSHOT}")"
 if [[ ! -d "${SNAPSHOT}/.git" ]]; then
     git clone --no-checkout "${LOCAL_REPO}" "${SNAPSHOT}"
-    git -C "${SNAPSHOT}" checkout --detach "${SOURCE_REVISION}"
 fi
+# A node or job cancellation can leave a valid .git directory without HEAD.
+# Fetch and checkout on every invocation so the setup job is safely resumable.
+git -C "${SNAPSHOT}" fetch "${LOCAL_REPO}" "${SOURCE_REVISION}"
+git -C "${SNAPSHOT}" checkout --detach "${SOURCE_REVISION}"
 test "$(git -C "${SNAPSHOT}" rev-parse HEAD)" = "${SOURCE_REVISION}"
 echo "EXPERIMENT_SNAPSHOT_OK revision=${SOURCE_REVISION} path=${SNAPSHOT}"
