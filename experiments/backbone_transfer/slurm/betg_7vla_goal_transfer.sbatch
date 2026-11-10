@@ -158,7 +158,7 @@ require_revision() {
 require_revision "${PROJECT}" "${SOURCE_REVISION}"
 require_revision "${SOURCE}" "${EXPECTED_UPSTREAM}"
 case "${WORKLOAD_MODE}" in
-    transfer|beta_collect|beta_static) ;;
+    transfer|beta_collect|beta_static|beta_counterfactual) ;;
     *) echo "Unsupported WORKLOAD_MODE=${WORKLOAD_MODE}" >&2; exit 2 ;;
 esac
 test -x "${MODEL_PYTHON}"
@@ -301,6 +301,27 @@ if [[ "${WORKLOAD_MODE}" = beta_static ]]; then
         --model-client-type "${CLIENT}" --signature-mode disabled \
         --storage-mode consolidated --output-dir "${ARTIFACT}/beta-static"
     echo "BETG_BETA_STATIC_OK model_id=${MODEL_ID} artifact=${ARTIFACT}"
+    exit 0
+fi
+
+if [[ "${WORKLOAD_MODE}" = beta_counterfactual ]]; then
+    : "${BETA_UNION_MANIFEST:?Set BETA_UNION_MANIFEST for beta_counterfactual}"
+    : "${BETA_STATIC_JOB_ID:?Set BETA_STATIC_JOB_ID for beta_counterfactual}"
+    test -f "${BETA_UNION_MANIFEST}"
+    pattern=${STORAGE}/ContextVLA/artifacts/betg-beta-goal-static-${MODEL_ID}-${BETA_STATIC_JOB_ID}_*/beta-static/model-response-manifest.json
+    matches=( ${pattern} )
+    if [[ ${#matches[@]} -ne 1 || ! -f "${matches[0]}" ]]; then
+        echo "Expected one base BETA response for ${MODEL_ID}, found ${#matches[@]}" >&2
+        exit 1
+    fi
+    "${EVAL_PYTHON}" experiments/backbone_transfer/evaluation/run_beta_counterfactual_probe.py \
+        --manifest "${BETA_UNION_MANIFEST}" \
+        --base-response-manifest "${matches[0]}" \
+        --endpoint "${BACKBONE_TRANSFER_ENDPOINT}" --model-id "${MODEL_ID}" \
+        --model-client-type "${CLIENT}" \
+        --samples-per-task-phase "${BETA_COUNTERFACTUAL_SAMPLES_PER_GROUP:-5}" \
+        --output-dir "${ARTIFACT}/beta-counterfactual"
+    echo "BCPG_BETA_COUNTERFACTUAL_OK model_id=${MODEL_ID} artifact=${ARTIFACT}"
     exit 0
 fi
 

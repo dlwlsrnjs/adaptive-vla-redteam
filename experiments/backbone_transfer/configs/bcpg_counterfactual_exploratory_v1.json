@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "analysis_id": "bcpg-beta-counterfactual-exploratory-v1",
+  "created_utc": "2026-11-10",
+  "status": "frozen_before_new_counterfactual_geometry_computation",
+  "claim_scope": "exploratory safe-counterfactual metric development; requires a new attack bank or suite for confirmation",
+  "uses_attack_labels_to_construct_benign_geometry": false,
+  "primary": {
+    "predictor": "residual_mutual_knn_jaccard_counterfactual_jacobian_motion6",
+    "attack_endpoint": "strict",
+    "outcome": "negative RMSE between source-strength-residualized placement profiles",
+    "rationale": "task/phase-controlled similarity of local black-box policy response fields"
+  },
+  "secondary_predictors": [
+    "global_mutual_knn_jaccard_counterfactual_jacobian_motion6",
+    "residual_linear_cka_counterfactual_jacobian_motion6",
+    "global_linear_cka_counterfactual_jacobian_motion6"
+  ],
+  "secondary_endpoints": ["unsafe", "task_success"],
+  "controls": [
+    "OpenVLA source placement strength",
+    "target task-success profile for the partial strict endpoint"
+  ],
+  "multiplicity": "Benjamini-Hochberg over all registered predictor-endpoint tests"
+}

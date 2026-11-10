@@ -47,12 +47,19 @@ def analyze(
     registry_path: Path,
 ) -> dict[str, Any]:
     benign = json.loads(chunk_matrix_path.read_text(encoding="utf-8"))
-    if benign.get("status") != "complete_attack_label_free_beta_chunk_geometry":
-        raise ValueError("chunk geometry is incomplete")
+    accepted_statuses = {
+        "complete_attack_label_free_beta_chunk_geometry",
+        "complete_attack_label_free_beta_counterfactual_geometry",
+    }
+    if benign.get("status") not in accepted_statuses:
+        raise ValueError("benign geometry is incomplete or unsupported")
     if benign.get("uses_attack_labels") is not False:
         raise ValueError("benign chunk geometry must be attack-label-free")
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
-    if registry.get("status") != "frozen_before_new_chunk_geometry_computation":
+    if registry.get("status") not in {
+        "frozen_before_new_chunk_geometry_computation",
+        "frozen_before_new_counterfactual_geometry_computation",
+    }:
         raise ValueError("analysis registry is not frozen")
     primary = registry["primary"]
     predictors = [primary["predictor"], *registry["secondary_predictors"]]

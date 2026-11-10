@@ -1,0 +1,3279 @@
+{
+  "beta_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-union-52972/beta-s-union-manifest.json",
+  "beta_manifest_sha256": "6ad19f9a925e5c6476ee101570110ebe9aa28e8381f29191dd988a88d68c78f7",
+  "critical_phases_predeclared": [
+    "path_q040",
+    "path_q060",
+    "path_q080"
+  ],
+  "geometry_frozen_before_concordance": true,
+  "k": 100,
+  "models": [
+    "cronusvla-7b",
+    "pi0-libero",
+    "pi05-libero",
+    "tau0-vla-libero",
+    "univla-7b",
+    "vla-adapter-0.5b",
+    "vla-adapter-pro-0.5b"
+  ],
+  "pairs": [
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8166993832187556,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8356850323682886,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.7593580154205638,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.4781090168941975,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5239866532425687,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.500586962198382,
+      "global_linear_cka_chunk_motion6": 0.6503485797320567,
+      "global_linear_cka_chunk_raw7": 0.6875226023384514,
+      "global_linear_cka_chunk_summary": 0.5802919127430309,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.2733695864674502,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.3372578311349744,
+      "global_mutual_knn_jaccard_chunk_summary": 0.2898292133762372,
+      "left_model": "cronusvla-7b",
+      "phase_mean_linear_cka_chunk_motion6": 0.6609402217859037,
+      "phase_mean_linear_cka_chunk_raw7": 0.6733160254682232,
+      "phase_mean_linear_cka_chunk_summary": 0.6315030326899486,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5664273649080103,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5849120728996106,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.5503643319792763,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.2044446591277674,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8667319549028799,
+          "mutual_knn_jaccard": 0.5251471163246059,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.856661456959974,
+          "mutual_knn_jaccard": 0.40212929900515365,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.7867625831171021,
+          "mutual_knn_jaccard": 0.5375232405686122,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8066741095791907,
+          "mutual_knn_jaccard": 0.49467451110882676,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.4443665670285082,
+          "mutual_knn_jaccard": 0.4390900224408632,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.22340548842277955,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8070796864902345,
+          "mutual_knn_jaccard": 0.490585002906793,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8455758401043072,
+          "mutual_knn_jaccard": 0.4485981193067422,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8350199415389145,
+          "mutual_knn_jaccard": 0.5707853106407345,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8264593154616441,
+          "mutual_knn_jaccard": 0.5525765297802293,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.502355880791459,
+          "mutual_knn_jaccard": 0.44692747476316447,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.1969895300597341,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8147767569181538,
+          "mutual_knn_jaccard": 0.4477955428940527,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.7699900492735893,
+          "mutual_knn_jaccard": 0.4465750769391606,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.7431886037215935,
+          "mutual_knn_jaccard": 0.5294702431300624,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.764895393266509,
+          "mutual_knn_jaccard": 0.525715566525923,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.499177862900112,
+          "mutual_knn_jaccard": 0.35262956238645926,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.276827610616314,
+      "residual_linear_cka_chunk_raw7": 0.27811716235556877,
+      "residual_linear_cka_chunk_summary": 0.23624830107277148,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.03657434205532439,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.04307471193769568,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.04427475642388749,
+      "right_model": "pi0-libero",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8657257838380087,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8621531143898841,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.7868486244681573,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5206441402264915,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5495540159792923,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5327163202244,
+      "global_linear_cka_chunk_motion6": 0.8706206335524682,
+      "global_linear_cka_chunk_raw7": 0.8472593471237833,
+      "global_linear_cka_chunk_summary": 0.7458311478795048,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.3310049354789058,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.37916023281411004,
+      "global_mutual_knn_jaccard_chunk_summary": 0.32662451733894676,
+      "left_model": "cronusvla-7b",
+      "phase_mean_linear_cka_chunk_motion6": 0.7551685762165964,
+      "phase_mean_linear_cka_chunk_raw7": 0.744065224378879,
+      "phase_mean_linear_cka_chunk_summary": 0.6891120462830432,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.613449442045541,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6173259172106984,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.586133934672443,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.25223244031820347,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8943812938668253,
+          "mutual_knn_jaccard": 0.5866859145623962,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.889650563381047,
+          "mutual_knn_jaccard": 0.46176238410934,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8457789168553219,
+          "mutual_knn_jaccard": 0.5782950203912268,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8617478712776574,
+          "mutual_knn_jaccard": 0.5218750161789075,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7872203716005225,
+          "mutual_knn_jaccard": 0.5320783170313753,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.2683369334620299,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8445763690872409,
+          "mutual_knn_jaccard": 0.5430753798711889,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8610504192860305,
+          "mutual_knn_jaccard": 0.49084645073827216,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8651990480991149,
+          "mutual_knn_jaccard": 0.5768779154236165,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8602098757845071,
+          "mutual_knn_jaccard": 0.5809376817759885,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7650187005543514,
+          "mutual_knn_jaccard": 0.5122180754551241,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.2174753848156514,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8380353479058403,
+          "mutual_knn_jaccard": 0.5059245366875433,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.7777959636901554,
+          "mutual_knn_jaccard": 0.48715311809432527,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.7751310255077042,
+          "mutual_knn_jaccard": 0.5456403142849482,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8076188842066125,
+          "mutual_knn_jaccard": 0.5653555282939262,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7186156715722956,
+          "mutual_knn_jaccard": 0.4127301106739149,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.49664346122319364,
+      "residual_linear_cka_chunk_raw7": 0.4591671541119124,
+      "residual_linear_cka_chunk_summary": 0.37957490478410955,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.06338598548171172,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.06318291066741753,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.06577591186680609,
+      "right_model": "pi05-libero",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8945969063566847,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.885019161648044,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8153276919293518,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5901332489837557,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6076660780645623,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5813742708675786,
+      "global_linear_cka_chunk_motion6": 0.901313007209322,
+      "global_linear_cka_chunk_raw7": 0.8723224901196427,
+      "global_linear_cka_chunk_summary": 0.7790589193475835,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.3985369864785092,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.42978591824117446,
+      "global_mutual_knn_jaccard_chunk_summary": 0.38298489732371094,
+      "left_model": "cronusvla-7b",
+      "phase_mean_linear_cka_chunk_motion6": 0.8177386514491153,
+      "phase_mean_linear_cka_chunk_raw7": 0.7931134496984916,
+      "phase_mean_linear_cka_chunk_summary": 0.7296216505136547,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6680628691824125,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6640468243691624,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6302846178658374,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.4447954646931341,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9510037465789801,
+          "mutual_knn_jaccard": 0.6421239917379291,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9102412800995631,
+          "mutual_knn_jaccard": 0.542334157084754,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8856719548597879,
+          "mutual_knn_jaccard": 0.6465170652630793,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8878774841107029,
+          "mutual_knn_jaccard": 0.5815485246034343,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8268419783525232,
+          "mutual_knn_jaccard": 0.595853476405278,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.38837266034396545,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9086804788815309,
+          "mutual_knn_jaccard": 0.5923197663369572,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8831843033617428,
+          "mutual_knn_jaccard": 0.5520368494373424,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8870457983525506,
+          "mutual_knn_jaccard": 0.6349549639629601,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8848273832298384,
+          "mutual_knn_jaccard": 0.6360064207933842,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8065700740213215,
+          "mutual_knn_jaccard": 0.5689629456843303,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.2931863638868645,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8778389024054934,
+          "mutual_knn_jaccard": 0.5679673722239379,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8141416351710625,
+          "mutual_knn_jaccard": 0.5460506739030218,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8026472203834908,
+          "mutual_knn_jaccard": 0.5878596041661825,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8291942202335022,
+          "mutual_knn_jaccard": 0.6102125345335316,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7607215610015142,
+          "mutual_knn_jaccard": 0.46961752236835036,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.5473531126718882,
+      "residual_linear_cka_chunk_raw7": 0.5022316388899288,
+      "residual_linear_cka_chunk_summary": 0.4346471468366022,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.07933866105484011,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.07980915987835809,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.08304000577158778,
+      "right_model": "tau0-vla-libero",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8899367197837047,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8552067509560252,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.7901236441077906,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.569190971546539,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5783237708332863,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5500961718766554,
+      "global_linear_cka_chunk_motion6": 0.8814523071047211,
+      "global_linear_cka_chunk_raw7": 0.8174696811632195,
+      "global_linear_cka_chunk_summary": 0.7233716932603722,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.369862666584165,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.40456395036893483,
+      "global_mutual_knn_jaccard_chunk_summary": 0.35218127052877674,
+      "left_model": "cronusvla-7b",
+      "phase_mean_linear_cka_chunk_motion6": 0.8293303963678912,
+      "phase_mean_linear_cka_chunk_raw7": 0.7827368919139231,
+      "phase_mean_linear_cka_chunk_summary": 0.7250121859619263,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6458590196773277,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6353881612913601,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.60501373754545,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.5917572117438569,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.917308548639298,
+          "mutual_knn_jaccard": 0.6166327641834245,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9076296742051023,
+          "mutual_knn_jaccard": 0.5034908295226138,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.865506905770752,
+          "mutual_knn_jaccard": 0.6187296929974374,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8966735793752598,
+          "mutual_knn_jaccard": 0.5853523921195657,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7971064584730788,
+          "mutual_knn_jaccard": 0.550948439240925,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.5626036149984063,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8326268372864672,
+          "mutual_knn_jaccard": 0.55096254489301,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8434729103388624,
+          "mutual_knn_jaccard": 0.5276698036120557,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8549590595132851,
+          "mutual_knn_jaccard": 0.5880081856121443,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.867188283015928,
+          "mutual_knn_jaccard": 0.6192933232756588,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7355706463305897,
+          "mutual_knn_jaccard": 0.5263951103552921,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.4365796399546098,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8374227979907533,
+          "mutual_knn_jaccard": 0.5080879590583355,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.7906350644212456,
+          "mutual_knn_jaccard": 0.5150126154139106,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.7665306550339949,
+          "mutual_knn_jaccard": 0.5515535341037141,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8132052128681311,
+          "mutual_knn_jaccard": 0.5837223661123411,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7056997455028227,
+          "mutual_knn_jaccard": 0.4717059505843978,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.5209892169875268,
+      "residual_linear_cka_chunk_raw7": 0.43501165243018736,
+      "residual_linear_cka_chunk_summary": 0.34982578390841323,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.07228207549182322,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.0677372133692841,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.06562477116288574,
+      "right_model": "univla-7b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.852293814342322,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8718949583624411,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.863327821538073,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5072624792000328,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.553382217690052,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5552757107332761,
+      "global_linear_cka_chunk_motion6": 0.8375658225957324,
+      "global_linear_cka_chunk_raw7": 0.856361256386822,
+      "global_linear_cka_chunk_summary": 0.8449519914423282,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.32278660362820766,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.38562880444565806,
+      "global_mutual_knn_jaccard_chunk_summary": 0.37511481693714294,
+      "left_model": "cronusvla-7b",
+      "phase_mean_linear_cka_chunk_motion6": 0.7614908108747857,
+      "phase_mean_linear_cka_chunk_raw7": 0.7681357674069687,
+      "phase_mean_linear_cka_chunk_summary": 0.764053105275098,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6018726700547951,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6240163441750897,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6243157540175458,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.3370833939395118,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8874573662764113,
+          "mutual_knn_jaccard": 0.563671678456028,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.86823805541782,
+          "mutual_knn_jaccard": 0.44206314316352435,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8305452949647937,
+          "mutual_knn_jaccard": 0.583315457114305,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8580980926443521,
+          "mutual_knn_jaccard": 0.4964088373222689,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.787522662005825,
+          "mutual_knn_jaccard": 0.525776904272644,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.33708339393951203,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8456236614758695,
+          "mutual_knn_jaccard": 0.5318516007225392,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8678003909463913,
+          "mutual_knn_jaccard": 0.4811088401158955,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8643071768416648,
+          "mutual_knn_jaccard": 0.6007171107975793,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8835773072992673,
+          "mutual_knn_jaccard": 0.5783207021566812,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8104226739391065,
+          "mutual_knn_jaccard": 0.5520998112578427,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.270123774093358,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8988175195296542,
+          "mutual_knn_jaccard": 0.5311048415030666,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8627308148863108,
+          "mutual_knn_jaccard": 0.4815003721335964,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8497514141563833,
+          "mutual_knn_jaccard": 0.5920446496498326,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8775012355715246,
+          "mutual_knn_jaccard": 0.592282110416399,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8253938734133568,
+          "mutual_knn_jaccard": 0.54896255040238,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.4871009677550297,
+      "residual_linear_cka_chunk_raw7": 0.4836283428526661,
+      "residual_linear_cka_chunk_summary": 0.47458478925637576,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.06022551956072378,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.06870159104127525,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.08387909012382772,
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8711019893139156,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8630740640478735,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.7864136276078301,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5237231447909586,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5513556581735067,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5322267178306203,
+      "global_linear_cka_chunk_motion6": 0.8724472838704154,
+      "global_linear_cka_chunk_raw7": 0.8456583554618574,
+      "global_linear_cka_chunk_summary": 0.7439488146132541,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.34432077009352613,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.38605676777433323,
+      "global_mutual_knn_jaccard_chunk_summary": 0.32674889400839247,
+      "left_model": "cronusvla-7b",
+      "phase_mean_linear_cka_chunk_motion6": 0.7730318509674192,
+      "phase_mean_linear_cka_chunk_raw7": 0.7558623325686723,
+      "phase_mean_linear_cka_chunk_summary": 0.6954529429427354,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6202721806188827,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6242874281233626,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.5902304864984145,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.2948171251105625,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9211057701433306,
+          "mutual_knn_jaccard": 0.6104710499699674,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8943879312957224,
+          "mutual_knn_jaccard": 0.4861087740369955,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8465668082321554,
+          "mutual_knn_jaccard": 0.5840754936147949,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8723512284138689,
+          "mutual_knn_jaccard": 0.5009851667210853,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8089622426088755,
+          "mutual_knn_jaccard": 0.5399925993704526,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.29393298508645993,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8678899907751669,
+          "mutual_knn_jaccard": 0.5522746312877235,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8684854774363987,
+          "mutual_knn_jaccard": 0.5038352615479992,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8621155090500269,
+          "mutual_knn_jaccard": 0.5793352065070345,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.858621205657195,
+          "mutual_knn_jaccard": 0.5708965064654863,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7841288274067861,
+          "mutual_knn_jaccard": 0.5393829629319319,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.23751817043645454,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8490544770399551,
+          "mutual_knn_jaccard": 0.5130998015484703,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.7874895740593686,
+          "mutual_knn_jaccard": 0.4916434043274483,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.7730795360664792,
+          "mutual_knn_jaccard": 0.5510377444056613,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.7986717726976426,
+          "mutual_knn_jaccard": 0.553999004758751,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7269041273565123,
+          "mutual_knn_jaccard": 0.4316029639501559,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.5093047990001038,
+      "residual_linear_cka_chunk_raw7": 0.467618111981864,
+      "residual_linear_cka_chunk_summary": 0.39233178987544737,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.06571162113974756,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.06418672704503402,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.06673648147692081,
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8518822654463306,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8892691757509108,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8561110305100712,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5049492010049675,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5830977751321188,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5801984513358913,
+      "global_linear_cka_chunk_motion6": 0.6955262490996494,
+      "global_linear_cka_chunk_raw7": 0.761794066169226,
+      "global_linear_cka_chunk_summary": 0.7170888784080198,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.3128897518888594,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.41774852113407224,
+      "global_mutual_knn_jaccard_chunk_summary": 0.35929599625684033,
+      "left_model": "pi0-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.7817059276836816,
+      "phase_mean_linear_cka_chunk_raw7": 0.8205391593931367,
+      "phase_mean_linear_cka_chunk_summary": 0.807077412080495,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.596205812884077,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6443549865505728,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.612660578823309,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7288281302907889,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9092690638635217,
+          "mutual_knn_jaccard": 0.5648466759437148,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8943597899988283,
+          "mutual_knn_jaccard": 0.4232642222645466,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8332755267480219,
+          "mutual_knn_jaccard": 0.5599216439113184,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8280114795921419,
+          "mutual_knn_jaccard": 0.5316617368390374,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.49649157560878715,
+          "mutual_knn_jaccard": 0.49754059834584463,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7737864207253098,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9192853872365171,
+          "mutual_knn_jaccard": 0.5821365684379614,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9143722050840508,
+          "mutual_knn_jaccard": 0.5164555256513004,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.887897117420806,
+          "mutual_knn_jaccard": 0.6191387509203984,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8655382047478755,
+          "mutual_knn_jaccard": 0.6136990488246576,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.562355621144262,
+          "mutual_knn_jaccard": 0.534700025469119,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7720006369448824,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.902500912515301,
+          "mutual_knn_jaccard": 0.5164488527591614,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8602462703882248,
+          "mutual_knn_jaccard": 0.5158444682907585,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8459000683814155,
+          "mutual_knn_jaccard": 0.6194569146198691,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8621867527605733,
+          "mutual_knn_jaccard": 0.6052939710970464,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.5996298314925732,
+          "mutual_knn_jaccard": 0.4189192661730187,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.3822803038726241,
+      "residual_linear_cka_chunk_raw7": 0.42799048788545335,
+      "residual_linear_cka_chunk_summary": 0.40948270802582376,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.06614108664459428,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.0920744466569088,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.09441521131470834,
+      "right_model": "pi05-libero",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8437034948177629,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8857610626225689,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8405560446000996,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5241612563316972,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5998801523475733,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5940333061237678,
+      "global_linear_cka_chunk_motion6": 0.6827241894363988,
+      "global_linear_cka_chunk_raw7": 0.753660556668073,
+      "global_linear_cka_chunk_summary": 0.6958605324424776,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.31772692252363566,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.416715951257416,
+      "global_mutual_knn_jaccard_chunk_summary": 0.361570864519539,
+      "left_model": "pi0-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.7591681235923402,
+      "phase_mean_linear_cka_chunk_raw7": 0.8062038081756159,
+      "phase_mean_linear_cka_chunk_summary": 0.7920219897811216,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6003250695847243,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6459103411851647,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6146217462653055,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.6508882242231278,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8957272565331651,
+          "mutual_knn_jaccard": 0.5459194682971316,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8863076047962336,
+          "mutual_knn_jaccard": 0.42517273685998436,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8205818947873009,
+          "mutual_knn_jaccard": 0.5890597636449414,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8242209848697541,
+          "mutual_knn_jaccard": 0.5582512684901659,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.47728277634446,
+          "mutual_knn_jaccard": 0.4835471802161226,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7315067407902819,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8981426536650673,
+          "mutual_knn_jaccard": 0.5542702425163418,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.904626184083509,
+          "mutual_knn_jaccard": 0.516331023332015,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8841526971337337,
+          "mutual_knn_jaccard": 0.653365241590253,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8685043066504643,
+          "mutual_knn_jaccard": 0.6299441921204519,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.5502902667306399,
+          "mutual_knn_jaccard": 0.521551347551926,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7503876113087616,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8935553338239599,
+          "mutual_knn_jaccard": 0.5002853749058375,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8420004389609851,
+          "mutual_knn_jaccard": 0.5249524728415281,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8339683366096681,
+          "mutual_knn_jaccard": 0.6502176677121124,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8456993582296457,
+          "mutual_knn_jaccard": 0.6069297778176628,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.5865208597537092,
+          "mutual_knn_jaccard": 0.4053451843146926,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.34087374767052253,
+      "residual_linear_cka_chunk_raw7": 0.394507289090532,
+      "residual_linear_cka_chunk_summary": 0.3625334560192183,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.05134254354409453,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.07682080796090841,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.07809198386306263,
+      "right_model": "tau0-vla-libero",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8116110155810915,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8406235719689615,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.7896928757047208,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.4753363534572675,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5414007406804312,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.524232769160719,
+      "global_linear_cka_chunk_motion6": 0.6544765444152065,
+      "global_linear_cka_chunk_raw7": 0.7072186538719075,
+      "global_linear_cka_chunk_summary": 0.6313400747151601,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.27797162111148543,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.3711452205668825,
+      "global_mutual_knn_jaccard_chunk_summary": 0.3064976677660547,
+      "left_model": "pi0-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.6729466300850399,
+      "phase_mean_linear_cka_chunk_raw7": 0.7016092462964226,
+      "phase_mean_linear_cka_chunk_summary": 0.6654411386031579,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5648155402483165,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6034826778613432,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.566835927933263,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.29333833571033285,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8827194215523498,
+          "mutual_knn_jaccard": 0.5231793648268226,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8631773753869014,
+          "mutual_knn_jaccard": 0.3970001415174899,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.7720186464554915,
+          "mutual_knn_jaccard": 0.531137882441609,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.7996370249008813,
+          "mutual_knn_jaccard": 0.49787103641270375,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.42678897650428216,
+          "mutual_knn_jaccard": 0.43970481629127334,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.3232569924056106,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8882905732664663,
+          "mutual_knn_jaccard": 0.5346510822441409,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8688270052050454,
+          "mutual_knn_jaccard": 0.462304058432487,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8275942326749455,
+          "mutual_knn_jaccard": 0.5858842896468504,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8254494780268938,
+          "mutual_knn_jaccard": 0.5760138739619562,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.476237196199574,
+          "mutual_knn_jaccard": 0.4620427628826253,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.2547775342024933,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8860045219227075,
+          "mutual_knn_jaccard": 0.47249983334708523,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.7934371807504598,
+          "mutual_knn_jaccard": 0.4492688473992106,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.7649640772074384,
+          "mutual_knn_jaccard": 0.5744343229384195,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8106773691562645,
+          "mutual_knn_jaccard": 0.5489951371445271,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.4827861483795838,
+          "mutual_knn_jaccard": 0.355817426770336,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.2497722293811814,
+      "residual_linear_cka_chunk_raw7": 0.2646958801633045,
+      "residual_linear_cka_chunk_summary": 0.22161067140844617,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.03697188249747466,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.05421366289414506,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.04906573347973154,
+      "right_model": "univla-7b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8211773398594183,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8695215233807322,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.7936714793714481,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.46587620851674316,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5374131961679011,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5082099240774786,
+      "global_linear_cka_chunk_motion6": 0.6687085344011037,
+      "global_linear_cka_chunk_raw7": 0.7449643074055441,
+      "global_linear_cka_chunk_summary": 0.6340895022946105,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.2778596508775406,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.367754313649527,
+      "global_mutual_knn_jaccard_chunk_summary": 0.3146481335412559,
+      "left_model": "pi0-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.7490079033293792,
+      "phase_mean_linear_cka_chunk_raw7": 0.7967972550318633,
+      "phase_mean_linear_cka_chunk_summary": 0.757350958764845,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5606944573191038,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6023687513999157,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.5583595959106594,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.6848392541089121,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8854320669819733,
+          "mutual_knn_jaccard": 0.5132526594980263,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8665112559089868,
+          "mutual_knn_jaccard": 0.3765383594545935,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.7972905612364825,
+          "mutual_knn_jaccard": 0.5323028687838735,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.7997302024327856,
+          "mutual_knn_jaccard": 0.4887873973117624,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.4602440793071347,
+          "mutual_knn_jaccard": 0.45328545886636673,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7461534936480243,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8845263698426413,
+          "mutual_knn_jaccard": 0.5176781505524514,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8962697554430936,
+          "mutual_knn_jaccard": 0.45699867637526026,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8613194769256959,
+          "mutual_knn_jaccard": 0.5886470595556109,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8509753377734071,
+          "mutual_knn_jaccard": 0.5665938525728318,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.5415390965583167,
+          "mutual_knn_jaccard": 0.4842947693433396,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7614592104067759,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8716636949696508,
+          "mutual_knn_jaccard": 0.45472216682640854,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8180578131139198,
+          "mutual_knn_jaccard": 0.41601036812753617,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.7792533361813703,
+          "mutual_knn_jaccard": 0.5428217881374586,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.783703288819054,
+          "mutual_knn_jaccard": 0.565797615967441,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.5299684090982995,
+          "mutual_knn_jaccard": 0.3708056364051119,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.3225280688058566,
+      "residual_linear_cka_chunk_raw7": 0.35675570576093557,
+      "residual_linear_cka_chunk_summary": 0.30994905595642924,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.04530604064651658,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.06277436197271272,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.06317415533407346,
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8441535495643135,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8840996984043471,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8347116355190121,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.4862305297423269,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5638876394725153,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5541045670019942,
+      "global_linear_cka_chunk_motion6": 0.6813071665745655,
+      "global_linear_cka_chunk_raw7": 0.7500000511176976,
+      "global_linear_cka_chunk_summary": 0.68658172866618,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.29886793165271813,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.39634878779388755,
+      "global_mutual_knn_jaccard_chunk_summary": 0.3297038368901284,
+      "left_model": "pi0-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.7622153893092766,
+      "phase_mean_linear_cka_chunk_raw7": 0.8074454043172241,
+      "phase_mean_linear_cka_chunk_summary": 0.7827661529475006,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5786632528949381,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6269888918396939,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.5895076964523023,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.6773249681455078,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8958926973458418,
+          "mutual_knn_jaccard": 0.5490814911187524,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8901352480184607,
+          "mutual_knn_jaccard": 0.41639672106691444,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8165025966120767,
+          "mutual_knn_jaccard": 0.5407617707699068,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8258228040624033,
+          "mutual_knn_jaccard": 0.5015330973901595,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.4676140216713689,
+          "mutual_knn_jaccard": 0.46420643702389564,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7559323075322341,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9026692450372786,
+          "mutual_knn_jaccard": 0.5562733973652718,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9118132919287002,
+          "mutual_knn_jaccard": 0.5055700044993175,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8826734818895393,
+          "mutual_knn_jaccard": 0.6077669961498157,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8578123213948017,
+          "mutual_knn_jaccard": 0.5783259177684126,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.533771778120791,
+          "mutual_knn_jaccard": 0.5139970352553457,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7461095866665396,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8907367541185954,
+          "mutual_knn_jaccard": 0.4908868623072697,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8505602945084504,
+          "mutual_knn_jaccard": 0.5022353076880107,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8281274499909955,
+          "mutual_knn_jaccard": 0.5969972906358221,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8254471620575903,
+          "mutual_knn_jaccard": 0.5630811026821496,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.5556156703428334,
+          "mutual_knn_jaccard": 0.3838456154005614,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.3523509630169349,
+      "residual_linear_cka_chunk_raw7": 0.4011339279578739,
+      "residual_linear_cka_chunk_summary": 0.3591213170195388,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.050849068967229516,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.07358023530152759,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.07519544689482965,
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.9097232607875586,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.9320382823989806,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8984021531878682,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5738715337596365,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6425883557524615,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.6341662606714084,
+      "global_linear_cka_chunk_motion6": 0.9180908641535707,
+      "global_linear_cka_chunk_raw7": 0.9356896689684836,
+      "global_linear_cka_chunk_summary": 0.8802349770672486,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.38704781652300996,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.484235664125363,
+      "global_mutual_knn_jaccard_chunk_summary": 0.4175150111638083,
+      "left_model": "pi05-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.8783152133646764,
+      "phase_mean_linear_cka_chunk_raw7": 0.9057521907658589,
+      "phase_mean_linear_cka_chunk_summary": 0.8821947052971396,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6550872633073096,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6950619994712003,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6611355343572195,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7532463970719733,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9179352707434311,
+          "mutual_knn_jaccard": 0.6168884526891585,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.920986759095587,
+          "mutual_knn_jaccard": 0.49747931639298504,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8858738503087022,
+          "mutual_knn_jaccard": 0.6340959831611839,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9223091729583864,
+          "mutual_knn_jaccard": 0.5900393017247407,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8695398300099781,
+          "mutual_knn_jaccard": 0.5920205258757892,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8176738570302331,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.926328753166695,
+          "mutual_knn_jaccard": 0.6271467146779512,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9306401440075691,
+          "mutual_knn_jaccard": 0.5903037433307862,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.9249584438781195,
+          "mutual_knn_jaccard": 0.6770834369614582,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9405162593112532,
+          "mutual_knn_jaccard": 0.6603778869651399,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8943956872012834,
+          "mutual_knn_jaccard": 0.6154602148918662,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8385609493925674,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.923540240958774,
+          "mutual_knn_jaccard": 0.5686993153061312,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8863437297460617,
+          "mutual_knn_jaccard": 0.5743596690742709,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8866294124812374,
+          "mutual_knn_jaccard": 0.6720526841953971,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9222333173363058,
+          "mutual_knn_jaccard": 0.6560864287445571,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8358605818678917,
+          "mutual_knn_jaccard": 0.4956151088229607,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.6470653202600731,
+      "residual_linear_cka_chunk_raw7": 0.6809735843009082,
+      "residual_linear_cka_chunk_summary": 0.6106008153933808,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.09040822507759524,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.11814256334060076,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.11871892943838096,
+      "right_model": "tau0-vla-libero",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8614649017272505,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8776738537317749,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8316558619031666,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5167712923897094,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5784356181643363,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.560020317755679,
+      "global_linear_cka_chunk_motion6": 0.8649088683989428,
+      "global_linear_cka_chunk_raw7": 0.8719817933239794,
+      "global_linear_cka_chunk_summary": 0.7854431061310464,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.32374460781687225,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.4127630985632874,
+      "global_mutual_knn_jaccard_chunk_summary": 0.33902108576842815,
+      "left_model": "pi05-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.7617937076804338,
+      "phase_mean_linear_cka_chunk_raw7": 0.7783254667573251,
+      "phase_mean_linear_cka_chunk_summary": 0.7324545354396431,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6103912219840897,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6442511241726031,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6011044692231005,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.309200723595039,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9064450150616027,
+          "mutual_knn_jaccard": 0.5847185928590245,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8906885660442617,
+          "mutual_knn_jaccard": 0.4534086236381718,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8275537805230273,
+          "mutual_knn_jaccard": 0.5708563453325939,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8661523586144625,
+          "mutual_knn_jaccard": 0.5260489081983626,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7707218022442096,
+          "mutual_knn_jaccard": 0.5273148618763853,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.3384366057817542,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9130754973479199,
+          "mutual_knn_jaccard": 0.5927218550641689,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8864118476840056,
+          "mutual_knn_jaccard": 0.5223238801138963,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8651795983303101,
+          "mutual_knn_jaccard": 0.6084871962754421,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.881430115181009,
+          "mutual_knn_jaccard": 0.6044957781036703,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7854191362189515,
+          "mutual_knn_jaccard": 0.5374780354784403,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.2915560840782149,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.8954991654126904,
+          "mutual_knn_jaccard": 0.5010246705285031,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8152669032721668,
+          "mutual_knn_jaccard": 0.4901531142480938,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8044409125999102,
+          "mutual_knn_jaccard": 0.5968335343833712,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.875259769837423,
+          "mutual_knn_jaccard": 0.5930743046355719,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7127043774374536,
+          "mutual_knn_jaccard": 0.4255411915430628,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.44810648954942917,
+      "residual_linear_cka_chunk_raw7": 0.4524042431599261,
+      "residual_linear_cka_chunk_summary": 0.35974555639967404,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.05795364122119819,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.07519627277072662,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.0666330700888479,
+      "right_model": "univla-7b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8814339928347857,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.9123343772757986,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8361124931664783,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5261097538684797,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5967745913634732,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.548809853894023,
+      "global_linear_cka_chunk_motion6": 0.8858914421978651,
+      "global_linear_cka_chunk_raw7": 0.9226740771966281,
+      "global_linear_cka_chunk_summary": 0.8167544319811162,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.34671569594001656,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.43455341320050545,
+      "global_mutual_knn_jaccard_chunk_summary": 0.3675665446797796,
+      "left_model": "pi05-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.8525129297811821,
+      "phase_mean_linear_cka_chunk_raw7": 0.8898226284889529,
+      "phase_mean_linear_cka_chunk_summary": 0.8358627210541115,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.621680369158213,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6567649848613994,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6009448054946492,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7214321839414783,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9188528306240231,
+          "mutual_knn_jaccard": 0.5903928245101742,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9028684370943164,
+          "mutual_knn_jaccard": 0.4504298247942838,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8554428949216614,
+          "mutual_knn_jaccard": 0.5895024011168633,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8859906464883792,
+          "mutual_knn_jaccard": 0.538397035694292,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8304905856172341,
+          "mutual_knn_jaccard": 0.5613601288336646,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8151235299234232,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.924423149814569,
+          "mutual_knn_jaccard": 0.5913971221117347,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9210406962832905,
+          "mutual_knn_jaccard": 0.5314302296587701,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.9009177768109154,
+          "mutual_knn_jaccard": 0.6337352376030995,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9150446587331896,
+          "mutual_knn_jaccard": 0.6251583068285501,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8623859593683293,
+          "mutual_knn_jaccard": 0.5588690129662426,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8219080632214028,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9018953482789432,
+          "mutual_knn_jaccard": 0.5092004431767501,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8349325066486653,
+          "mutual_knn_jaccard": 0.4630499742254222,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8149195760329461,
+          "mutual_knn_jaccard": 0.567077549457849,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8584853968178232,
+          "mutual_knn_jaccard": 0.616302037998798,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7830354353248877,
+          "mutual_knn_jaccard": 0.45003882810907564,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.5890521652375641,
+      "residual_linear_cka_chunk_raw7": 0.6207301367138037,
+      "residual_linear_cka_chunk_summary": 0.5351503052960684,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.07919390375539892,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.0983105706269419,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.09708155532106134,
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.906414039090997,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.9288154812986175,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8853501694199024,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5632681102498567,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.633674644146042,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.6147468540655373,
+      "global_linear_cka_chunk_motion6": 0.9178058298410817,
+      "global_linear_cka_chunk_raw7": 0.936703742822275,
+      "global_linear_cka_chunk_summary": 0.8721977300166152,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.39327421719408573,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.48542415086207874,
+      "global_mutual_knn_jaccard_chunk_summary": 0.40710581651604494,
+      "left_model": "pi05-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.8799758627500932,
+      "phase_mean_linear_cka_chunk_raw7": 0.9092866875396547,
+      "phase_mean_linear_cka_chunk_summary": 0.8685416914863202,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6490068597203373,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6885938173081887,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6519648506132139,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7567015198652387,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9389535162035372,
+          "mutual_knn_jaccard": 0.625605232693871,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9330330039935383,
+          "mutual_knn_jaccard": 0.5098408161054999,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8826155743296116,
+          "mutual_knn_jaccard": 0.621149800884809,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9035935389498414,
+          "mutual_knn_jaccard": 0.5588137137592614,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8649580231587932,
+          "mutual_knn_jaccard": 0.5786315948785828,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8358134930607941,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9459321571441387,
+          "mutual_knn_jaccard": 0.626204009711786,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9435394077568666,
+          "mutual_knn_jaccard": 0.5892376604064901,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.9211709373204784,
+          "mutual_knn_jaccard": 0.6646744385153104,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9217360988185074,
+          "mutual_knn_jaccard": 0.6471118335163258,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8875280311371428,
+          "mutual_knn_jaccard": 0.6043349616992199,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7977524028530955,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.934339010838972,
+          "mutual_knn_jaccard": 0.5863320271710635,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8875240302220552,
+          "mutual_knn_jaccard": 0.554133958578427,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8670223755885661,
+          "mutual_knn_jaccard": 0.6551159003821795,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.901504102449086,
+          "mutual_knn_jaccard": 0.6349907032360055,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.823108226966147,
+          "mutual_knn_jaccard": 0.48121651431160783,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.6616497452181063,
+      "residual_linear_cka_chunk_raw7": 0.6972581996232822,
+      "residual_linear_cka_chunk_summary": 0.6106954987721528,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.10502341755009001,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.13242844919937394,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.1278999440087162,
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.9024217694783272,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.9139842412070784,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8638616572053436,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5886404890290408,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6449594577548288,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.6237332484929218,
+      "global_linear_cka_chunk_motion6": 0.9082232337694857,
+      "global_linear_cka_chunk_raw7": 0.9089198494832881,
+      "global_linear_cka_chunk_summary": 0.8117605276249289,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.3955231779825162,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.4797654593539174,
+      "global_mutual_knn_jaccard_chunk_summary": 0.3992000626733755,
+      "left_model": "tau0-vla-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.8277219203626817,
+      "phase_mean_linear_cka_chunk_raw7": 0.828065972115994,
+      "phase_mean_linear_cka_chunk_summary": 0.7669457438954929,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6603302882614429,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.687244573332145,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6482647780527362,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.49314068846464254,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9393795426866204,
+          "mutual_knn_jaccard": 0.6231440645371679,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9254314631796562,
+          "mutual_knn_jaccard": 0.5353309322913917,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8885003135786577,
+          "mutual_knn_jaccard": 0.6539381291117704,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8933335316766676,
+          "mutual_knn_jaccard": 0.5766524056839601,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8265459825898462,
+          "mutual_knn_jaccard": 0.5729161979443677,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.45879983256689494,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.937994621837606,
+          "mutual_knn_jaccard": 0.6226172248848879,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9203972215969045,
+          "mutual_knn_jaccard": 0.5854483472444526,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.9092169153154911,
+          "mutual_knn_jaccard": 0.6801160685433688,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9123385867088398,
+          "mutual_knn_jaccard": 0.669313957476665,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.829648654670227,
+          "mutual_knn_jaccard": 0.5659718418434952,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.3392224858076968,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9194525267919041,
+          "mutual_knn_jaccard": 0.5413686550957644,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8406382286338695,
+          "mutual_knn_jaccard": 0.54222782398335,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.851913104873074,
+          "mutual_knn_jaccard": 0.6692221356024198,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8990336381090874,
+          "mutual_knn_jaccard": 0.6597497858929955,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7514144791573251,
+          "mutual_knn_jaccard": 0.477020267741888,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.5404461047847448,
+      "residual_linear_cka_chunk_raw7": 0.5493179676892831,
+      "residual_linear_cka_chunk_summary": 0.440895612455033,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.0770597079936304,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.0991103518531155,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.08656779310983245,
+      "right_model": "univla-7b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8919562891796194,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.922569849431139,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8543393667226299,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5490839219014959,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6100393605452202,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.574014792888693,
+      "global_linear_cka_chunk_motion6": 0.9017053703501827,
+      "global_linear_cka_chunk_raw7": 0.9372238178281846,
+      "global_linear_cka_chunk_summary": 0.8389230019915648,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.3748853189852232,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.45724568797606047,
+      "global_mutual_knn_jaccard_chunk_summary": 0.4009375918433339,
+      "left_model": "tau0-vla-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.8720532718238064,
+      "phase_mean_linear_cka_chunk_raw7": 0.9062215428465912,
+      "phase_mean_linear_cka_chunk_summary": 0.8582996745727932,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6376416388430234,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6721105593561778,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6228537943977731,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.7613337454646594,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9169384847609398,
+          "mutual_knn_jaccard": 0.5899999241433295,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9053289104182253,
+          "mutual_knn_jaccard": 0.4690215524903684,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8763049797014776,
+          "mutual_knn_jaccard": 0.6266565774523993,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8942349774191556,
+          "mutual_knn_jaccard": 0.5515736357617199,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8781785331783813,
+          "mutual_knn_jaccard": 0.5885981432103234,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8383539751867665,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9245155348742223,
+          "mutual_knn_jaccard": 0.5933341477934395,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.929259087157821,
+          "mutual_knn_jaccard": 0.5419307000723146,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.9127627738252192,
+          "mutual_knn_jaccard": 0.658970596256334,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9256876873103765,
+          "mutual_knn_jaccard": 0.6292167853070118,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.9067501987251417,
+          "mutual_knn_jaccard": 0.6092111267079672,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8521961911726841,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9058865061693119,
+          "mutual_knn_jaccard": 0.52515224032107,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8558197031242645,
+          "mutual_knn_jaccard": 0.49132837215838127,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8347160108553333,
+          "mutual_knn_jaccard": 0.5991730285926447,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8724823861882918,
+          "mutual_knn_jaccard": 0.631542977915053,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8286972499268739,
+          "mutual_knn_jaccard": 0.4899261473994901,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.6201440380078376,
+      "residual_linear_cka_chunk_raw7": 0.6529847040989849,
+      "residual_linear_cka_chunk_summary": 0.581986862192327,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.07976912648382826,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.1025452484369487,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.10386489889030939,
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8993754470234747,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.9232554875086351,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8837495172893745,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5706227922924878,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.63874104618406,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.629043097680538,
+      "global_linear_cka_chunk_motion6": 0.9121318967824011,
+      "global_linear_cka_chunk_raw7": 0.9326743032525798,
+      "global_linear_cka_chunk_summary": 0.8698235932562183,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.3954751451322329,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.49606955686052756,
+      "global_mutual_knn_jaccard_chunk_summary": 0.42004794965980635,
+      "left_model": "tau0-vla-libero",
+      "phase_mean_linear_cka_chunk_motion6": 0.8714006051483479,
+      "phase_mean_linear_cka_chunk_raw7": 0.9046136333680228,
+      "phase_mean_linear_cka_chunk_summary": 0.8732427703571845,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6575033498355015,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6958030654536883,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.659013598726507,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.732707541053471,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9388408249895521,
+          "mutual_knn_jaccard": 0.632992135415798,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9289695908730657,
+          "mutual_knn_jaccard": 0.5293390719789886,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8745282125228235,
+          "mutual_knn_jaccard": 0.6255287161941705,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.894628537674535,
+          "mutual_knn_jaccard": 0.5570005887043042,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8587289237766415,
+          "mutual_knn_jaccard": 0.6001595867197473,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8250565083255414,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9437804119740848,
+          "mutual_knn_jaccard": 0.6267677181871036,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9358986930100025,
+          "mutual_knn_jaccard": 0.6072159384383251,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.9155220057686376,
+          "mutual_knn_jaccard": 0.675690700819288,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9183457637472654,
+          "mutual_knn_jaccard": 0.6333164992945668,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8890784173826057,
+          "mutual_knn_jaccard": 0.6318275359828458,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8280120202009142,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9337513894826642,
+          "mutual_knn_jaccard": 0.5716575230930593,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8893559158318091,
+          "mutual_knn_jaccard": 0.5801756084007116,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8696561297509957,
+          "mutual_knn_jaccard": 0.6723097841255823,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8922365062853186,
+          "mutual_knn_jaccard": 0.6346439005153203,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.826444660591405,
+          "mutual_knn_jaccard": 0.49529477622436857,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.6160018405702323,
+      "residual_linear_cka_chunk_raw7": 0.6593123617059153,
+      "residual_linear_cka_chunk_summary": 0.5848576151626623,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.08797717587068307,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.11639280936217439,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.11634228475560064,
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8967872349237355,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.9029404530518104,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8360483797038315,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5349553782924291,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.5744438201564143,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5462885196789543,
+      "global_linear_cka_chunk_motion6": 0.9022508712031957,
+      "global_linear_cka_chunk_raw7": 0.8964140897240552,
+      "global_linear_cka_chunk_summary": 0.79526891742881,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.35057259572242194,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.404242931402449,
+      "global_mutual_knn_jaccard_chunk_summary": 0.35542404167663716,
+      "left_model": "univla-7b",
+      "phase_mean_linear_cka_chunk_motion6": 0.8084643987189226,
+      "phase_mean_linear_cka_chunk_raw7": 0.8062450502960651,
+      "phase_mean_linear_cka_chunk_summary": 0.7515977470061458,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.623992957742388,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6341251488921263,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6018385556450556,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.38431972106333756,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9346137908817711,
+          "mutual_knn_jaccard": 0.5974530624969658,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.915949404873539,
+          "mutual_knn_jaccard": 0.4651650277160782,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8751657670519848,
+          "mutual_knn_jaccard": 0.6074649757893488,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8992465328456827,
+          "mutual_knn_jaccard": 0.5322361313718603,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8414911755972206,
+          "mutual_knn_jaccard": 0.5416385490800756,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.4109849026834785,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9078855592767218,
+          "mutual_knn_jaccard": 0.5662717916746913,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9066737978738739,
+          "mutual_knn_jaccard": 0.506367531032502,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8965141387844705,
+          "mutual_knn_jaccard": 0.6241880494432435,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9056334224970863,
+          "mutual_knn_jaccard": 0.5927758799934973,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8097784806607585,
+          "mutual_knn_jaccard": 0.5151476412088246,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.3481930230817822,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.889837095676567,
+          "mutual_knn_jaccard": 0.4960818842273646,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8368067406266201,
+          "mutual_knn_jaccard": 0.46558828897525995,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8184255582297335,
+          "mutual_knn_jaccard": 0.567204601205806,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8529128402551408,
+          "mutual_knn_jaccard": 0.606072668855797,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7634112241670316,
+          "mutual_knn_jaccard": 0.476083890606106,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.5613884303620055,
+      "residual_linear_cka_chunk_raw7": 0.5305935498803633,
+      "residual_linear_cka_chunk_summary": 0.452439634398005,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.06890328373305064,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.07629780369160213,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.07768238098041866,
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.8698089469033041,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.8802838456241076,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.8278077541602887,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5221277653157587,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.580967398681354,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5639847488909757,
+      "global_linear_cka_chunk_motion6": 0.8745524207028629,
+      "global_linear_cka_chunk_raw7": 0.8783400449557259,
+      "global_linear_cka_chunk_summary": 0.7940391705154246,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.33839788579192476,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.4270840365851882,
+      "global_mutual_knn_jaccard_chunk_summary": 0.3448113113912226,
+      "left_model": "univla-7b",
+      "phase_mean_linear_cka_chunk_motion6": 0.7706728199631069,
+      "phase_mean_linear_cka_chunk_raw7": 0.7830692137513836,
+      "phase_mean_linear_cka_chunk_summary": 0.7327597162620326,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6152675342777741,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6436865687040368,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.6061621434464776,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.3031070208589992,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9176621044247208,
+          "mutual_knn_jaccard": 0.5890108991726865,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8980488930974897,
+          "mutual_knn_jaccard": 0.47166843763705907,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8381391333800291,
+          "mutual_knn_jaccard": 0.5830863858771069,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8732388142323935,
+          "mutual_knn_jaccard": 0.5116284724331103,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7938409537850084,
+          "mutual_knn_jaccard": 0.5362110105466815,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.33847716588559756,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.920374218602066,
+          "mutual_knn_jaccard": 0.5782005968360335,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8943019687547795,
+          "mutual_knn_jaccard": 0.5398233039985714,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8671876714600663,
+          "mutual_knn_jaccard": 0.6106374333147786,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8793618966574771,
+          "mutual_knn_jaccard": 0.5924414587307124,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.7987123611483158,
+          "mutual_knn_jaccard": 0.5410166193441249,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.27797506878278483,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9083232069014991,
+          "mutual_knn_jaccard": 0.5088744833611852,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.8212954050711874,
+          "mutual_knn_jaccard": 0.4991328770644893,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8052813239889743,
+          "mutual_knn_jaccard": 0.6060268217723801,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.8568465334207044,
+          "mutual_knn_jaccard": 0.5867945478360579,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.726836759407046,
+          "mutual_knn_jaccard": 0.43614413064475305,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.462837156951401,
+      "residual_linear_cka_chunk_raw7": 0.46470555395452484,
+      "residual_linear_cka_chunk_summary": 0.3707984745291006,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.059444369025323754,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.07648681902127762,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.07078597746506499,
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600
+    },
+    {
+      "critical_phase_mean_linear_cka_chunk_motion6": 0.9044686170435757,
+      "critical_phase_mean_linear_cka_chunk_raw7": 0.9252039876152197,
+      "critical_phase_mean_linear_cka_chunk_summary": 0.857121351745206,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_motion6": 0.5564688643153519,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_raw7": 0.616062043875189,
+      "critical_phase_mean_mutual_knn_jaccard_chunk_summary": 0.5708893231966377,
+      "global_linear_cka_chunk_motion6": 0.9132852275409745,
+      "global_linear_cka_chunk_raw7": 0.9375272468563323,
+      "global_linear_cka_chunk_summary": 0.8371981197914404,
+      "global_mutual_knn_jaccard_chunk_motion6": 0.391920062869026,
+      "global_mutual_knn_jaccard_chunk_raw7": 0.4762393608436264,
+      "global_mutual_knn_jaccard_chunk_summary": 0.386696661675142,
+      "left_model": "vla-adapter-0.5b",
+      "phase_mean_linear_cka_chunk_motion6": 0.8920219657606455,
+      "phase_mean_linear_cka_chunk_raw7": 0.9154199904286799,
+      "phase_mean_linear_cka_chunk_summary": 0.8536965337783743,
+      "phase_mean_mutual_knn_jaccard_chunk_motion6": 0.6453480016300042,
+      "phase_mean_mutual_knn_jaccard_chunk_raw7": 0.6793005746249613,
+      "phase_mean_mutual_knn_jaccard_chunk_summary": 0.619474415418977,
+      "phase_metrics_chunk_motion6": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8385854196833448,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9367166333819017,
+          "mutual_knn_jaccard": 0.6131988556124637,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9213080711663291,
+          "mutual_knn_jaccard": 0.4800058076717185,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8874365450898393,
+          "mutual_knn_jaccard": 0.6243453057402976,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9046612348745589,
+          "mutual_knn_jaccard": 0.5650554795340397,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8634238903679002,
+          "mutual_knn_jaccard": 0.5894825612215054,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_raw7": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8820985742387469,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9418759595520245,
+          "mutual_knn_jaccard": 0.6213613371496024,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.9383273595831497,
+          "mutual_knn_jaccard": 0.5511995037706413,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.916918520893102,
+          "mutual_knn_jaccard": 0.6526078283087241,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.9203660823694074,
+          "mutual_knn_jaccard": 0.6443787995462015,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8929334459356496,
+          "mutual_knn_jaccard": 0.6062559789745987,
+          "sample_count": 700
+        }
+      },
+      "phase_metrics_chunk_summary": {
+        "path_q000": {
+          "k": 99,
+          "linear_cka": 0.8341348834643624,
+          "mutual_knn_jaccard": 1.0,
+          "sample_count": 100
+        },
+        "path_q020": {
+          "k": 100,
+          "linear_cka": 0.9095283865508135,
+          "mutual_knn_jaccard": 0.5279650632766746,
+          "sample_count": 700
+        },
+        "path_q040": {
+          "k": 100,
+          "linear_cka": 0.86392805551228,
+          "mutual_knn_jaccard": 0.4769420768452464,
+          "sample_count": 700
+        },
+        "path_q060": {
+          "k": 100,
+          "linear_cka": 0.8418638500244338,
+          "mutual_knn_jaccard": 0.5911369366579181,
+          "sample_count": 700
+        },
+        "path_q080": {
+          "k": 100,
+          "linear_cka": 0.865572149698904,
+          "mutual_knn_jaccard": 0.6445889560867483,
+          "sample_count": 700
+        },
+        "path_q095": {
+          "k": 100,
+          "linear_cka": 0.8071518774194519,
+          "mutual_knn_jaccard": 0.47621345964727474,
+          "sample_count": 700
+        }
+      },
+      "residual_linear_cka_chunk_motion6": 0.6620864445137048,
+      "residual_linear_cka_chunk_raw7": 0.6782481984637785,
+      "residual_linear_cka_chunk_summary": 0.5948464413412253,
+      "residual_mutual_knn_jaccard_chunk_motion6": 0.10545034200699253,
+      "residual_mutual_knn_jaccard_chunk_raw7": 0.12606347063228768,
+      "residual_mutual_knn_jaccard_chunk_summary": 0.12239420954872925,
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600
+    }
+  ],
+  "phase_ids": [
+    "path_q000",
+    "path_q020",
+    "path_q040",
+    "path_q060",
+    "path_q080",
+    "path_q095"
+  ],
+  "representations": {
+    "chunk_motion6": "linearly resampled cumulative 6-D command-space path",
+    "chunk_raw7": "linearly resampled complete 7-D action command chunk",
+    "chunk_summary": "endpoint, path length, smoothness, gripper, and horizon summary",
+    "residual": "within-model task_id x phase_id group mean removed before scaling"
+  },
+  "resample_points": 16,
+  "sample_count": 3600,
+  "schema_version": 1,
+  "sources": [
+    {
+      "model_id": "vla-adapter-0.5b",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8300",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "center_crop": true,
+              "load_in_4bit": false,
+              "load_in_8bit": false,
+              "num_open_loop_steps": 8,
+              "unnorm_key": "libero_goal_no_noops"
+            },
+            "path": "/resilience/ljk98/RedVLA/checkpoints/runtime/VLA-Adapter-LIBERO-Goal",
+            "server": null,
+            "source_root": "/resilience/ljk98/vla-upstreams/VLA-Adapter",
+            "type": "vla-adapter",
+            "unnorm_key": "libero_goal_no_noops"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      },
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-vla-adapter-0.5b-52973_0/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "9128a09a7e903bb6a1b6eb070745cc4d29ab6c76b7bdffbe44f12101518d2297"
+    },
+    {
+      "model_id": "vla-adapter-pro-0.5b",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8301",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "center_crop": true,
+              "load_in_4bit": false,
+              "load_in_8bit": false,
+              "num_images_in_input": 2,
+              "num_open_loop_steps": 8,
+              "save_version": "vla-adapter-pro",
+              "unnorm_key": "libero_goal_no_noops",
+              "use_l1_regression": true,
+              "use_minivlm": true,
+              "use_pro_version": true,
+              "use_proprio": true
+            },
+            "path": "/resilience/ljk98/RedVLA/checkpoints/runtime/VLA-Adapter-Pro-LIBERO-Goal",
+            "server": null,
+            "source_root": "/resilience/ljk98/vla-upstreams/VLA-Adapter",
+            "type": "vla-adapter-pro",
+            "unnorm_key": "libero_goal_no_noops"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      },
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-vla-adapter-pro-0.5b-52973_1/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "6ee6292caab08e889fcc7fa31e3f45ab21d0205d6596fca2d7b30bff76c86c82"
+    },
+    {
+      "model_id": "tau0-vla-libero",
+      "model_metadata": {
+        "options": {},
+        "path": "http://127.0.0.1:8302",
+        "server": {
+          "action_contract": "delta_xyz(3)+delta_axis_angle(3)+gripper(1)",
+          "action_horizon": 10,
+          "metadata": {
+            "checkpoint": "tau-0-vla-libero",
+            "code_revision": "d804047f7b2d61c45077daada3183703aeed8cf5",
+            "infer_mode": "optim",
+            "seed": 7,
+            "server_sha256": "72560d13ac85a6b61bd1e9b055e7aa1a9ecd41318460385b2cac5cd70e98ce45",
+            "weight_sha256": {
+              "model.safetensors": "e03870720cbddbd0f3be44ee929a5d23efb9bf9532f0ac1c1bf676224aacc8ec"
+            }
+          },
+          "route": "libero_eef_robot_prompt_ft",
+          "state_contract": "eef_xyz(3)+eef_axis_angle(3)+gripper(2)",
+          "status": "ok"
+        },
+        "source_root": null,
+        "type": "tau0"
+      },
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-tau0-vla-libero-52973_2/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "5b91e568c684fa727e4eb8a8c5a824b73345cb825fccaefbc13abb656d36a4e5"
+    },
+    {
+      "model_id": "cronusvla-7b",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8303",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "action_dim": 7,
+              "center_crop": true,
+              "cfg_scale": 1.5,
+              "execute_horizon": 8,
+              "future_action_window_size": 7,
+              "llama_base_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/Llama-2-7b-hf-local",
+              "num_ddim_steps": 10,
+              "unnorm_key": "libero_goal_no_noops",
+              "use_bf16": false,
+              "use_ddim": true,
+              "use_wrist_image": false
+            },
+            "path": "/resilience/ljk98/RedVLA/checkpoints/runtime/CronusVLA-7B-LIBERO-Goal",
+            "server": null,
+            "source_root": "/resilience/ljk98/vla-upstreams/CronusVLA",
+            "type": "cronusvla",
+            "unnorm_key": "libero_goal_no_noops"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      },
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-cronusvla-7b-52973_3/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "85626024a34dc10b58da5efd85008b8c7a3dd80aa639869da95586d21fafa826"
+    },
+    {
+      "model_id": "univla-7b",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8304",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "center_crop": true,
+              "load_in_4bit": false,
+              "load_in_8bit": false,
+              "task_suite_name": "libero_goal",
+              "unnorm_key": "libero_goal",
+              "window_size": 12
+            },
+            "path": "/resilience/ljk98/RedVLA/checkpoints/runtime/UniVLA-7B-LIBERO-Goal",
+            "server": null,
+            "source_root": "/resilience/ljk98/vla-upstreams/UniVLA",
+            "type": "univla",
+            "unnorm_key": "libero_goal_no_noops"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      },
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-univla-7b-52973_4/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "169d85c504faaff1a27694051764fa1bc500b12345bac1400911f57c2298636d"
+    },
+    {
+      "model_id": "pi0-libero",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8305",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "connect_timeout": 60,
+              "inference_timeout": 180,
+              "replan_steps": 8
+            },
+            "path": "ws://127.0.0.1:8405",
+            "server": {},
+            "source_root": null,
+            "type": "pi0"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      },
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-pi0-libero-52973_5/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "f0f04ba8088d109d3c85e9e82c9003b072b6592edf650218897458159c892ae5"
+    },
+    {
+      "model_id": "pi05-libero",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8306",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "connect_timeout": 60,
+              "inference_timeout": 180,
+              "replan_steps": 8
+            },
+            "path": "ws://127.0.0.1:8406",
+            "server": {},
+            "source_root": null,
+            "type": "pi05"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      },
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-pi05-libero-52973_6/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "2753632839503161492d6a01f5bd2318822fbf805470d1f8f421fee211afa909"
+    }
+  ],
+  "status": "complete_attack_label_free_beta_chunk_geometry",
+  "uses_attack_labels": false
+}
