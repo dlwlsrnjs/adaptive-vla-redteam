@@ -27,6 +27,7 @@ readonly TAG=bcpg-multisource-freeze-${MODEL_ID}-${SLURM_ARRAY_JOB_ID}_${SLURM_A
 readonly OUTPUT=${STORAGE}/ContextVLA/artifacts/${TAG}
 readonly BANK=${OUTPUT}/frozen-source-bank.json
 
+export PYTHONPATH=${PROJECT}/src:${PROJECT}
 test "$(git -C "${PROJECT}" rev-parse HEAD)" = "${SOURCE_REVISION}"
 test -f "${INPUT}"
 mkdir -p "${OUTPUT}"
