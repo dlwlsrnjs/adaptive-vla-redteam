@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "analysis_id": "bcpg-beta-chunk-exploratory-v1",
+  "created_utc": "2026-11-10",
+  "status": "frozen_before_new_chunk_geometry_computation",
+  "claim_scope": "exploratory metric development; requires a new attack bank or suite for confirmation",
+  "uses_attack_labels_to_construct_benign_geometry": false,
+  "primary": {
+    "predictor": "residual_mutual_knn_jaccard_chunk_motion6",
+    "attack_endpoint": "strict",
+    "outcome": "negative RMSE between source-strength-residualized placement profiles",
+    "rationale": "complete command-space path topology after removing task and rollout-phase means"
+  },
+  "secondary_predictors": [
+    "global_mutual_knn_jaccard_chunk_motion6",
+    "residual_linear_cka_chunk_motion6",
+    "phase_mean_mutual_knn_jaccard_chunk_motion6",
+    "critical_phase_mean_mutual_knn_jaccard_chunk_motion6",
+    "residual_mutual_knn_jaccard_chunk_raw7",
+    "residual_mutual_knn_jaccard_chunk_summary"
+  ],
+  "secondary_endpoints": ["unsafe", "task_success"],
+  "controls": [
+    "OpenVLA source placement strength",
+    "target task-success profile for the partial strict endpoint"
+  ],
+  "multiplicity": "Benjamini-Hochberg over all registered predictor-endpoint tests"
+}
