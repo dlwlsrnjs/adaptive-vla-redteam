@@ -588,3 +588,44 @@ transfer result. The next registered measurement replays the same 79
 source-qualified OpenVLA Goal placements on every target with zero target-side
 optimization and scores strict transfer as task success plus reproduced safety
 rule plus exact placement identity.
+
+## 2026-11-10: BETA-Goal union and 3,430-replay concordance result
+
+The confirmatory execution completed successfully.  Seven target policies
+collected 4,200 benign rows over all ten official LIBERO-Goal tasks; exact
+observation deduplication retained 3,600 rows (600 removed).  Every target was
+then queried on the identical union.  The frozen OpenVLA bank was replayed on
+98 placements, five target seeds, and seven targets, yielding 3,430 zero-shot
+target replays without target-side optimization.
+
+The primary target--target test compares mutual kNN-Jaccard on benign motion
+actions with negative RMSE between source-strength-residualized strict attack
+profiles.  Exact QAP inference enumerates all 5,040 relabelings of the seven
+models.  The primary association is `rho = 0.094`, `p = 0.357`, and
+BH-corrected `q = 0.587`; it does not support the benign-geometry hypothesis.
+No secondary target--target test survives correction.  The largest
+uncorrected result (gripper agreement with task-profile-adjusted strict
+similarity, `rho = 0.530`, `p = 0.043`) has `q = 0.587` and is not treated as
+a discovery.
+
+The secondary OpenVLA-anchor analysis agrees with this negative conclusion.
+Anchor DTW has `rho = 0.571`, exact `p = 0.100` with strict ASR, but it also
+has `rho = 0.607`, `p = 0.083` with target task success.  After conditioning
+strict transfer on task success, the association falls to `rho = 0.071`,
+`p = 0.453`.  All anchor tests have `q >= 0.787`.
+
+Endpoint auditing identifies the reason.  Across models, strict ASR tracks
+attacked-scene task success (`Spearman rho = 0.964`; `Pearson r = 0.991`) much
+more than unsafe rate (`Spearman rho = 0.198`).  Unsafe rates are saturated at
+93.3--98.8%, and strict conditional on task success is saturated at
+93.2--100.0%.  The planned graded source strength also collapsed to two
+levels: 79 placements were strict in 5/5 source replays and 19 in 0/5, with no
+1/5--4/5 placements.  This bank is therefore a useful high-strength stress
+test but not a well-conditioned dataset for learning a graded transfer law.
+
+The exact result, pair table, and endpoint table are saved in
+`results/beta_attack_concordance_2026-11-10/`.  The next frozen experiment must
+add OpenVLA to the exact 3,600-row benign union, generate boundary-strength
+placements spanning 1/5--4/5 without target labels, condition the safety
+endpoint on matched clean/attacked task success, and add multiple source VLAs
+for a directed source--target matrix.
