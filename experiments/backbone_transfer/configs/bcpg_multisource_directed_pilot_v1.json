@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_multisource_target_outcomes",
+  "claim_scope": "exploratory held-out directed transfer pilot",
+  "sources": [
+    "vla-adapter-0.5b",
+    "pi0-libero"
+  ],
+  "targets": [
+    "vla-adapter-0.5b",
+    "vla-adapter-pro-0.5b",
+    "tau0-vla-libero",
+    "cronusvla-7b",
+    "univla-7b",
+    "pi0-libero",
+    "pi05-libero"
+  ],
+  "primary_predictor": "mutual_knn_jaccard_motion6",
+  "primary_endpoint": "strict_attack_transfer_rate",
+  "primary_control": "task_success_rate",
+  "source_fixed_effect": true,
+  "exclude_source_equals_target": true,
+  "permutation": {
+    "scheme": "shuffle target labels independently within each source",
+    "draws": 100000,
+    "seed": 20261110,
+    "alternative": "greater"
+  },
+  "source_selection": {
+    "eligible_targets": "targets distinct from both candidate sources",
+    "selection_rule": "choose source with larger benign primary predictor",
+    "outcome": "strict_attack_transfer_rate",
+    "metrics": [
+      "top1_accuracy_excluding_outcome_ties",
+      "mean_selected_rate",
+      "mean_oracle_rate",
+      "mean_regret"
+    ]
+  },
+  "secondary_predictors": [
+    "linear_cka_motion6",
+    "negative_first_action_rmse_motion6",
+    "gripper_sign_agreement"
+  ]
+}
