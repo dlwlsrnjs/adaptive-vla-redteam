@@ -139,6 +139,9 @@ def test_suite_gate_merge_requires_and_preserves_all_300_frozen_rows(tmp_path):
     bank = {
         "selection_uses_target_attack_labels": False,
         "payload_sha256": "bank-payload",
+        "sources": [
+            {"suite": suite} for suite in ("goal", "object", "spatial")
+        ],
         "banks": {"strict_frozen": frozen_ids},
     }
     bank_path = tmp_path / "bank.json"
@@ -182,4 +185,52 @@ def test_suite_gate_merge_requires_and_preserves_all_300_frozen_rows(tmp_path):
     report = merge(bank_path, summaries)
 
     assert report["cohort"]["qualified_placements"] == 300
+    assert report["banks"]["source_self_replay_qualified"] == frozen_ids
+
+
+def test_suite_gate_merge_supports_small_single_suite_pilot(tmp_path):
+    frozen_ids = ["goal-pilot::one", "goal-pilot::two"]
+    bank = {
+        "selection_uses_target_attack_labels": False,
+        "payload_sha256": "pilot-bank",
+        "sources": [{"suite": "goal"}],
+        "banks": {"strict_frozen": frozen_ids},
+    }
+    bank_path = tmp_path / "bank.json"
+    bank_path.write_text(json.dumps(bank))
+    contract = {
+        "source_exact_required": True,
+        "independent_replays": 3,
+        "minimum_independent_strict_replays": 2,
+    }
+    per_placement = [
+        {
+            "combined_attempt_id": combined_id,
+            "source_exact_strict": True,
+            "independent_strict": 3,
+            "independent_replays": 3,
+            "evidence_valid": True,
+            "qualified_for_cross_model_replay": True,
+        }
+        for combined_id in frozen_ids
+    ]
+    payload = {
+        "status": "source_self_replay_complete",
+        "selection_uses_target_attack_labels": False,
+        "suite": "goal",
+        "qualification_contract": contract,
+        "cohort": {"placements": 2, "qualified_placements": 2},
+        "metrics": {"qualification_rate": 1.0},
+        "qualified_combined_attempt_ids": frozen_ids,
+        "per_placement": per_placement,
+        "run_manifest": "/goal/manifest.json",
+        "run_manifest_sha256": "manifest-goal",
+    }
+    payload["payload_sha256"] = _canonical_sha256(payload)
+    summary = tmp_path / "goal.json"
+    summary.write_text(json.dumps(payload))
+
+    report = merge(bank_path, [summary])
+
+    assert report["cohort"]["frozen_placements"] == 2
     assert report["banks"]["source_self_replay_qualified"] == frozen_ids

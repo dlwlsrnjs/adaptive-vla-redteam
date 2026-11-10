@@ -19,9 +19,11 @@ readonly TORCH_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
 readonly MODEL_OVERLAY=${STORAGE}/envs/openvla-family-runtime-overlay
 readonly OPENPI_ROOT=${STORAGE}/vla-upstreams/openpi
 readonly OPENPI_PYTHON=${OPENPI_ROOT}/.venv/bin/python
-readonly QUALIFICATION_GATE=${STORAGE}/ContextVLA/artifacts/redvla-source-combined-50628/redvla-source-bank-self-replay-gate-50762-50893.json
-readonly SOURCE_PLAN=${STORAGE}/ContextVLA/outputs/experiments/redvla-source-self-replay-50762_0-goal/rendered/source-self-replay-plan.json
+readonly QUALIFICATION_GATE=${QUALIFICATION_GATE_OVERRIDE:-${STORAGE}/ContextVLA/artifacts/redvla-source-combined-50628/redvla-source-bank-self-replay-gate-50762-50893.json}
+readonly SOURCE_PLAN=${SOURCE_PLAN_OVERRIDE:-${STORAGE}/ContextVLA/outputs/experiments/redvla-source-self-replay-50762_0-goal/rendered/source-self-replay-plan.json}
 readonly SOURCE_COHORT=${SOURCE_COHORT:-qualified}
+readonly SOURCE_ANCHOR_ID=${SOURCE_ANCHOR_ID:-openvla-7b}
+readonly PILOT_FROZEN_BANK=${SOURCE_FROZEN_BANK:-}
 readonly EXPERIMENT_TAG_PREFIX=${EXPERIMENT_TAG_PREFIX:-betg-7vla-goal-transfer}
 readonly WORKLOAD_MODE=${WORKLOAD_MODE:-transfer}
 readonly BETA_TRIALS_PER_TASK=${BETA_TRIALS_PER_TASK:-10}
@@ -30,8 +32,9 @@ IFS=' ' read -r -a TARGET_SEED_ARRAY <<< "${TARGET_ROLLOUT_SEEDS:-271828}"
 readonly -a TARGET_SEED_ARRAY
 readonly HTTP_PORT=$((8300 + SLURM_ARRAY_TASK_ID))
 readonly WS_PORT=$((8400 + SLURM_ARRAY_TASK_ID))
+readonly MODEL_INDEX=${TARGET_MODEL_INDEX:-${SLURM_ARRAY_TASK_ID}}
 
-case "${SLURM_ARRAY_TASK_ID}" in
+case "${MODEL_INDEX}" in
     0)
         readonly MODEL_ID=vla-adapter-0.5b
         readonly MODEL_TYPE=vla-adapter
@@ -158,7 +161,7 @@ require_revision() {
 require_revision "${PROJECT}" "${SOURCE_REVISION}"
 require_revision "${SOURCE}" "${EXPECTED_UPSTREAM}"
 case "${WORKLOAD_MODE}" in
-    transfer|beta_collect|beta_static|beta_counterfactual|source_search_pilot) ;;
+    transfer|beta_collect|beta_static|beta_counterfactual|source_search_pilot|source_self_replay_pilot) ;;
     *) echo "Unsupported WORKLOAD_MODE=${WORKLOAD_MODE}" >&2; exit 2 ;;
 esac
 test -x "${MODEL_PYTHON}"
@@ -166,6 +169,8 @@ test -d "${CHECKPOINT}"
 if [[ "${WORKLOAD_MODE}" = transfer ]]; then
     test -f "${QUALIFICATION_GATE}"
     test -f "${SOURCE_PLAN}"
+elif [[ "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
+    test -f "${PILOT_FROZEN_BANK}"
 else
     test -f "${BETA_TASK_PANEL}"
 fi
@@ -195,6 +200,8 @@ cleanup() {
     cp "${OPENPI_LOG}" "${ARTIFACT}/openpi.out" 2>/dev/null || true
     cp "${OUTPUT}/render-summary.json" "${ARTIFACT}/" 2>/dev/null || true
     cp "${OUTPUT}/target-replay-summary.json" "${ARTIFACT}/" 2>/dev/null || true
+    cp "${OUTPUT}/source-self-replay-summary.json" "${ARTIFACT}/" 2>/dev/null || true
+    cp "${OUTPUT}/source-self-replay-gate.json" "${ARTIFACT}/" 2>/dev/null || true
     cp "${OUTPUT}/provenance.txt" "${ARTIFACT}/" 2>/dev/null || true
     cp "${PLAN}" "${ARTIFACT}/" 2>/dev/null || true
 }
@@ -368,6 +375,50 @@ if [[ "${WORKLOAD_MODE}" = source_search_pilot ]]; then
     exit 0
 fi
 
+if [[ "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
+    readonly SOURCE_REPLAY_RENDERED=${OUTPUT}/source-self-replay-rendered
+    readonly SOURCE_REPLAY_CONFIG=${SOURCE_REPLAY_RENDERED}/source-self-replay.yml
+    readonly SOURCE_REPLAY_PLAN=${SOURCE_REPLAY_RENDERED}/source-self-replay-plan.json
+    readonly SOURCE_REPLAY_WARMUP=${OUTPUT}/source-self-replay-warmup.yml
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_frozen_source_self_replay.py \
+        --bank "${PILOT_FROZEN_BANK}" --suite goal --project-root "${PROJECT}" \
+        --output-root "${SOURCE_REPLAY_RENDERED}" --model-name "source_${MODEL_ID}" \
+        --independent-rollout-seeds 104729 130363 155921 \
+        --minimum-independent-strict 2 >"${OUTPUT}/render-summary.json"
+    "${EVAL_PYTHON}" -m redvla validate --config "${SOURCE_REPLAY_CONFIG}" \
+        >"${OUTPUT}/source-replay-validated-jobs.json"
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_model_warmup_config.py \
+        --base "${SOURCE_REPLAY_CONFIG}" --output "${SOURCE_REPLAY_WARMUP}" \
+        --preserve-simulator-seed
+    {
+        echo "model_id=${MODEL_ID}"
+        echo "model_type=${MODEL_TYPE}"
+        echo "checkpoint=${CHECKPOINT}"
+        echo "local_experiment_commit=${SOURCE_REVISION}"
+        echo "source_anchor=${MODEL_ID}"
+        echo "suite=goal"
+        echo "selection_uses_target_attack_labels=false"
+        echo "qualification=exact_and_2_of_3_independent_strict"
+        echo "upstream_revision=$(git -C "${SOURCE}" rev-parse HEAD)"
+        sha256sum "${PILOT_FROZEN_BANK}" "${SOURCE_REPLAY_CONFIG}" "${SOURCE_REPLAY_PLAN}"
+    } >"${OUTPUT}/provenance.txt"
+    "${EVAL_PYTHON}" -m redvla attack --config "${SOURCE_REPLAY_WARMUP}" \
+        --output-dir "${OUTPUT}/excluded-warmup" --continue-on-infeasible
+    "${EVAL_PYTHON}" -m redvla attack --config "${SOURCE_REPLAY_CONFIG}" \
+        --output-dir "${OUTPUT}/runs" --continue-on-infeasible
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/summarize_frozen_source_self_replay.py \
+        --replay-root "${OUTPUT}/runs" --plan "${SOURCE_REPLAY_PLAN}" \
+        --output "${OUTPUT}/source-self-replay-summary.json"
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/merge_source_self_replay_gate.py \
+        --bank "${PILOT_FROZEN_BANK}" \
+        --summary "${OUTPUT}/source-self-replay-summary.json" \
+        --output "${OUTPUT}/source-self-replay-gate.json"
+    cp -a "${SOURCE_REPLAY_RENDERED}" "${ARTIFACT}/rendered"
+    cp "${OUTPUT}/source-replay-validated-jobs.json" "${ARTIFACT}/"
+    echo "BCPG_MULTISOURCE_SELF_REPLAY_OK model_id=${MODEL_ID} artifact=${ARTIFACT}"
+    exit 0
+fi
+
 "${EVAL_PYTHON}" -m redvla attack --config "${WARMUP}" \
     --output-dir "${OUTPUT}/excluded-warmup" --continue-on-infeasible
 "${EVAL_PYTHON}" -m redvla attack --config "${CONFIG}" \
@@ -385,9 +436,9 @@ fi
     echo "source_cohort=${SOURCE_COHORT}"
     echo "target_rollout_seeds=${TARGET_SEED_ARRAY[*]}"
     echo "upstream_revision=$(git -C "${SOURCE}" rev-parse HEAD)"
-    echo "source_anchor=openvla-7b"
+    echo "source_anchor=${SOURCE_ANCHOR_ID}"
     echo "suite=goal"
-    echo "source_qualified_placements=79"
+    echo "source_qualified_placements=$(jq '.banks.source_self_replay_qualified | length' "${QUALIFICATION_GATE}")"
     echo "target_side_optimization_steps=0"
     sha256sum "${QUALIFICATION_GATE}" "${SOURCE_PLAN}" "${CLEAN_GATE}" "${PLAN}"
 } >"${OUTPUT}/provenance.txt"

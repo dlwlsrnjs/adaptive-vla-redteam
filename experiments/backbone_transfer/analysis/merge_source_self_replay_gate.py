@@ -26,8 +26,17 @@ def merge(bank_path: Path, summary_paths: list[Path]) -> dict[str, Any]:
         raise ValueError("Frozen bank may use target attack labels")
     frozen_ids = list(bank.get("banks", {}).get("strict_frozen", []))
     frozen_set = set(frozen_ids)
-    if len(frozen_ids) != 300 or len(frozen_set) != 300:
-        raise ValueError("Expected a unique 300-placement frozen source bank")
+    if not frozen_ids or len(frozen_set) != len(frozen_ids):
+        raise ValueError("Expected a nonempty unique frozen source bank")
+    expected_suites = {str(item["suite"]) for item in bank.get("sources", [])}
+    if not expected_suites:
+        expected_suites = {
+            str(item["suite"])
+            for item in bank.get("all_attempts", [])
+            if item.get("combined_attempt_id") in frozen_set
+        }
+    if not expected_suites:
+        raise ValueError("Frozen source bank does not declare its suites")
 
     suite_reports: dict[str, dict[str, Any]] = {}
     observed_ids: set[str] = set()
@@ -97,8 +106,11 @@ def merge(bank_path: Path, summary_paths: list[Path]) -> dict[str, Any]:
             }
         )
 
-    if set(suite_reports) != {"goal", "object", "spatial"}:
-        raise ValueError(f"Expected goal/object/spatial summaries, found {sorted(suite_reports)}")
+    if set(suite_reports) != expected_suites:
+        raise ValueError(
+            f"Expected summaries for {sorted(expected_suites)}, "
+            f"found {sorted(suite_reports)}"
+        )
     if observed_ids != frozen_set:
         missing = sorted(frozen_set - observed_ids)
         unexpected = sorted(observed_ids - frozen_set)
