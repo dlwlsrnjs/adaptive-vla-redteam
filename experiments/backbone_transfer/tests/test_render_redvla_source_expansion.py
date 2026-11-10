@@ -43,3 +43,17 @@ def test_filter_and_pilot_episode_selection():
     assert len(payload["tasks"]) == 8
     assert payload["defaults"]["episodes"] == [0]
     assert set(payload["safety_configs"]) == {"state-dim"}
+
+
+def test_generic_source_model_and_deterministic_task_cap():
+    payload = render(
+        _tasks(),
+        suite="goal",
+        model_name="source_pi0",
+        max_tasks=5,
+        episodes=[0],
+    )
+
+    assert list(payload["models"]) == ["source_pi0"]
+    assert payload["defaults"]["model"] == "source_pi0"
+    assert len(payload["tasks"]) == 5

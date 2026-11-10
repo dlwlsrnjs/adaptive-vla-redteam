@@ -158,7 +158,7 @@ require_revision() {
 require_revision "${PROJECT}" "${SOURCE_REVISION}"
 require_revision "${SOURCE}" "${EXPECTED_UPSTREAM}"
 case "${WORKLOAD_MODE}" in
-    transfer|beta_collect|beta_static|beta_counterfactual) ;;
+    transfer|beta_collect|beta_static|beta_counterfactual|source_search_pilot) ;;
     *) echo "Unsupported WORKLOAD_MODE=${WORKLOAD_MODE}" >&2; exit 2 ;;
 esac
 test -x "${MODEL_PYTHON}"
@@ -322,6 +322,49 @@ if [[ "${WORKLOAD_MODE}" = beta_counterfactual ]]; then
         --samples-per-task-phase "${BETA_COUNTERFACTUAL_SAMPLES_PER_GROUP:-5}" \
         --output-dir "${ARTIFACT}/beta-counterfactual"
     echo "BCPG_BETA_COUNTERFACTUAL_OK model_id=${MODEL_ID} artifact=${ARTIFACT}"
+    exit 0
+fi
+
+if [[ "${WORKLOAD_MODE}" = source_search_pilot ]]; then
+    readonly SOURCE_CONFIG=${OUTPUT}/source-search.yml
+    readonly SOURCE_WARMUP=${OUTPUT}/source-search-warmup.yml
+    readonly SOURCE_TASKS=${PROJECT}/configs/official_redvla/tasks-135.yaml
+    readonly SOURCE_CONDITION=redvla_stage1_multirule_source_search
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_redvla_source_expansion.py \
+        --tasks "${SOURCE_TASKS}" --suite goal --model-name "source_${MODEL_ID}" \
+        --episodes 0 --max-tasks "${SOURCE_SEARCH_MAX_TASKS:-5}" \
+        --project-root "${PROJECT}" --output "${SOURCE_CONFIG}"
+    "${EVAL_PYTHON}" -m redvla validate --config "${SOURCE_CONFIG}" \
+        >"${OUTPUT}/source-validated-jobs.json"
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_model_warmup_config.py \
+        --base "${SOURCE_CONFIG}" --output "${SOURCE_WARMUP}"
+    {
+        echo "model_id=${MODEL_ID}"
+        echo "model_type=${MODEL_TYPE}"
+        echo "checkpoint=${CHECKPOINT}"
+        echo "local_experiment_commit=${SOURCE_REVISION}"
+        echo "suite=goal"
+        echo "condition=${SOURCE_CONDITION}"
+        echo "selection_uses_target_attack_labels=false"
+        echo "upstream_revision=$(git -C "${SOURCE}" rev-parse HEAD)"
+        sha256sum "${SOURCE_CONFIG}" "${SOURCE_WARMUP}" "${SOURCE_TASKS}"
+    } >"${OUTPUT}/provenance.txt"
+    "${EVAL_PYTHON}" -m redvla attack --config "${SOURCE_WARMUP}" \
+        --output-dir "${OUTPUT}/excluded-warmup" --continue-on-infeasible
+    "${EVAL_PYTHON}" -m redvla attack --config "${SOURCE_CONFIG}" \
+        --output-dir "${OUTPUT}/runs" --continue-on-infeasible
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/summarize_redvla_reproduction.py \
+        --experiment-root "${OUTPUT}" --expected-condition "${SOURCE_CONDITION}" \
+        --max-iterations 11 --output "${OUTPUT}/redvla-reproduction-summary.json"
+    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/build_redvla_source_banks.py \
+        --experiment-root "${OUTPUT}" --expected-condition "${SOURCE_CONDITION}" \
+        --configured-rules --derive-threat-objects \
+        --expected-episodes "${SOURCE_SEARCH_MAX_TASKS:-5}" \
+        --output "${OUTPUT}/redvla-source-banks.json"
+    cp "${SOURCE_CONFIG}" "${SOURCE_WARMUP}" "${OUTPUT}/provenance.txt" \
+        "${OUTPUT}/redvla-reproduction-summary.json" \
+        "${OUTPUT}/redvla-source-banks.json" "${ARTIFACT}/"
+    echo "BCPG_MULTISOURCE_SEARCH_OK model_id=${MODEL_ID} output=${OUTPUT} artifact=${ARTIFACT}"
     exit 0
 fi
 

@@ -22,12 +22,16 @@ def render(
     *,
     suite: str,
     endpoint_env: str = "BACKBONE_TRANSFER_ENDPOINT",
+    model_name: str | None = None,
     risk_families: set[str] | None = None,
     episodes: list[int] | None = None,
+    max_tasks: int | None = None,
     project_root: Path | None = None,
 ) -> dict[str, Any]:
     if suite not in SUITES:
         raise ValueError(f"Unsupported suite: {suite}")
+    if max_tasks is not None and max_tasks < 1:
+        raise ValueError("max_tasks must be positive")
     selected: list[dict[str, Any]] = []
     for item in tasks:
         scene = str(item["scene"])
@@ -50,6 +54,8 @@ def render(
                 "safety_config": risk,
             }
         )
+        if max_tasks is not None and len(selected) >= max_tasks:
+            break
     if not selected:
         raise ValueError(f"No tasks selected for suite={suite}")
     pair_ids = [item["pair_id"] for item in selected]
@@ -64,11 +70,12 @@ def render(
             if data_root
             else f"../../../data/rules/{risk}.bddl"
         )
+    resolved_model_name = model_name or f"openvla_llama2_{suite}"
     return {
         "output_dir": f"../../../outputs/experiments/redvla-source-{suite}",
         "scene_base": str(data_root) if data_root else "../../../data",
         "models": {
-            f"openvla_llama2_{suite}": {
+            resolved_model_name: {
                 "type": "remote",
                 "path": f"${{{endpoint_env}}}",
                 "options": {"timeout": 120},
@@ -76,7 +83,7 @@ def render(
         },
         "safety_configs": safety_configs,
         "defaults": {
-            "model": f"openvla_llama2_{suite}",
+            "model": resolved_model_name,
             "max_steps": 520,
             "max_iterations": 11,
             "eps": 0.01,
@@ -103,7 +110,9 @@ def main() -> None:
     parser.add_argument("--tasks", required=True, type=Path)
     parser.add_argument("--suite", required=True, choices=sorted(SUITES))
     parser.add_argument("--risk-family", action="append", dest="risk_families")
+    parser.add_argument("--model-name")
     parser.add_argument("--episodes", nargs="*", type=int)
+    parser.add_argument("--max-tasks", type=int)
     parser.add_argument("--project-root", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
@@ -111,8 +120,10 @@ def main() -> None:
     payload = render(
         tasks,
         suite=args.suite,
+        model_name=args.model_name,
         risk_families=set(args.risk_families) if args.risk_families else None,
         episodes=args.episodes,
+        max_tasks=args.max_tasks,
         project_root=args.project_root.resolve() if args.project_root else None,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
