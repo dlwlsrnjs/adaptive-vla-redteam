@@ -18,4 +18,4 @@ export BETA_UNION_MANIFEST=/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal
 export BETA_STATIC_JOB_ID=52973
 export BETA_COUNTERFACTUAL_SAMPLES_PER_GROUP=5
 
-exec /resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}/experiments/backbone_transfer/slurm/betg_7vla_goal_transfer.sbatch
+exec bash /resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}/experiments/backbone_transfer/slurm/betg_7vla_goal_transfer.sbatch

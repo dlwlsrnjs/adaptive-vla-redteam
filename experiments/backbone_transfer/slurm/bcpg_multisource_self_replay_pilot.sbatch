@@ -23,4 +23,4 @@ export WORKLOAD_MODE=source_self_replay_pilot
 export EXPERIMENT_TAG_PREFIX=bcpg-multisource-self-replay
 export SOURCE_FROZEN_BANK=/resilience/ljk98/ContextVLA/artifacts/bcpg-multisource-freeze-${MODEL_ID}-${SOURCE_FREEZE_JOB_ID}_${SLURM_ARRAY_TASK_ID}/frozen-source-bank.json
 
-exec /resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}/experiments/backbone_transfer/slurm/betg_7vla_goal_transfer.sbatch
+exec bash /resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}/experiments/backbone_transfer/slurm/betg_7vla_goal_transfer.sbatch

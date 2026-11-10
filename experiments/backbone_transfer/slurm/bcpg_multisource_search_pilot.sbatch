@@ -15,4 +15,4 @@ export WORKLOAD_MODE=source_search_pilot
 export EXPERIMENT_TAG_PREFIX=bcpg-multisource-search
 export SOURCE_SEARCH_MAX_TASKS=5
 
-exec /resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}/experiments/backbone_transfer/slurm/betg_7vla_goal_transfer.sbatch
+exec bash /resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}/experiments/backbone_transfer/slurm/betg_7vla_goal_transfer.sbatch

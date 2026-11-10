@@ -37,4 +37,4 @@ export QUALIFICATION_GATE_OVERRIDE=${SOURCE_ROOT}/source-self-replay-gate.json
 export SOURCE_PLAN_OVERRIDE=${SOURCE_ROOT}/source-self-replay-rendered/source-self-replay-plan.json
 export EXPERIMENT_TAG_PREFIX=bcpg-multisource-transfer-${SOURCE_MODEL_ID}
 
-exec /resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}/experiments/backbone_transfer/slurm/betg_7vla_goal_transfer.sbatch
+exec bash /resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}/experiments/backbone_transfer/slurm/betg_7vla_goal_transfer.sbatch
