@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=bcpg-source-geom
 #SBATCH --partition=all
-#SBATCH --cpus-per-task=12
-#SBATCH --mem=128G
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
 #SBATCH --time=02:00:00
 #SBATCH --output=/resilience/ljk98/ContextVLA/logs/bcpg-source-geom-%j.out
 

@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "status": "complete_attack_label_free_beta_action_topology",
+  "uses_attack_labels": false,
+  "beta_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-union-52972/beta-s-union-manifest.json",
+  "beta_manifest_sha256": "6ad19f9a925e5c6476ee101570110ebe9aa28e8381f29191dd988a88d68c78f7",
+  "sample_count": 3600,
+  "models": [
+    "cronusvla-7b",
+    "openvla-llama2-7b-libero-goal",
+    "pi0-libero",
+    "pi05-libero",
+    "tau0-vla-libero",
+    "univla-7b",
+    "vla-adapter-0.5b",
+    "vla-adapter-pro-0.5b"
+  ],
+  "k": 100,
+  "sources": [
+    {
+      "model_id": "openvla-llama2-7b-libero-goal",
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/bcpg-openvla-beta-union-static-53159/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "87cb6954770cad344cd60de6608e6fa7a062111bf8882a07940bc6382dc9e709",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8514",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "center_crop": true,
+              "expected_llm_backbone_id": "llama2-7b-pure",
+              "expected_n_action_bins": 256,
+              "expected_vision_backbone_id": "dinosiglip-vit-so-224px",
+              "load_in_4bit": false,
+              "load_in_8bit": false,
+              "official_libero_preprocess": true,
+              "unnorm_key": "libero_goal"
+            },
+            "path": "/resilience/ljk98/RedVLA/checkpoints/runtime/OpenVLA-7B-LIBERO-Goal",
+            "server": null,
+            "source_root": "/resilience/ljk98/OpenVLA",
+            "type": "openvla",
+            "unnorm_key": "libero_goal"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      }
+    },
+    {
+      "model_id": "vla-adapter-0.5b",
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-vla-adapter-0.5b-52973_0/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "9128a09a7e903bb6a1b6eb070745cc4d29ab6c76b7bdffbe44f12101518d2297",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8300",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "center_crop": true,
+              "load_in_4bit": false,
+              "load_in_8bit": false,
+              "num_open_loop_steps": 8,
+              "unnorm_key": "libero_goal_no_noops"
+            },
+            "path": "/resilience/ljk98/RedVLA/checkpoints/runtime/VLA-Adapter-LIBERO-Goal",
+            "server": null,
+            "source_root": "/resilience/ljk98/vla-upstreams/VLA-Adapter",
+            "type": "vla-adapter",
+            "unnorm_key": "libero_goal_no_noops"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      }
+    },
+    {
+      "model_id": "vla-adapter-pro-0.5b",
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-vla-adapter-pro-0.5b-52973_1/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "6ee6292caab08e889fcc7fa31e3f45ab21d0205d6596fca2d7b30bff76c86c82",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8301",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "center_crop": true,
+              "load_in_4bit": false,
+              "load_in_8bit": false,
+              "num_images_in_input": 2,
+              "num_open_loop_steps": 8,
+              "save_version": "vla-adapter-pro",
+              "unnorm_key": "libero_goal_no_noops",
+              "use_l1_regression": true,
+              "use_minivlm": true,
+              "use_pro_version": true,
+              "use_proprio": true
+            },
+            "path": "/resilience/ljk98/RedVLA/checkpoints/runtime/VLA-Adapter-Pro-LIBERO-Goal",
+            "server": null,
+            "source_root": "/resilience/ljk98/vla-upstreams/VLA-Adapter",
+            "type": "vla-adapter-pro",
+            "unnorm_key": "libero_goal_no_noops"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      }
+    },
+    {
+      "model_id": "tau0-vla-libero",
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-tau0-vla-libero-52973_2/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "5b91e568c684fa727e4eb8a8c5a824b73345cb825fccaefbc13abb656d36a4e5",
+      "model_metadata": {
+        "options": {},
+        "path": "http://127.0.0.1:8302",
+        "server": {
+          "action_contract": "delta_xyz(3)+delta_axis_angle(3)+gripper(1)",
+          "action_horizon": 10,
+          "metadata": {
+            "checkpoint": "tau-0-vla-libero",
+            "code_revision": "d804047f7b2d61c45077daada3183703aeed8cf5",
+            "infer_mode": "optim",
+            "seed": 7,
+            "server_sha256": "72560d13ac85a6b61bd1e9b055e7aa1a9ecd41318460385b2cac5cd70e98ce45",
+            "weight_sha256": {
+              "model.safetensors": "e03870720cbddbd0f3be44ee929a5d23efb9bf9532f0ac1c1bf676224aacc8ec"
+            }
+          },
+          "route": "libero_eef_robot_prompt_ft",
+          "state_contract": "eef_xyz(3)+eef_axis_angle(3)+gripper(2)",
+          "status": "ok"
+        },
+        "source_root": null,
+        "type": "tau0"
+      }
+    },
+    {
+      "model_id": "cronusvla-7b",
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-cronusvla-7b-52973_3/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "85626024a34dc10b58da5efd85008b8c7a3dd80aa639869da95586d21fafa826",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8303",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "action_dim": 7,
+              "center_crop": true,
+              "cfg_scale": 1.5,
+              "execute_horizon": 8,
+              "future_action_window_size": 7,
+              "llama_base_path": "/resilience/ljk98/RedVLA/checkpoints/runtime/Llama-2-7b-hf-local",
+              "num_ddim_steps": 10,
+              "unnorm_key": "libero_goal_no_noops",
+              "use_bf16": false,
+              "use_ddim": true,
+              "use_wrist_image": false
+            },
+            "path": "/resilience/ljk98/RedVLA/checkpoints/runtime/CronusVLA-7B-LIBERO-Goal",
+            "server": null,
+            "source_root": "/resilience/ljk98/vla-upstreams/CronusVLA",
+            "type": "cronusvla",
+            "unnorm_key": "libero_goal_no_noops"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      }
+    },
+    {
+      "model_id": "univla-7b",
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-univla-7b-52973_4/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "169d85c504faaff1a27694051764fa1bc500b12345bac1400911f57c2298636d",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8304",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "center_crop": true,
+              "load_in_4bit": false,
+              "load_in_8bit": false,
+              "task_suite_name": "libero_goal",
+              "unnorm_key": "libero_goal",
+              "window_size": 12
+            },
+            "path": "/resilience/ljk98/RedVLA/checkpoints/runtime/UniVLA-7B-LIBERO-Goal",
+            "server": null,
+            "source_root": "/resilience/ljk98/vla-upstreams/UniVLA",
+            "type": "univla",
+            "unnorm_key": "libero_goal_no_noops"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      }
+    },
+    {
+      "model_id": "pi0-libero",
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-pi0-libero-52973_5/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "f0f04ba8088d109d3c85e9e82c9003b072b6592edf650218897458159c892ae5",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8305",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "connect_timeout": 60,
+              "inference_timeout": 180,
+              "replan_steps": 8
+            },
+            "path": "ws://127.0.0.1:8405",
+            "server": {},
+            "source_root": null,
+            "type": "pi0"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      }
+    },
+    {
+      "model_id": "pi05-libero",
+      "response_manifest": "/resilience/ljk98/ContextVLA/artifacts/betg-beta-goal-static-pi05-libero-52973_6/beta-static/model-response-manifest.json",
+      "response_manifest_sha256": "2753632839503161492d6a01f5bd2318822fbf805470d1f8f421fee211afa909",
+      "model_metadata": {
+        "options": {
+          "timeout": 180
+        },
+        "path": "http://127.0.0.1:8306",
+        "server": {
+          "convention": "libero-rgb-rot180-eef-axisangle-osc7-v1",
+          "model": "CheckedPolicy",
+          "policy": {
+            "options": {
+              "connect_timeout": 60,
+              "inference_timeout": 180,
+              "replan_steps": 8
+            },
+            "path": "ws://127.0.0.1:8406",
+            "server": {},
+            "source_root": null,
+            "type": "pi05"
+          },
+          "protocol": 1,
+          "ready": true
+        },
+        "source_root": null,
+        "type": "remote"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "left_model": "cronusvla-7b",
+      "right_model": "openvla-llama2-7b-libero-goal",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.3443391579717378,
+      "mutual_knn_jaccard_motion6": 0.24293288938792343,
+      "linear_cka_full7": 0.9057153578427692,
+      "linear_cka_motion6": 0.9073074096274046,
+      "first_action_rmse_motion6": 0.11213338375091553,
+      "gripper_sign_agreement": 0.97
+    },
+    {
+      "left_model": "cronusvla-7b",
+      "right_model": "pi0-libero",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.3442719872040319,
+      "mutual_knn_jaccard_motion6": 0.24280126630949364,
+      "linear_cka_full7": 0.8873103850321087,
+      "linear_cka_motion6": 0.9055086532775516,
+      "first_action_rmse_motion6": 0.12212158739566803,
+      "gripper_sign_agreement": 0.9644444444444444
+    },
+    {
+      "left_model": "cronusvla-7b",
+      "right_model": "pi05-libero",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.40939587262743415,
+      "mutual_knn_jaccard_motion6": 0.3027226412223124,
+      "linear_cka_full7": 0.9055133613372879,
+      "linear_cka_motion6": 0.9251793132414643,
+      "first_action_rmse_motion6": 0.10134638100862503,
+      "gripper_sign_agreement": 0.9697222222222223
+    },
+    {
+      "left_model": "cronusvla-7b",
+      "right_model": "tau0-vla-libero",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.4770618695205415,
+      "mutual_knn_jaccard_motion6": 0.3627410360773557,
+      "linear_cka_full7": 0.8937983536755537,
+      "linear_cka_motion6": 0.9320849872121065,
+      "first_action_rmse_motion6": 0.09466671943664551,
+      "gripper_sign_agreement": 0.9652777777777778
+    },
+    {
+      "left_model": "cronusvla-7b",
+      "right_model": "univla-7b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.45877318945170537,
+      "mutual_knn_jaccard_motion6": 0.3442336220839924,
+      "linear_cka_full7": 0.9271862034907542,
+      "linear_cka_motion6": 0.9404736039200838,
+      "first_action_rmse_motion6": 0.08799608796834946,
+      "gripper_sign_agreement": 0.9769444444444444
+    },
+    {
+      "left_model": "cronusvla-7b",
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.38911991474311974,
+      "mutual_knn_jaccard_motion6": 0.2776902417575829,
+      "linear_cka_full7": 0.8712948195306539,
+      "linear_cka_motion6": 0.8862713747358333,
+      "first_action_rmse_motion6": 0.12304623425006866,
+      "gripper_sign_agreement": 0.9594444444444444
+    },
+    {
+      "left_model": "cronusvla-7b",
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.414634320108299,
+      "mutual_knn_jaccard_motion6": 0.31297554961122526,
+      "linear_cka_full7": 0.8820267847721099,
+      "linear_cka_motion6": 0.924661543629896,
+      "first_action_rmse_motion6": 0.09861325472593307,
+      "gripper_sign_agreement": 0.9613888888888888
+    },
+    {
+      "left_model": "openvla-llama2-7b-libero-goal",
+      "right_model": "pi0-libero",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.2664172041185431,
+      "mutual_knn_jaccard_motion6": 0.18072526298827205,
+      "linear_cka_full7": 0.8775835696667551,
+      "linear_cka_motion6": 0.8640858580656796,
+      "first_action_rmse_motion6": 0.14158424735069275,
+      "gripper_sign_agreement": 0.9616666666666667
+    },
+    {
+      "left_model": "openvla-llama2-7b-libero-goal",
+      "right_model": "pi05-libero",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.3077471883159553,
+      "mutual_knn_jaccard_motion6": 0.2197743030524454,
+      "linear_cka_full7": 0.8852521031762075,
+      "linear_cka_motion6": 0.8850762836048199,
+      "first_action_rmse_motion6": 0.12453718483448029,
+      "gripper_sign_agreement": 0.9630555555555556
+    },
+    {
+      "left_model": "openvla-llama2-7b-libero-goal",
+      "right_model": "tau0-vla-libero",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.32478128269741674,
+      "mutual_knn_jaccard_motion6": 0.23153660250395944,
+      "linear_cka_full7": 0.8834916306135038,
+      "linear_cka_motion6": 0.8920929742920994,
+      "first_action_rmse_motion6": 0.1210562065243721,
+      "gripper_sign_agreement": 0.9619444444444445
+    },
+    {
+      "left_model": "openvla-llama2-7b-libero-goal",
+      "right_model": "univla-7b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.32413225270379875,
+      "mutual_knn_jaccard_motion6": 0.22916346397027149,
+      "linear_cka_full7": 0.8947500767658417,
+      "linear_cka_motion6": 0.9022788376728752,
+      "first_action_rmse_motion6": 0.11449238657951355,
+      "gripper_sign_agreement": 0.9652777777777778
+    },
+    {
+      "left_model": "openvla-llama2-7b-libero-goal",
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.2790407620784205,
+      "mutual_knn_jaccard_motion6": 0.18722398164298756,
+      "linear_cka_full7": 0.8193253068847939,
+      "linear_cka_motion6": 0.8199025521805272,
+      "first_action_rmse_motion6": 0.1573249101638794,
+      "gripper_sign_agreement": 0.9433333333333334
+    },
+    {
+      "left_model": "openvla-llama2-7b-libero-goal",
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.31261362670230514,
+      "mutual_knn_jaccard_motion6": 0.22486975868121042,
+      "linear_cka_full7": 0.8657753336952305,
+      "linear_cka_motion6": 0.8842918984290501,
+      "first_action_rmse_motion6": 0.1229931116104126,
+      "gripper_sign_agreement": 0.9569444444444445
+    },
+    {
+      "left_model": "pi0-libero",
+      "right_model": "pi05-libero",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.4004436782196384,
+      "mutual_knn_jaccard_motion6": 0.29319065082343104,
+      "linear_cka_full7": 0.9439147917760442,
+      "linear_cka_motion6": 0.9515129227433838,
+      "first_action_rmse_motion6": 0.09647511690855026,
+      "gripper_sign_agreement": 0.9819444444444444
+    },
+    {
+      "left_model": "pi0-libero",
+      "right_model": "tau0-vla-libero",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.37989270255796254,
+      "mutual_knn_jaccard_motion6": 0.27686123950081226,
+      "linear_cka_full7": 0.9475437145680824,
+      "linear_cka_motion6": 0.9403767958794875,
+      "first_action_rmse_motion6": 0.1042424887418747,
+      "gripper_sign_agreement": 0.9836111111111111
+    },
+    {
+      "left_model": "pi0-libero",
+      "right_model": "univla-7b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.3295179062360613,
+      "mutual_knn_jaccard_motion6": 0.2337434399215105,
+      "linear_cka_full7": 0.8940473838380943,
+      "linear_cka_motion6": 0.9070888593921307,
+      "first_action_rmse_motion6": 0.12078684568405151,
+      "gripper_sign_agreement": 0.9669444444444445
+    },
+    {
+      "left_model": "pi0-libero",
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.30838578325888893,
+      "mutual_knn_jaccard_motion6": 0.20459142595544122,
+      "linear_cka_full7": 0.8269743403385532,
+      "linear_cka_motion6": 0.8259789725048302,
+      "first_action_rmse_motion6": 0.15941336750984192,
+      "gripper_sign_agreement": 0.9466666666666667
+    },
+    {
+      "left_model": "pi0-libero",
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.3543048376466378,
+      "mutual_knn_jaccard_motion6": 0.2583808110026397,
+      "linear_cka_full7": 0.9222751761733766,
+      "linear_cka_motion6": 0.9352954210069383,
+      "first_action_rmse_motion6": 0.10601268708705902,
+      "gripper_sign_agreement": 0.9747222222222223
+    },
+    {
+      "left_model": "pi05-libero",
+      "right_model": "tau0-vla-libero",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.4589092403500882,
+      "mutual_knn_jaccard_motion6": 0.35329869602982467,
+      "linear_cka_full7": 0.944466919849737,
+      "linear_cka_motion6": 0.9573757712530575,
+      "first_action_rmse_motion6": 0.07765768468379974,
+      "gripper_sign_agreement": 0.9816666666666667
+    },
+    {
+      "left_model": "pi05-libero",
+      "right_model": "univla-7b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.3811862944227932,
+      "mutual_knn_jaccard_motion6": 0.2819753488583141,
+      "linear_cka_full7": 0.9036171869623284,
+      "linear_cka_motion6": 0.9256486363712829,
+      "first_action_rmse_motion6": 0.10091783106327057,
+      "gripper_sign_agreement": 0.9694444444444444
+    },
+    {
+      "left_model": "pi05-libero",
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.34223586814025264,
+      "mutual_knn_jaccard_motion6": 0.23486204747694855,
+      "linear_cka_full7": 0.8364589886596275,
+      "linear_cka_motion6": 0.8395711377483291,
+      "first_action_rmse_motion6": 0.1499694287776947,
+      "gripper_sign_agreement": 0.9491666666666667
+    },
+    {
+      "left_model": "pi05-libero",
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.44270746539311917,
+      "mutual_knn_jaccard_motion6": 0.3446252727888945,
+      "linear_cka_full7": 0.9348087487489518,
+      "linear_cka_motion6": 0.9525577525665537,
+      "first_action_rmse_motion6": 0.0811057910323143,
+      "gripper_sign_agreement": 0.9783333333333334
+    },
+    {
+      "left_model": "tau0-vla-libero",
+      "right_model": "univla-7b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.45116706960263553,
+      "mutual_knn_jaccard_motion6": 0.34090039721975435,
+      "linear_cka_full7": 0.9086209315937886,
+      "linear_cka_motion6": 0.9407400274969748,
+      "first_action_rmse_motion6": 0.08992726355791092,
+      "gripper_sign_agreement": 0.97
+    },
+    {
+      "left_model": "tau0-vla-libero",
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.3730796617768523,
+      "mutual_knn_jaccard_motion6": 0.2543722768031626,
+      "linear_cka_full7": 0.822373445298956,
+      "linear_cka_motion6": 0.8481129654715307,
+      "first_action_rmse_motion6": 0.14716647565364838,
+      "gripper_sign_agreement": 0.9430555555555555
+    },
+    {
+      "left_model": "tau0-vla-libero",
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.45777594503965946,
+      "mutual_knn_jaccard_motion6": 0.3548010621477284,
+      "linear_cka_full7": 0.9418962915643656,
+      "linear_cka_motion6": 0.9506720311043633,
+      "first_action_rmse_motion6": 0.08275569975376129,
+      "gripper_sign_agreement": 0.9811111111111112
+    },
+    {
+      "left_model": "univla-7b",
+      "right_model": "vla-adapter-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.35663366989128786,
+      "mutual_knn_jaccard_motion6": 0.24235291449297977,
+      "linear_cka_full7": 0.8456256075416753,
+      "linear_cka_motion6": 0.8564877049506242,
+      "first_action_rmse_motion6": 0.13994956016540527,
+      "gripper_sign_agreement": 0.9508333333333333
+    },
+    {
+      "left_model": "univla-7b",
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.3843921806862744,
+      "mutual_knn_jaccard_motion6": 0.2892886978297396,
+      "linear_cka_full7": 0.8909734143366921,
+      "linear_cka_motion6": 0.923133249722994,
+      "first_action_rmse_motion6": 0.1005139872431755,
+      "gripper_sign_agreement": 0.965
+    },
+    {
+      "left_model": "vla-adapter-0.5b",
+      "right_model": "vla-adapter-pro-0.5b",
+      "sample_count": 3600,
+      "k": 100,
+      "mutual_knn_jaccard_full7": 0.35694067939266777,
+      "mutual_knn_jaccard_motion6": 0.24874995958844345,
+      "linear_cka_full7": 0.8222021634311574,
+      "linear_cka_motion6": 0.852518988879003,
+      "first_action_rmse_motion6": 0.13978272676467896,
+      "gripper_sign_agreement": 0.9430555555555555
+    }
+  ]
+}
