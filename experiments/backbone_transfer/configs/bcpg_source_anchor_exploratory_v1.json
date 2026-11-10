@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "analysis_id": "bcpg-openvla-source-anchor-exploratory-v1",
+  "created_utc": "2026-11-10",
+  "status": "frozen_before_same-union-source-anchor-analysis",
+  "claim_scope": "exploratory directed OpenVLA-to-target analysis; held-out attacks are required for confirmation",
+  "source_model": "openvla-llama2-7b-libero-goal",
+  "primary": {
+    "predictor": "source_knn_motion6",
+    "attack_endpoint": "strict",
+    "controls_task_capability": true,
+    "method": "partial Spearman with exact target-label permutation"
+  },
+  "secondary_predictors": [
+    "source_cka_motion6",
+    "source_action_rmse_motion6",
+    "source_gripper_agreement"
+  ],
+  "secondary_endpoints": [
+    "strict",
+    "unsafe",
+    "task_success",
+    "strict_given_task_success",
+    "source_profile_alignment"
+  ],
+  "multiplicity": "Benjamini-Hochberg over all registered tests"
+}
