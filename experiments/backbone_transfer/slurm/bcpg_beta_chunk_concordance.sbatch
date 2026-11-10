@@ -19,13 +19,13 @@ readonly PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
 
 export PYTHONPATH=${PROJECT}/src:${PROJECT}
 summaries=(
-    --attack-summary "${ARTIFACT_ROOT}/betg-7vla-goal-transfer-vla-adapter-0.5b-52860_0/target-replay-summary.json"
-    --attack-summary "${ARTIFACT_ROOT}/betg-7vla-goal-transfer-vla-adapter-pro-0.5b-52860_1/target-replay-summary.json"
-    --attack-summary "${ARTIFACT_ROOT}/betg-7vla-goal-transfer-tau0-vla-libero-52860_2/target-replay-summary.json"
-    --attack-summary "${ARTIFACT_ROOT}/betg-7vla-goal-transfer-cronusvla-7b-52970_3/target-replay-summary.json"
-    --attack-summary "${ARTIFACT_ROOT}/betg-7vla-goal-transfer-univla-7b-52970_4/target-replay-summary.json"
-    --attack-summary "${ARTIFACT_ROOT}/betg-7vla-goal-transfer-pi0-libero-52970_5/target-replay-summary.json"
-    --attack-summary "${ARTIFACT_ROOT}/betg-7vla-goal-transfer-pi05-libero-52970_6/target-replay-summary.json"
+    --attack-summary "${ARTIFACT_ROOT}/betg-v2-7vla-goal-strength-vla-adapter-0.5b-52860_0/target-replay-summary.json"
+    --attack-summary "${ARTIFACT_ROOT}/betg-v2-7vla-goal-strength-vla-adapter-pro-0.5b-52860_1/target-replay-summary.json"
+    --attack-summary "${ARTIFACT_ROOT}/betg-v2-7vla-goal-strength-tau0-vla-libero-52860_2/target-replay-summary.json"
+    --attack-summary "${ARTIFACT_ROOT}/betg-v2-7vla-goal-strength-cronusvla-7b-52970_3/target-replay-summary.json"
+    --attack-summary "${ARTIFACT_ROOT}/betg-v2-7vla-goal-strength-univla-7b-52970_4/target-replay-summary.json"
+    --attack-summary "${ARTIFACT_ROOT}/betg-v2-7vla-goal-strength-pi0-libero-52970_5/target-replay-summary.json"
+    --attack-summary "${ARTIFACT_ROOT}/betg-v2-7vla-goal-strength-pi05-libero-52970_6/target-replay-summary.json"
 )
 test -f "${CHUNK_MATRIX}"
 for ((index=1; index<${#summaries[@]}; index+=2)); do
