@@ -22,7 +22,7 @@ case "${SLURM_ARRAY_TASK_ID}" in
 esac
 
 readonly SEARCH_TAG=bcpg-multisource-search-${MODEL_ID}-${SOURCE_SEARCH_JOB_ID}_${SLURM_ARRAY_TASK_ID}
-readonly INPUT=${STORAGE}/ContextVLA/artifacts/${SEARCH_TAG}/redvla-source-banks.json
+readonly INPUT=${STORAGE}/ContextVLA/outputs/experiments/${SEARCH_TAG}/redvla-source-banks.json
 readonly TAG=bcpg-multisource-freeze-${MODEL_ID}-${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}
 readonly OUTPUT=${STORAGE}/ContextVLA/artifacts/${TAG}
 readonly BANK=${OUTPUT}/frozen-source-bank.json
