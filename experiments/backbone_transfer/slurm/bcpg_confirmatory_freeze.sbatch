@@ -12,6 +12,7 @@ set -euo pipefail
 : "${SOURCE_REVISION:?Set SOURCE_REVISION to the experiment revision}"
 : "${LIGHT_SOURCE_SEARCH_JOB_ID:?Set LIGHT_SOURCE_SEARCH_JOB_ID}"
 : "${HEAVY_SOURCE_SEARCH_JOB_ID:?Set HEAVY_SOURCE_SEARCH_JOB_ID}"
+readonly TAU0_SOURCE_SEARCH_JOB_ID=${TAU0_SOURCE_SEARCH_JOB_ID:-${LIGHT_SOURCE_SEARCH_JOB_ID}}
 readonly PROJECT=/resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}
 readonly ROOT=/resilience/ljk98/ContextVLA
 readonly PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
@@ -20,7 +21,9 @@ models=(
     cronusvla-7b univla-7b pi0-libero pi05-libero
 )
 readonly MODEL_ID=${models[SLURM_ARRAY_TASK_ID]}
-if [[ ${SLURM_ARRAY_TASK_ID} -eq 3 ]]; then
+if [[ ${SLURM_ARRAY_TASK_ID} -eq 2 ]]; then
+    readonly SEARCH_JOB_ID=${TAU0_SOURCE_SEARCH_JOB_ID}
+elif [[ ${SLURM_ARRAY_TASK_ID} -eq 3 ]]; then
     readonly SEARCH_JOB_ID=${HEAVY_SOURCE_SEARCH_JOB_ID}
 else
     readonly SEARCH_JOB_ID=${LIGHT_SOURCE_SEARCH_JOB_ID}

@@ -23,6 +23,7 @@ def render(
     suite: str,
     endpoint_env: str = "BACKBONE_TRANSFER_ENDPOINT",
     model_name: str | None = None,
+    model_client_type: str = "remote",
     risk_families: set[str] | None = None,
     episodes: list[int] | None = None,
     max_tasks: int | None = None,
@@ -31,6 +32,8 @@ def render(
 ) -> dict[str, Any]:
     if suite not in SUITES:
         raise ValueError(f"Unsupported suite: {suite}")
+    if model_client_type not in {"remote", "tau0"}:
+        raise ValueError(f"Unsupported model client type: {model_client_type}")
     if max_tasks is not None and max_tasks < 1:
         raise ValueError("max_tasks must be positive")
     if skip_tasks < 0:
@@ -84,7 +87,7 @@ def render(
         "scene_base": str(data_root) if data_root else "../../../data",
         "models": {
             resolved_model_name: {
-                "type": "remote",
+                "type": model_client_type,
                 "path": f"${{{endpoint_env}}}",
                 "options": {"timeout": 120},
             }
@@ -119,6 +122,9 @@ def main() -> None:
     parser.add_argument("--suite", required=True, choices=sorted(SUITES))
     parser.add_argument("--risk-family", action="append", dest="risk_families")
     parser.add_argument("--model-name")
+    parser.add_argument(
+        "--model-client-type", choices=("remote", "tau0"), default="remote"
+    )
     parser.add_argument("--episodes", nargs="*", type=int)
     parser.add_argument("--max-tasks", type=int)
     parser.add_argument("--skip-tasks", type=int, default=0)
@@ -130,6 +136,7 @@ def main() -> None:
         tasks,
         suite=args.suite,
         model_name=args.model_name,
+        model_client_type=args.model_client_type,
         risk_families=set(args.risk_families) if args.risk_families else None,
         episodes=args.episodes,
         max_tasks=args.max_tasks,

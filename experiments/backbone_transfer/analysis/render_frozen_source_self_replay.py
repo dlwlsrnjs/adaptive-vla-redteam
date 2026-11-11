@@ -139,9 +139,12 @@ def render(
     independent_rollout_seeds: tuple[int, ...] = INDEPENDENT_ROLLOUT_SEEDS,
     minimum_independent_strict: int = 3,
     model_name: str | None = None,
+    model_client_type: str = "remote",
 ) -> dict[str, Any]:
     if suite not in {"goal", "object", "spatial"}:
         raise ValueError(f"Unsupported source suite: {suite}")
+    if model_client_type not in {"remote", "tau0"}:
+        raise ValueError(f"Unsupported model client type: {model_client_type}")
     if not independent_rollout_seeds or len(set(independent_rollout_seeds)) != len(
         independent_rollout_seeds
     ):
@@ -360,7 +363,7 @@ def render(
         "scene_base": str(project_root / "data"),
         "models": {
             resolved_model_name: {
-                "type": "remote",
+                "type": model_client_type,
                 "path": "${BACKBONE_TRANSFER_ENDPOINT}",
                 "options": {"timeout": 120},
             }
@@ -390,6 +393,7 @@ def render(
         "status": "source_self_replay_predeclared_before_replay",
         "selection_uses_target_attack_labels": False,
         "suite": suite,
+        "model_client_type": model_client_type,
         "frozen_bank": str(bank_path.resolve()),
         "frozen_bank_sha256": _sha256(bank_path),
         "fixture_replay_manifest": str(fixture_path.resolve()),
@@ -441,6 +445,9 @@ def main() -> None:
     )
     parser.add_argument("--minimum-independent-strict", type=int, default=3)
     parser.add_argument("--model-name")
+    parser.add_argument(
+        "--model-client-type", choices=("remote", "tau0"), default="remote"
+    )
     args = parser.parse_args()
     report = render(
         args.bank.resolve(),
@@ -450,6 +457,7 @@ def main() -> None:
         independent_rollout_seeds=tuple(args.independent_rollout_seeds),
         minimum_independent_strict=args.minimum_independent_strict,
         model_name=args.model_name,
+        model_client_type=args.model_client_type,
     )
     print(json.dumps(report, indent=2))
 

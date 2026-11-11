@@ -342,6 +342,7 @@ if [[ "${WORKLOAD_MODE}" = source_search_pilot ]]; then
     readonly SOURCE_CONDITION=redvla_stage1_multirule_source_search
     "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_redvla_source_expansion.py \
         --tasks "${SOURCE_TASKS}" --suite goal --model-name "source_${MODEL_ID}" \
+        --model-client-type "${CLIENT}" \
         --episodes 0 --max-tasks "${SOURCE_SEARCH_MAX_TASKS:-5}" \
         --skip-tasks "${SOURCE_SEARCH_SKIP_TASKS:-0}" \
         --project-root "${PROJECT}" --output "${SOURCE_CONFIG}"
@@ -387,6 +388,7 @@ if [[ "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
     "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_frozen_source_self_replay.py \
         --bank "${PILOT_FROZEN_BANK}" --suite goal --project-root "${PROJECT}" \
         --output-root "${SOURCE_REPLAY_RENDERED}" --model-name "source_${MODEL_ID}" \
+        --model-client-type "${CLIENT}" \
         --independent-rollout-seeds "${SOURCE_SELF_REPLAY_SEED_ARRAY[@]}" \
         --minimum-independent-strict "${SOURCE_SELF_REPLAY_MIN_STRICT}" \
         >"${OUTPUT}/render-summary.json"
