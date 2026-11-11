@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-#SBATCH --job-name=bcpg-confirm-self
+#SBATCH --job-name=bcpg-confirm-self-light
 #SBATCH --partition=h200
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=96G
+#SBATCH --mem=40G
 #SBATCH --time=12:00:00
-#SBATCH --array=0-6%4
-#SBATCH --output=/resilience/ljk98/ContextVLA/logs/bcpg-confirm-self-%A_%a.out
+#SBATCH --array=0-2,4-6%2
+#SBATCH --output=/resilience/ljk98/ContextVLA/logs/bcpg-confirm-self-light-%A_%a.out
 
 set -euo pipefail
 

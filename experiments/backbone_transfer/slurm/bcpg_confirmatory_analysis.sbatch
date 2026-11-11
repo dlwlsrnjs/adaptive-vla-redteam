@@ -9,7 +9,8 @@
 set -euo pipefail
 
 : "${SOURCE_REVISION:?Set SOURCE_REVISION to the analysis revision}"
-: "${TARGET_REPLAY_JOB_ID:?Set TARGET_REPLAY_JOB_ID to the 49-task replay array}"
+: "${LIGHT_TARGET_REPLAY_JOB_ID:?Set LIGHT_TARGET_REPLAY_JOB_ID}"
+: "${HEAVY_TARGET_REPLAY_JOB_ID:?Set HEAVY_TARGET_REPLAY_JOB_ID}"
 readonly PROJECT=/resilience/ljk98/ContextVLA-snapshots/${SOURCE_REVISION}
 readonly ROOT=/resilience/ljk98/ContextVLA
 readonly PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
@@ -26,7 +27,12 @@ for source_index in "${!models[@]}"; do
     for target_index in "${!models[@]}"; do
         target=${models[target_index]}
         task_id=$((source_index * 7 + target_index))
-        path=${ROOT}/artifacts/bcpg-confirmatory-transfer-${source}-${target}-${TARGET_REPLAY_JOB_ID}_${task_id}/target-replay-summary.json
+        if [[ ${target_index} -eq 3 ]]; then
+            target_job_id=${HEAVY_TARGET_REPLAY_JOB_ID}
+        else
+            target_job_id=${LIGHT_TARGET_REPLAY_JOB_ID}
+        fi
+        path=${ROOT}/artifacts/bcpg-confirmatory-transfer-${source}-${target}-${target_job_id}_${task_id}/target-replay-summary.json
         test -f "${path}"
         results+=(--result "${source}:${target}:${path}")
     done
