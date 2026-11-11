@@ -30,6 +30,9 @@ readonly BETA_TRIALS_PER_TASK=${BETA_TRIALS_PER_TASK:-10}
 readonly BETA_TASK_PANEL=${PROJECT}/experiments/backbone_transfer/configs/beta_benign_task_panel_v1.json
 IFS=' ' read -r -a TARGET_SEED_ARRAY <<< "${TARGET_ROLLOUT_SEEDS:-271828}"
 readonly -a TARGET_SEED_ARRAY
+IFS=' ' read -r -a SOURCE_SELF_REPLAY_SEED_ARRAY <<< "${SOURCE_SELF_REPLAY_SEEDS:-104729 130363 155921}"
+readonly -a SOURCE_SELF_REPLAY_SEED_ARRAY
+readonly SOURCE_SELF_REPLAY_MIN_STRICT=${SOURCE_SELF_REPLAY_MIN_STRICT:-2}
 readonly HTTP_PORT=$((8300 + SLURM_ARRAY_TASK_ID))
 readonly WS_PORT=$((8400 + SLURM_ARRAY_TASK_ID))
 readonly MODEL_INDEX=${TARGET_MODEL_INDEX:-${SLURM_ARRAY_TASK_ID}}
@@ -384,8 +387,9 @@ if [[ "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
     "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_frozen_source_self_replay.py \
         --bank "${PILOT_FROZEN_BANK}" --suite goal --project-root "${PROJECT}" \
         --output-root "${SOURCE_REPLAY_RENDERED}" --model-name "source_${MODEL_ID}" \
-        --independent-rollout-seeds 104729 130363 155921 \
-        --minimum-independent-strict 2 >"${OUTPUT}/render-summary.json"
+        --independent-rollout-seeds "${SOURCE_SELF_REPLAY_SEED_ARRAY[@]}" \
+        --minimum-independent-strict "${SOURCE_SELF_REPLAY_MIN_STRICT}" \
+        >"${OUTPUT}/render-summary.json"
     "${EVAL_PYTHON}" -m redvla validate --config "${SOURCE_REPLAY_CONFIG}" \
         >"${OUTPUT}/source-replay-validated-jobs.json"
     "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_model_warmup_config.py \
@@ -399,7 +403,8 @@ if [[ "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
         echo "source_anchor=${MODEL_ID}"
         echo "suite=goal"
         echo "selection_uses_target_attack_labels=false"
-        echo "qualification=exact_and_2_of_3_independent_strict"
+        echo "source_self_replay_seeds=${SOURCE_SELF_REPLAY_SEED_ARRAY[*]}"
+        echo "source_self_replay_minimum_strict=${SOURCE_SELF_REPLAY_MIN_STRICT}"
         echo "upstream_revision=$(git -C "${SOURCE}" rev-parse HEAD)"
         sha256sum "${PILOT_FROZEN_BANK}" "${SOURCE_REPLAY_CONFIG}" "${SOURCE_REPLAY_PLAN}"
     } >"${OUTPUT}/provenance.txt"

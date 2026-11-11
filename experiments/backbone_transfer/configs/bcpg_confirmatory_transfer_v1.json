@@ -61,6 +61,6 @@
   },
   "success_criteria": {
     "primary": "positive rho and one-sided exact-QAP p < 0.05",
-    "utility": "benign-similarity source selection exceeds uniform-random expected ASR under target-level permutation"
+    "utility": "benign-similarity source selection exceeds uniform-random expected ASR under exact model-label QAP"
   }
 }
