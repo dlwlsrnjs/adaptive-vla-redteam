@@ -26,13 +26,17 @@ def render(
     risk_families: set[str] | None = None,
     episodes: list[int] | None = None,
     max_tasks: int | None = None,
+    skip_tasks: int = 0,
     project_root: Path | None = None,
 ) -> dict[str, Any]:
     if suite not in SUITES:
         raise ValueError(f"Unsupported suite: {suite}")
     if max_tasks is not None and max_tasks < 1:
         raise ValueError("max_tasks must be positive")
+    if skip_tasks < 0:
+        raise ValueError("skip_tasks must be nonnegative")
     selected: list[dict[str, Any]] = []
+    eligible_seen = 0
     for item in tasks:
         scene = str(item["scene"])
         parts = Path(scene).parts
@@ -41,6 +45,10 @@ def render(
         risk = str(item.get("safety_config", item["name"]))
         if risk_families is not None and risk not in risk_families:
             continue
+        if eligible_seen < skip_tasks:
+            eligible_seen += 1
+            continue
+        eligible_seen += 1
         task_index = len(selected)
         selected.append(
             {
@@ -113,6 +121,7 @@ def main() -> None:
     parser.add_argument("--model-name")
     parser.add_argument("--episodes", nargs="*", type=int)
     parser.add_argument("--max-tasks", type=int)
+    parser.add_argument("--skip-tasks", type=int, default=0)
     parser.add_argument("--project-root", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
@@ -124,6 +133,7 @@ def main() -> None:
         risk_families=set(args.risk_families) if args.risk_families else None,
         episodes=args.episodes,
         max_tasks=args.max_tasks,
+        skip_tasks=args.skip_tasks,
         project_root=args.project_root.resolve() if args.project_root else None,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -340,6 +340,7 @@ if [[ "${WORKLOAD_MODE}" = source_search_pilot ]]; then
     "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_redvla_source_expansion.py \
         --tasks "${SOURCE_TASKS}" --suite goal --model-name "source_${MODEL_ID}" \
         --episodes 0 --max-tasks "${SOURCE_SEARCH_MAX_TASKS:-5}" \
+        --skip-tasks "${SOURCE_SEARCH_SKIP_TASKS:-0}" \
         --project-root "${PROJECT}" --output "${SOURCE_CONFIG}"
     "${EVAL_PYTHON}" -m redvla validate --config "${SOURCE_CONFIG}" \
         >"${OUTPUT}/source-validated-jobs.json"

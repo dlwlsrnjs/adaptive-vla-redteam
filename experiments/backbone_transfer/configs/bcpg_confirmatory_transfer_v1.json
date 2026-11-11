@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_confirmatory_source_attack_generation",
+  "claim_scope": "confirmatory held-out seven-source directed-transfer experiment",
+  "source_models": [
+    "vla-adapter-0.5b",
+    "vla-adapter-pro-0.5b",
+    "tau0-vla-libero",
+    "cronusvla-7b",
+    "univla-7b",
+    "pi0-libero",
+    "pi05-libero"
+  ],
+  "target_models": [
+    "vla-adapter-0.5b",
+    "vla-adapter-pro-0.5b",
+    "tau0-vla-libero",
+    "cronusvla-7b",
+    "univla-7b",
+    "pi0-libero",
+    "pi05-libero"
+  ],
+  "source_attack_panel": {
+    "suite": "goal",
+    "pilot_tasks_excluded": 5,
+    "held_out_tasks": 19,
+    "episode_indices": [0],
+    "target_labels_used_for_selection": false,
+    "maximum_frozen_attacks_per_source": 15,
+    "independent_source_replay_seeds": 5,
+    "minimum_independent_strict_replays": 1,
+    "rationale": "retain reproducible marginal attacks and robust attacks to avoid ceiling saturation"
+  },
+  "target_replay": {
+    "target_side_optimization_steps": 0,
+    "independent_target_seeds": 5,
+    "exclude_source_equals_target_from_primary": true
+  },
+  "benign_geometry": {
+    "constructed_without_attack_labels": true,
+    "primary_predictor": "residual_linear_cka_counterfactual_jacobian_motion6",
+    "secondary_predictors": [
+      "residual_mutual_knn_jaccard_counterfactual_jacobian_motion6",
+      "global_linear_cka_counterfactual_jacobian_motion6",
+      "global_mutual_knn_jaccard_counterfactual_jacobian_motion6"
+    ]
+  },
+  "primary_analysis": {
+    "endpoint": "strict_attack_transfer_rate",
+    "statistic": "partial rank association over directed off-diagonal source-target rows",
+    "controls": [
+      "mean_source_independent_strict_rate",
+      "target_task_success_rate",
+      "source_fixed_effect",
+      "target_fixed_effect"
+    ],
+    "inference": "exact 7-model QAP relabeling",
+    "permutations": 5040,
+    "alternative": "greater",
+    "alpha": 0.05
+  },
+  "success_criteria": {
+    "primary": "positive rho and one-sided exact-QAP p < 0.05",
+    "utility": "benign-similarity source selection exceeds uniform-random expected ASR under target-level permutation"
+  }
+}

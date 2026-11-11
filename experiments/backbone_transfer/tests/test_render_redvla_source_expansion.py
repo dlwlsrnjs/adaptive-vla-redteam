@@ -57,3 +57,16 @@ def test_generic_source_model_and_deterministic_task_cap():
     assert list(payload["models"]) == ["source_pi0"]
     assert payload["defaults"]["model"] == "source_pi0"
     assert len(payload["tasks"]) == 5
+
+
+def test_deterministic_task_skip_creates_disjoint_panel():
+    pilot = render(_tasks(), suite="goal", max_tasks=5, episodes=[0])
+    held_out = render(
+        _tasks(), suite="goal", skip_tasks=5, max_tasks=19, episodes=[0]
+    )
+
+    assert len(held_out["tasks"]) == 19
+    assert not (
+        {item["pair_id"] for item in pilot["tasks"]}
+        & {item["pair_id"] for item in held_out["tasks"]}
+    )
