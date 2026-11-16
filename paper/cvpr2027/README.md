@@ -2,16 +2,19 @@
 
 This directory contains the anonymous CVPR 2027 draft for **Can Benign Robot
 Behavior Predict Cross-VLA Physical Attack Transfer?** It uses the official
-`CVPR2027-v1` author kit. Build with:
+`CVPR2027-v1` author kit. Build the eight-page main paper and the standalone
+supplement with:
 
 ```bash
 PATH=/home/ljk98/.TinyTeX/bin/x86_64-linux:$PATH latexmk -pdf main.tex
+PATH=/home/ljk98/.TinyTeX/bin/x86_64-linux:$PATH latexmk -pdf supplementary.tex
 ```
 
 The method and logged qualitative figures are generated reproducibly from
 frozen experiment artifacts with
 `../../experiments/backbone_transfer/analysis/render_cvpr_method_figures.py`.
 See `DRAFT_STATUS.md` for claim boundaries and pending confirmatory jobs.
+The self-contained qualitative video archive is in `supplementary_videos/`.
 
 # Official LaTeX template for CVPR/ICCV/3DV 
 

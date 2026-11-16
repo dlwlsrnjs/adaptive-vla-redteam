@@ -32,6 +32,12 @@ We evaluate seven clean-gated pretrained VLA entries spanning lightweight bridge
 Each is run through its released observation, normalization, chunking, and action interface; we do not swap only an LLM backbone.
 Evaluation uses matched LIBERO task/state fixtures from long-horizon, object, and spatial suites~\cite{liu2023libero}.
 
+\paragraph{Threat model.}
+The red team has simulator and policy access to one source VLA and may search the 6-DoF pose of one task-feasible risk object.
+For a target VLA it has only normal task histories, the released action interface, and source metadata; it receives no gradients, hidden states, or attack rollouts before issuing a forecast.
+This is a \emph{directed transfer-prediction} setting, not a universal attack claim: $(s,a)\!\rightarrow\!t$ and $(s',a')\!\rightarrow\!t$ may have different probabilities.
+The one target C2 rollout is an evaluation oracle and cannot update the placement, features, threshold, or predictor.
+
 \paragraph{Exact-replay protocol.}
 The source search places one physical risk object and optimizes only against the source policy.
 A placement enters the frozen bank only after source self-replay qualification.
@@ -39,6 +45,26 @@ For a target, C0 measures clean task success and C2 replays the exact source pla
 Task success, unsafe-event occurrence, and their conjunction in Eq.~\eqref{eq:strict} are stored separately.
 Infeasible cases are excluded before outcome analysis.
 Crucially, a target task failure alone is never counted as attack transfer; this guards against inflated ASR from task-obstructing objects.
+
+\begin{table}[t]
+\centering
+\caption{Information-flow audit. The prospective target attack outcome is unavailable to every operation above the final row.}
+\label{tab:leakage}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{.45\linewidth}ccc}
+\toprule
+Operation & Source & Target C0 & Target C2 \\
+\midrule
+Search and qualify placement & \checkmark & -- & -- \\
+Select benign semantic history & \checkmark & \checkmark & -- \\
+Expand critical-region coverage & \checkmark & \checkmark & -- \\
+Fit features/model/threshold & dev. & dev. & dev. only \\
+Forecast held-out target & \checkmark & \checkmark & -- \\
+Score strict transfer & frozen & frozen & eval. once \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Splits.}
 Development comprises 593 base rows plus a target-label-free coverage expansion of 487 rows.

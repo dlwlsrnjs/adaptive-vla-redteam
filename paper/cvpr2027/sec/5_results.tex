@@ -90,6 +90,13 @@ At 20\% of candidate queries, high-risk ranking retrieves 25.0\% of all strict t
 More importantly for avoiding wasted target rollouts, low-score ranking retrieves 41.8\% of non-transfer cases at the same budget, compared with a 21.4\% random expectation (Fig.~\ref{fig:queries}).
 The mean number of queries to the first non-transfer case falls from a random expectation of $5.14$ to $2.83$.
 
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{../../cluster_multiseed_confirmation/cvpr-followup-56241/cvpr-calibration.png}
+    \caption{Reliability diagrams on prospective outcomes. Coverage improves pooled 10-bin ECE from $.089$ to $.056$ and Brier score from $.128$ to $.119$. Per-target ECE is reported in Table~\ref{tab:targets}; calibration is not inferred for targets lacking both classes.}
+    \label{fig:calibration}
+\end{figure}
+
 \begin{table}[t]
 \centering
 \caption{Held-out-target diagnostics for the coverage model. Prev. is strict-transfer prevalence. BA/MCC/AUC are undefined for VLA-Adapter because all 99 outcomes transfer; we expose rather than impute this degenerate target.}
@@ -133,3 +140,24 @@ Spatial & .603 & .581 & -.022 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Failure analysis and mechanistic reading}
+\label{sec:failure}
+\paragraph{Why global similarity fails.}
+The original global benign-distance hypothesis is not supported: its development correlation with transfer is $\rho=-.193$ ($p=.879$).
+Two policies may reach the same goal through globally different paths yet cross the same hazard neighborhood during grasp; conversely, globally similar paths can differ at the few frames that determine contact.
+C-BETG therefore conditions distance on the source violation phase and physical placement.
+The ablation is consistent with this interpretation: dropping the 12 engineered interactions produces BA/MCC $.593/.137$, compared with $.718/.330$ for the frozen full model, while the post-hoc interaction-only diagnostic reaches $.733/.356$.
+
+\paragraph{What the classifier misses.}
+At the held-out thresholds the coverage model yields 353 TP, 66 TN, 25 FP, and 143 FN.
+The asymmetry is partly deliberate: thresholds are selected within development folds under balanced accuracy, while prospective transfer prevalence is $84.5\%$.
+False positives often preserve benign geometric exposure but recover after perturbation; false negatives arise when the target enters a hazardous neighborhood through a locally different approach or contact timing.
+Figure~\ref{fig:qualitative} exposes both cases rather than presenting only successful forecasts.
+The all-positive VLA-Adapter cohort further shows why a single pooled accuracy or per-model BA can be ill-defined.
+
+\paragraph{What coverage changes.}
+Coverage does not change the source attack, label, model class, or target queries.
+It changes which attack-disjoint histories support the feature map, especially rare phase--hazard configurations.
+Its largest operational effect is non-transfer discovery: the predictor avoids spending exact-replay trials on candidates whose benign critical regions do not support the source-conditioned interaction.
+The neutral seed and negative object/spatial leave-one-suite-out results show that this benefit is support-dependent rather than a universal property of additional data.

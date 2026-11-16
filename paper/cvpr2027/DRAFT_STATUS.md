@@ -8,10 +8,12 @@ from the frozen prospective multi-seed result in
 `../../cluster_multiseed_confirmation/analysis-56231/`.
 
 `main.pdf` compiles successfully with the official review style. As of
-2026-11-16 it is 10 PDF pages: the paper body, figures, and mandatory LLM Usage
-Statement occupy seven pages (the references begin on page 7), followed by the
-remaining reference pages. The bibliography contains 86 cited primary works.
-All body pages were rendered and visually inspected; the build has no unresolved
+2026-11-16 it is 12 PDF pages: the paper body, figures, and mandatory LLM Usage
+Statement occupy the full eight-page allowance, and references begin on page 9.
+The bibliography contains 86 cited primary works.  `supplementary.pdf` is a
+self-contained seven-page appendix with complete feature definitions, expanded
+results, statistical protocol, leakage controls, and a qualitative index. Both
+PDFs were rendered and visually inspected; the builds have no unresolved
 citations, references, or overfull boxes.
 
 The paper now includes (i) a formula-level C-BETG pipeline figure, (ii) four
@@ -39,5 +41,6 @@ Before submission:
 3. add the independently frozen compact-model confirmation or clearly keep the
    compact result exploratory;
 4. add a second simulator/embodiment or narrow the external-validity claim;
-5. include representative trajectory videos in the supplementary archive;
+5. verify the packaged TP/TN/FP/FN videos and their SHA-256 manifest before
+   uploading the supplementary archive;
 6. rerun the page-limit, anonymity, and LLM Usage Statement checks.

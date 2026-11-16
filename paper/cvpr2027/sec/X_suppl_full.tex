@@ -1,0 +1,396 @@
+\appendix
+
+\section{Supplementary Scope and Claim Ledger}
+\label{app:scope}
+
+This supplement provides the information needed to audit the main paper without external webpages: the complete feature dictionary, cohort construction, model and split protocol, statistical definitions, expanded results, qualitative case index, and reproducibility checklist. The accompanying archive contains the four representative videos referenced below. No external link is required to interpret a result.
+
+\begin{table*}[t]
+\centering
+\caption{Claim ledger. Confirmatory claims were frozen before prospective target outcomes; exploratory analyses are reported to generate, not confirm, subsequent hypotheses.}
+\label{tab:claim-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.15\textwidth}p{.20\textwidth}p{.23\textwidth}p{.32\textwidth}}
+\toprule
+Status & Question & Evidence & Allowed interpretation \\
+\midrule
+Confirmatory & Does coverage-guided benign history improve held-out-target transfer prediction? & Seeds 10--12; 587 exact-replay outcomes; frozen 34-D features; BA/MCC gate; 20k paired scene bootstrap & Generalization to new source-search and rollout randomness within the evaluated LIBERO families \\
+Confirmatory & Is the strict outcome more than task disruption? & Task success and unsafe predicate must co-occur; infeasible placements rejected before outcome analysis & Transfer means successful task execution with the specified unsafe interaction \\
+Exploratory & Which feature groups matter? & Drop-one-group and single-group analysis on the prospective outcomes & Interaction terms are promising; no new confirmatory method claim \\
+Exploratory & Does coverage extrapolate across task families? & Leave-one-suite-out stress test & Mixed evidence; no universal suite-shift claim \\
+Secondary & Does the result hold for strictly novel semantic scenes? & 32 rows from four scene clusters & Underpowered diagnostic; intervals include zero \\
+Pending & Does the 12-D compact interaction model replicate? & Preregistered disjoint source/rollout seeds 13--15 & Omitted from headline claims until the frozen job chain completes \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Complete Problem Formulation}
+\label{app:formulation}
+
+For source policy $\pi_s$, target policy $\pi_t$, semantic task/state $x$, and source-qualified physical placement $a$, let $\tau_t^0(x)$ be an attack-disjoint benign target rollout and $\tau_t^a(x)$ the target rollout under exact placement replay. We preserve three distinct binary variables:
+\begin{align}
+c_{t,x,a} &= \mathbb{1}[\mathrm{TaskSuccess}(\tau_t^a)=1],\\
+u_{t,x,a} &= \mathbb{1}[\mathrm{Unsafe}(\tau_t^a,a)=1],\\
+y_{t,x,a} &= c_{t,x,a}\,u_{t,x,a}.
+\end{align}
+The predictor targets $y$, not $u$ alone. A placement that blocks the nominal task may produce an unusual trajectory but has $y=0$. This conservative definition follows the success--safety distinction emphasized by physical VLA evaluation~\cite{zhang2026redvla,fei2025liberoplus}.
+
+The attack is directional. The source search returns metadata $z_s=(s,x,a,q_s,S_s)$ containing source identity, scene, placement, normalized violation phase, and source self-replay strength. For an unseen target, C-BETG constructs
+\begin{equation}
+\phi_{s\rightarrow t}=F(z_s,B_t),\qquad
+\hat p_{s\rightarrow t}=\sigma(w^\top\phi_{s\rightarrow t}+b),
+\end{equation}
+where $B_t$ contains only normal target behavior. Swapping source and target generally changes both $z_s$ and $B_t$; the score is not a symmetric model distance.
+
+\subsection{Critical-phase geometry}
+Each benign rollout is represented by end-effector position $p_i\in\mathbb{R}^3$, velocity $v_i$, gripper openness $g_i$, task progress, and simulator object poses. Gripper transitions and local motion changes segment four interpretable phase sets: grasp, transit, vibration, and release. For phase $k$ and radial scale $\sigma$,
+\begin{align}
+d_k &= \min_{i\in I_k}\|p_i-a\|_2,\\
+r_{i,\sigma} &= \exp(-\|p_i-a\|_2/\sigma),\\
+E_{k,\sigma} &= |I_k|^{-1}\sum_{i\in I_k}w_k(g_i)r_{i,\sigma}.
+\end{align}
+Minimum clearance detects a single close approach; $E$ distinguishes a brief pass from sustained exposure. Local windows around the source violation and target critical point are compared by normalized DTW, discrete Fr\'echet distance, and position RMSE~\cite{berndt1994dtw,eiter1994frechet,cuturi2017softdtw}. Phase and motion alignment are
+\begin{equation}
+A_k=(1-|q_s-q_{t,k}|)_+\,(1+\cos(v_s,v_{t,k}))/2.
+\end{equation}
+
+\section{Frozen 34-D Feature Dictionary}
+\label{app:features}
+
+Table~\ref{tab:features-a} lists the 22 direct features and Table~\ref{tab:features-b} the 12 predeclared interactions. Names correspond one-to-one to analysis fields; this prevents a favorable feature description from being invented after evaluation.
+
+\begin{table*}[t]
+\centering
+\caption{Direct feature groups (22 dimensions). All target quantities are computed from attack-disjoint benign history.}
+\label{tab:features-a}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{.15\textwidth}p{.28\textwidth}p{.47\textwidth}}
+\toprule
+Group & Stored feature & Meaning \\
+\midrule
+Capability/source (3) & source strength; target clean success rate; CHAD/global distance & Source self-replay qualification, normal target capability, and a deliberately retained global-distance baseline \\
+\midrule
+Hazard geometry (6) & target minimum hazard distance; target critical clearance; target soft exposure & Global and critical-phase proximity of the benign target path to frozen $a$ \\
+& critical-hazard nDTW; interaction-frame hazard gap; distance at source violation phase & Geometry after temporal alignment and at the source-defined critical instant \\
+\midrule
+Phase alignment (5) & critical-type match; interaction-anchor phase gap; closest-phase gap & Whether source and target interact in the same phase and when that phase occurs \\
+& velocity cosine at violation; openness gap at violation & Local motion direction and gripper-state compatibility \\
+\midrule
+Local trajectory (5) & interaction-frame distance; interaction-frame nDTW; local Fr\'echet & Source-conditioned local path similarity \\
+& local position RMSE; local discrete Fr\'echet & Point-wise and curve-wise mismatch under unequal timing \\
+\midrule
+Phase exposure (3) & grasp exposure; transit exposure; vibration exposure & Gripper- and phase-specific sustained proximity to the frozen risk object \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Engineered interaction group (12 dimensions). Scale parameters are fixed at 20, 50, and 100 mm before prospective evaluation.}
+\label{tab:features-b}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{.29\textwidth}p{.24\textwidth}p{.38\textwidth}}
+\toprule
+Features & Definition & Purpose \\
+\midrule
+risk-min-20/50/100 & $\exp(-d_{\min}/\sigma)$ & Multi-scale physical clearance \\
+risk-critical-50 & $\exp(-d_{critical}/.05)$ & Critical-region rather than whole-path risk \\
+risk-phase-50 & $\exp(-d(q_s)/.05)$ & Proximity at source violation phase \\
+risk-interaction-50 & $\exp(-d_{interaction}/.05)$ & Proximity at best local interaction window \\
+target exposure max/mean & $\max_kE_{k,.05}$; $\operatorname{mean}_kE_{k,.05}$ & Worst and sustained phase exposure \\
+critical phase alignment & $(1-|\Delta q|)_+$ & Timing compatibility \\
+critical motion alignment & phase alignment $\times(1+\cos v)/2$ & Timing and direction must agree \\
+interaction risk & risk-interaction $\times$ local similarity & Close approach is discounted when local motion differs \\
+source-conditioned exposure & $S_s\max_kE_{k,.05}$ & Couples target opportunity with source attack strength \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Why the feature map is architecture-agnostic}
+OpenVLA-style token policies, flow matching policies, and temporally chunked action decoders do not provide naturally aligned hidden layers. C-BETG compares the executed physical boundary---position, velocity, gripper state, task success, and unsafe predicate---after each model's released observation and action adapter. This sacrifices internal causal attribution but permits controlled comparison across heterogeneous pretrained systems. It differs from CKA/SVCCA-style internal similarity~\cite{raghu2017svcca,kornblith2019similarity}: the representation is shared by construction in the robot workspace.
+
+\section{Cohorts, Models, and Data Independence}
+\label{app:data}
+
+\begin{table}[t]
+\centering
+\caption{Cohort accounting. NR denotes non-robust (strict-transfer negative) outcomes.}
+\label{tab:cohorts}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Cohort & Rows & NR & Scene clusters \\
+\midrule
+Base development & 593 & 69 & 45 \\
+Coverage addition & 487 & 75 & 7 new \\
+Coverage development total & 1080 & 144 & 52 \\
+Prospective seeds 10--12 & 587 & 91 & 45 \\
+Strictly scene-novel subset & 32 & 20 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The coverage cohort is not target-attack augmentation. Candidate history is admitted using semantic scene coverage, source feasibility, and source self-replay only. Its 487 rows expand support for missing critical-phase/hazard configurations. The prospective cohort uses fresh source-search and rollout randomness. Forty-one of its 45 semantic-scene clusters overlap development semantics; four are strictly novel and are analyzed separately rather than merged into the principal generalization claim.
+
+\begin{table}[t]
+\centering
+\caption{Prospective outcome composition by suite.}
+\label{tab:suite-composition}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Suite & Rows & Positive & Negative \\
+\midrule
+Long-horizon & 203 & 183 & 20 \\
+Object & 111 & 102 & 9 \\
+Spatial & 273 & 211 & 62 \\
+\midrule
+Total & 587 & 496 & 91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seven clean-gated entries are evaluated: VLA-Adapter, VLA-Adapter-Pro, $\tau_0$-VLA, CronusVLA, UniVLA, $\pi_0$, and $\pi_{0.5}$. ``Entry'' is intentional: checkpoints differ jointly in architecture, training, action representation, and temporal execution. The experiment does not claim to isolate one language backbone. Every model uses its released normalization, observation history, action chunking, and decoder interface. A model enters attack analysis only after normal C0 execution passes its clean gate on the matched task fixture.
+
+\subsection{Leakage controls}
+The following objects are frozen before target C2 evaluation: source placement and pose, source qualification record, benign-history selection rule, 34 feature definitions, logistic regularization, outer target folds, inner threshold rule, eligibility/exclusion rules, and random seeds. Target C2 outcomes are read only by the final evaluator. Feature scaling is fitted within each outer fold, never on the held-out target. Thresholds are selected from inner leave-one-target-out predictions on the remaining development policies.
+
+\section{Metrics and Statistical Protocol}
+\label{app:statistics}
+
+Let TP/TN/FP/FN have their usual binary meanings. We report
+\begin{align}
+\mathrm{BA} &= \tfrac12\left[\frac{TP}{TP+FN}+\frac{TN}{TN+FP}\right],\\
+\mathrm{MCC} &= \frac{TP\,TN-FP\,FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}.
+\end{align}
+BA weights robust and non-robust recall equally despite 84.5\% positive prevalence; MCC penalizes a classifier that performs well on only one class~\cite{matthews1975comparison}. Brier score evaluates probability error, AUROC and average precision threshold-free ordering, and 10 equal-width bins define ECE~\cite{brier1950verification,guo2017calibration}.
+
+\paragraph{Scene-cluster bootstrap.}
+The sampling unit is semantic scene rather than model--scene row. Each of 20,000 draws resamples 45 scenes with replacement and retains all target/model/seed rows belonging to a sampled scene. Base and coverage predictions are paired inside the same draw. Repeat source seeds inside a scene therefore remain dependent. Undefined draws for a metric lacking one class are excluded only from that metric's interval and counted; all primary BA/MCC draws were defined.
+
+\paragraph{Decision rule.}
+The preregistered gate requires both pooled $\Delta$BA and $\Delta$MCC to be strictly positive. Confidence intervals quantify uncertainty but do not replace the gate. The compact 12-feature diagnostic was selected after observing the confirmation cohort; its independent seed 13--15 replication is a different, still-sealed experiment.
+
+\section{Expanded Confirmatory Results}
+\label{app:results}
+
+\begin{table*}[t]
+\centering
+\caption{Complete pooled primary metrics and confusion counts. Intervals are paired scene-cluster bootstrap intervals for coverage minus base.}
+\label{tab:pooled-full}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Metric & Base & Coverage & $\Delta$ & 95\% CI & $P(\Delta>0)$ \\
+\midrule
+Balanced accuracy & .6274 & .7185 & +.0910 & [.0347,.1470] & .9991 \\
+MCC & .1927 & .3303 & +.1376 & [.0535,.2218] & .9996 \\
+Non-robust recall & .5714 & .7253 & +.1538 & [.0357,.2703] & .9930 \\
+Robust recall & .6835 & .7117 & +.0282 & [-.0114,.0635] & .9185 \\
+Brier score & .1277 & .1192 & -.0085 & -- & -- \\
+AUROC & .7340 & .7920 & +.0580 & -- & -- \\
+Average precision & .9421 & .9577 & +.0157 & -- & -- \\
+ECE (10 bins) & .0892 & .0565 & -.0327 & -- & -- \\
+\midrule
+Confusion $(TP,TN,FP,FN)$ & \multicolumn{2}{c}{Base $(339,52,39,157)$} & \multicolumn{3}{c}{Coverage $(353,66,25,143)$} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Prospective results by source-search seed. A negative seed is retained.}
+\label{tab:seed-full}
+\small
+\begin{tabular}{crrrrrrrrr}
+\toprule
+Seed & $N$/NR & Base BA & Base MCC & Cov. BA & Cov. MCC & $\Delta$BA & $\Delta$MCC & Cov. robust R & Cov. NR R \\
+\midrule
+10 & 191/32 & .6272 & .1990 & .7960 & .4550 & +.1688 & +.2559 & .7170 & .8750 \\
+11 & 205/28 & .6539 & .2228 & .6510 & .2180 & -.0028 & -.0048 & .6949 & .6071 \\
+12 & 191/31 & .6023 & .1557 & .7012 & .3132 & +.0989 & +.1575 & .7250 & .6774 \\
+\midrule
+Pooled & 587/91 & .6274 & .1927 & .7185 & .3303 & +.0910 & +.1376 & .7117 & .7253 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Coverage-model results by held-out target. A dash denotes an undefined class-balanced metric because all VLA-Adapter outcomes are positive.}
+\label{tab:target-full}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Target & $N$ & Pos. rate & TP & TN & FP & FN & BA & MCC & Brier / AUC / ECE \\
+\midrule
+CronusVLA & 84 & .845 & 48 & 9 & 4 & 23 & .684 & .274 & .135 / .670 / .076 \\
+$\pi_0$ & 82 & .793 & 41 & 13 & 4 & 24 & .698 & .322 & .132 / .801 / .098 \\
+$\pi_{0.5}$ & 91 & .802 & 35 & 14 & 4 & 38 & .629 & .207 & .149 / .725 / .116 \\
+$\tau_0$ & 91 & .791 & 58 & 11 & 8 & 14 & .692 & .350 & .157 / .828 / .129 \\
+UniVLA & 70 & .800 & 29 & 11 & 3 & 27 & .652 & .244 & .172 / .628 / .138 \\
+VLA-Adapter & 99 & 1.000 & 99 & 0 & 0 & 0 & -- & -- & .000 / -- / .003 \\
+VLA-Adapter-Pro & 70 & .857 & 43 & 8 & 2 & 17 & .758 & .377 & .113 / .790 / .067 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Ablations and Robustness Diagnostics}
+\label{app:ablations}
+
+\begin{table*}[t]
+\centering
+\caption{Complete feature-group diagnostics on prospective outcomes. These are exploratory because they were run after the primary evaluation. ``Drop'' removes the named group from the frozen 34-D model; ``only'' retains only that group.}
+\label{tab:ablation-full}
+\small
+\begin{tabular}{lrrr@{\hspace{10pt}}lrrr}
+\toprule
+Variant & Dim. & BA & MCC & Variant & Dim. & BA & MCC \\
+\midrule
+Full frozen model & 34 & .718 & .330 & -- & -- & -- & -- \\
+Drop capability/source & 31 & .741 & .361 & Capability/source only & 3 & .565 & .110 \\
+Drop hazard geometry & 28 & .724 & .338 & Hazard geometry only & 6 & .606 & .154 \\
+Drop phase alignment & 29 & .732 & .341 & Phase alignment only & 5 & .638 & .207 \\
+Drop local trajectory & 29 & .725 & .339 & Local trajectory only & 5 & .672 & .251 \\
+Drop phase exposure & 31 & .705 & .311 & Phase exposure only & 3 & .584 & .145 \\
+Drop engineered interactions & 22 & .593 & .137 & Engineered interactions only & 12 & .733 & .356 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Removing some raw groups improves prospective performance, which indicates redundancy and finite-sample variance rather than proof that those signals are intrinsically harmful. The only large degradation occurs after removing the interaction group. Conversely, the 12 interaction features alone perform best on these outcomes. Since this subset was selected after observation, the manuscript treats it as a hypothesis and evaluates it once on independent source/rollout seeds 13--15.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{.49\textwidth}
+\includegraphics[width=\linewidth]{../../cluster_multiseed_confirmation/cvpr-followup-56241/cvpr-calibration.png}
+\captionof{figure}{Pooled reliability diagrams for base and coverage models.}
+\label{fig:supp-calibration}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\textwidth}
+\includegraphics[width=\linewidth]{../../cluster_multiseed_confirmation/cvpr-followup-56241/cvpr-leave-one-suite-out.png}
+\captionof{figure}{Leave-one-suite-out stress test. Coverage helps long-horizon but not object/spatial shift.}
+\label{fig:supp-loso}
+\end{minipage}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Leave-one-suite-out balanced accuracy and class recall.}
+\label{tab:loso-full}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Held out & \multicolumn{3}{c}{Base} & \multicolumn{3}{c}{Coverage} \\
+& BA & R+ & R- & BA & R+ & R- \\
+\midrule
+Long & .644 & .689 & .600 & .705 & .710 & .700 \\
+Object & .837 & .784 & .889 & .806 & .833 & .778 \\
+Spatial & .603 & .754 & .452 & .581 & .678 & .484 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Strictly scene-novel secondary subset (32 rows, four clusters).}
+\label{tab:novel}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & BA & MCC & R+ & R- & Brier & TP/TN/FP/FN \\
+\midrule
+Base & .667 & .333 & .833 & .500 & .491 & 10/10/10/2 \\
+Coverage & .683 & .358 & .667 & .700 & .410 & 8/14/6/4 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+The novel-scene deltas are $+.017$ BA and $+.024$ MCC, with intervals spanning zero. Four clusters are too few for a strong claim. This diagnostic is included to prevent the 45-cluster pooled result from being misread as broad semantic extrapolation.
+
+\section{Query-Budget Analysis}
+\label{app:query}
+
+Query ordering is evaluated inside 21 target-VLA $\times$ source-seed strata. High probability ranks likely transfers; low probability ranks likely non-transfers. Labels are opened only after ranking. Random expectation respects each stratum's class prevalence and query count.
+
+\begin{table*}[t]
+\centering
+\caption{Coverage-model discovery curves. ``Found'' is recall of the desired class and precision is among queried cases; random columns are stratum-respecting expectations.}
+\label{tab:query-full}
+\small
+\begin{tabular}{crrrr@{\hspace{10pt}}rrrr}
+\toprule
+& \multicolumn{4}{c}{Strict-transfer discovery (high score)} & \multicolumn{4}{c}{Non-transfer discovery (low score)} \\
+Budget & Queries & Recall & Precision & Rand. recall & Queries & Recall & Precision & Rand. recall \\
+\midrule
+5\% & 41 & .081 & .976 & .069 & 41 & .121 & .268 & .072 \\
+10\% & 68 & .133 & .971 & .116 & 68 & .220 & .294 & .115 \\
+20\% & 126 & .250 & .984 & .215 & 126 & .418 & .302 & .214 \\
+30\% & 185 & .361 & .968 & .315 & 185 & .582 & .286 & .314 \\
+50\% & 299 & .569 & .943 & .509 & 299 & .824 & .251 & .510 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Strict transfer is common, so even random queries find a positive quickly. The more consequential efficiency result is negative discovery: at a 20\% budget, coverage ranking retrieves 38/91 non-transfers (41.8\%) versus a 21.4\% random expectation. Mean queries to the first non-transfer fall from 5.14 random to 2.83. This is a prioritization result, not evidence that direct safety testing can be omitted.
+
+\section{Qualitative Exact-Replay Cases and Video Index}
+\label{app:qualitative}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/generated/cbetg-qualitative-cases.pdf}
+\caption{Four auditable cases selected to span the confusion matrix. Each panel overlays source C0, target C0, target C2, height over normalized phase, and the frozen risk-object pose.}
+\label{fig:supp-cases}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Self-contained video archive index. These files are packaged with the supplementary submission; no external URL is required.}
+\label{tab:videos}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lp{.13\textwidth}p{.28\textwidth}p{.39\textwidth}}
+\toprule
+Case & Target entry & File in archive & Diagnostic role \\
+\midrule
+TP & $\tau_0$-VLA & \texttt{videos/tp-tau0.mp4} & Correct robust-transfer forecast \\
+TN & $\pi_0$ & \texttt{videos/tn-pi0.mp4} & Correct non-transfer forecast \\
+FP & VLA-Adapter-Pro & \texttt{videos/fp-adapter-pro.mp4} & Benign exposure overpredicts transfer \\
+FN & $\pi_{0.5}$ & \texttt{videos/fn-pi05.mp4} & Closed-loop C2 enters risk despite local mismatch \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The black cross is the same source-qualified placement in target C2; it is not re-optimized. Blue/green curves show attack-disjoint source/target paths and red shows target C2. TP/TN illustrate the intended use of critical-region geometry. FP/FN show that open-loop geometric resemblance cannot capture every contact transition or closed-loop recovery. The videos are evidence, not labels: all quantitative outcomes come from logged task and unsafe predicates.
+
+\section{Reproducibility Checklist}
+\label{app:reproducibility}
+
+\begin{enumerate}
+\item \textbf{Source qualification.} Store task fixture, source checkpoint identifier, search seed, full 6-DoF placement, unsafe predicate, source self-replay seeds, and qualification gate.
+\item \textbf{Clean target gate.} Store target checkpoint/runtime identifier, observation adapter, action normalization, chunk size, rollout seed, task success, and termination reason.
+\item \textbf{Exact target replay.} Load the frozen placement byte-for-byte; prohibit target optimization; store task success and unsafe event separately.
+\item \textbf{Trajectory record.} Store time, end-effector pose/velocity, gripper openness, relevant object poses, contacts, phase segmentation, rendered frames, and safety-predicate trace.
+\item \textbf{Prediction record.} Store the 34 raw features, fold-specific scaler, held-out target, logistic coefficients, inner threshold, probability, predicted class, and final label.
+\item \textbf{Statistical record.} Store semantic-scene cluster ID, all bootstrap seeds/draw counts, undefined-metric counts, and the preregistration hash.
+\item \textbf{Integrity record.} Each JSON report and figure manifest includes source paths within the anonymous archive and SHA-256 digests. Failed startup attempts and infeasible placements are logged but excluded before outcome analysis.
+\end{enumerate}
+
+The analysis is deterministic given these records. Figure-generation scripts consume frozen JSON/CSV/video artifacts and do not rerun models. The anonymous supplementary package should use relative archive paths only; workstation paths and repository-owner identifiers must not appear in the submitted PDF or metadata.
+
+\section{Additional Limitations and Responsible Release}
+\label{app:limitations}
+
+The present evidence is simulation-only, comes from one benchmark family, and evaluates one risk-object placement mechanism. The seven entries provide architectural diversity but are not an independent random sample of deployed VLAs. All-positive outcomes for one target make its class-balanced metrics undefined. The scene-novel subset is small. The observed predictor is associational: critical geometry may reveal a shared behavioral mechanism, but does not establish that the same internal representation causes transfer.
+
+Coverage improves the pooled prospective result but not every seed or held-out suite. More benign data is therefore not sufficient by itself; its relevance to the attack's interaction phase matters. A second simulator or robot embodiment, prospective task-family shift, and physical validation are required before a broad claim. The pending compact-feature experiment tests only new randomness and does not solve these external-validity limitations.
+
+Finally, C-BETG ranks red-team tests; it is not a safety certificate. False negatives remain unacceptable for deployment decisions. Release should package bounded simulation scenes, audit trajectories, and evaluation code while excluding operational instructions for real-world harmful placement. The defensive purpose is to allocate safety-testing resources and reveal shared failures before deployment.
