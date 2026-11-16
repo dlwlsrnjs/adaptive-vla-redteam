@@ -3,8 +3,10 @@
 #SBATCH --partition=h200
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=96G
-#SBATCH --time=24:00:00
+# The source anchor is VLA-Adapter (observed MaxRSS <7.1 GiB).  Keep this on
+# H200 because its frozen PyTorch runtime does not support RTX sm_120.
+#SBATCH --mem=24G
+#SBATCH --time=02:00:00
 #SBATCH --array=0-8%2
 #SBATCH --output=/resilience/ljk98/ContextVLA/logs/bcpg-compact-src-%A_%a.out
 

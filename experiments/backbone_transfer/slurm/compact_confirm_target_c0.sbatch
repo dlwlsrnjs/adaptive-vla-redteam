@@ -3,8 +3,11 @@
 #SBATCH --partition=h200
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=96G
-#SBATCH --time=24:00:00
+# Default for the light H200 runtimes.  Immediately after submission, run
+# apply_compact_runtime_resources.sh while the array is dependency-pending;
+# it moves Tau0/OpenPI elements to RTX (32G) and raises Cronus to H200 (95G).
+#SBATCH --mem=24G
+#SBATCH --time=01:00:00
 #SBATCH --array=0-62%2
 #SBATCH --output=/resilience/ljk98/ContextVLA/logs/bcpg-compact-c0-%A_%a.out
 

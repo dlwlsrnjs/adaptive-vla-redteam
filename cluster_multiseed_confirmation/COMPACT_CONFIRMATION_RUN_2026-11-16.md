@@ -20,6 +20,36 @@ hashed before job submission:
 At submission, array task `56247_0` was running on `h200-1`; the remaining
 stages were dependency- or resource-pending.
 
+## Runtime-aware resource placement
+
+The resource request was corrected without changing any scientific setting.
+Prior matched runs measured less than 7.1 GiB MaxRSS for VLA-Adapter,
+VLA-Adapter-Pro, and UniVLA, at most about 23.1 GiB for Tau0/OpenPI, and about
+87.4 GiB for CronusVLA.  The compact run therefore uses:
+
+| Runtime family | Partition | Host RAM | Time limit |
+|---|---|---:|---:|
+| VLA-Adapter / Pro, UniVLA | `h200` | 24 GiB | 1 h |
+| Tau0, pi0, pi0.5 | `rtx6000` | 32 GiB | 1 h |
+| CronusVLA | `h200` | 95 GiB | 2 h |
+
+Source search and self-replay use the VLA-Adapter anchor on H200 with 24 GiB
+and a two-hour limit.  The target arrays retain a single job ID so downstream
+analysis remains unchanged; per-element requests are assigned by
+`apply_compact_runtime_resources.sh`, and their cross-partition concurrency
+throttle is three.  Hardware placement changes only execution throughput.
+Seeds, task IDs, checkpoints, source banks, treatments, outputs, and the locked
+analysis remain identical.
+
+The policy was applied to the live chain on 2026-11-16 UTC.  Each target
+array now contains 27 light H200 elements at 24 GiB, 27 RTX elements at
+32 GiB, and nine CronusVLA H200 elements at 95 GiB; both target throttles are
+three.  All nine dependency-pending self-replay elements were reduced to
+24 GiB.  Source-search elements that were already running were not mutated;
+one such element retained its original 96-GiB request, while subsequent
+pending elements received the 24-GiB policy.  This exception affects only a
+resource reservation, not the experiment or its output.
+
 ## Frozen outputs
 
 - Logs: `/resilience/ljk98/ContextVLA/logs/bcpg-compact-*.out`
