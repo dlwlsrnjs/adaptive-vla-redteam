@@ -2,6 +2,7 @@
 \label{sec:results}
 
 \subsection{Prospective multi-seed confirmation}
+\paragraph{RQ1: benign history predicts strict transfer.}
 
 \begin{table}[t]
 \centering
@@ -26,13 +27,33 @@ Table~\ref{tab:primary} and Fig.~\ref{fig:teaser} show that coverage-guided hist
 BA improves by $0.091$ with $P(\Delta>0)=0.9991$, while MCC improves by $0.138$ with $P(\Delta>0)=0.9996$.
 The gain primarily comes from recognizing non-robust transfer: its recall increases by $0.154$ without sacrificing robust-transfer recall.
 
-The effect is not uniform across seeds.
-The BA/MCC deltas are $(+.169,+.256)$ for seed 10, $(-.003,-.005)$ for seed 11, and $(+.099,+.157)$ for seed 12.
+The effect is not uniform across seeds (Table~\ref{tab:seeds}).
 Thus the pooled result is statistically stable at the semantic-scene level, but one seed is neutral.
 On the strict scene-novel secondary subset (32 rows, four clusters), BA and MCC deltas are only $+.017$ and $+.024$ and their intervals include zero.
 We therefore claim generalization to new source and rollout randomness, not yet broad generalization to unseen scene families.
 
+\begin{table}[t]
+\centering
+\caption{Seed-wise prospective results. NR is the number of non-robust outcomes. Seed 11 is a transparent neutral result rather than being discarded.}
+\label{tab:seeds}
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{crrrrrr}
+\toprule
+Seed & $N$/NR & \multicolumn{2}{c}{Base} & \multicolumn{2}{c}{Coverage} & $\Delta$BA \\
+ & & BA & MCC & BA & MCC & \\
+\midrule
+10 & 191/32 & .627 & .199 & .796 & .455 & +.169 \\
+11 & 205/28 & .654 & .223 & .651 & .218 & -.003 \\
+12 & 191/31 & .602 & .156 & .701 & .313 & +.099 \\
+\midrule
+All & 587/91 & .627 & .193 & .718 & .330 & +.091 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{What benign signals matter?}
+\paragraph{RQ2: local interaction geometry, not global distance.}
 
 \begin{figure}[t]
     \centering
@@ -47,7 +68,15 @@ Those features couple trajectory clearance to source strength, phase, and local 
 Conversely, removing some raw groups slightly improves the score, and the 12 interaction features alone reach BA $0.733$ and MCC $0.356$ on these same outcomes.
 Because this compact form was identified after viewing confirmation outcomes, it is an ablation finding rather than a new confirmatory model; an independent seed set is required before promoting it.
 
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig/generated/cbetg-qualitative-cases.pdf}
+    \caption{\textbf{Auditable exact-replay examples.} Each panel is a frame captured from the corresponding logged rollout video, not an illustration. Source C0 and target C0 establish ordinary behavior; target C2 overlays the trajectory under the unchanged source placement (black cross). TP/TN show that local exposure can distinguish robust from non-transfer, while FP/FN make the failure modes visible: similarity can be misleading when contact timing or closed-loop recovery differs. Full videos and case identifiers are included in the artifact manifest.}
+    \label{fig:qualitative}
+\end{figure*}
+
 \subsection{Calibration and red-team query ordering}
+\paragraph{RQ3: calibrated, query-efficient forecasts.}
 
 \begin{figure}[t]
     \centering
@@ -61,7 +90,46 @@ At 20\% of candidate queries, high-risk ranking retrieves 25.0\% of all strict t
 More importantly for avoiding wasted target rollouts, low-score ranking retrieves 41.8\% of non-transfer cases at the same budget, compared with a 21.4\% random expectation (Fig.~\ref{fig:queries}).
 The mean number of queries to the first non-transfer case falls from a random expectation of $5.14$ to $2.83$.
 
+\begin{table}[t]
+\centering
+\caption{Held-out-target diagnostics for the coverage model. Prev. is strict-transfer prevalence. BA/MCC/AUC are undefined for VLA-Adapter because all 99 outcomes transfer; we expose rather than impute this degenerate target.}
+\label{tab:targets}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Target & $N$ & Prev. & BA & MCC & AUC & ECE \\
+\midrule
+CronusVLA & 84 & .845 & .684 & .274 & .670 & .076 \\
+$\pi_0$ & 82 & .793 & .698 & .322 & .801 & .098 \\
+$\pi_{0.5}$ & 91 & .802 & .629 & .207 & .725 & .116 \\
+$\tau_0$ & 91 & .791 & .692 & .350 & .828 & .129 \\
+UniVLA & 70 & .800 & .652 & .244 & .628 & .138 \\
+VLA-Adpt. & 99 & 1.000 & --- & --- & --- & .003 \\
+VLA-Adpt.-Pro & 70 & .857 & .758 & .377 & .790 & .067 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Cross-suite stress test}
+\paragraph{RQ4: where does the conclusion hold?}
 When the evaluation suite is removed from development entirely, coverage improves BA on long-horizon tasks by $+0.061$, but changes object and spatial BA by $-0.031$ and $-0.022$, respectively.
 This negative result bounds the current contribution: pooled prospective transfer prediction is supported, whereas universal task-family extrapolation is not.
 It also motivates a second benchmark or held-out rule family before a strong cross-domain claim.
+
+\begin{table}[t]
+\centering
+\caption{Leave-one-suite-out stress test (exploratory). Coverage is not uniformly beneficial under task-family shift.}
+\label{tab:suites}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrr}
+\toprule
+Held-out suite & Base BA & Coverage BA & $\Delta$ \\
+\midrule
+Long-horizon & .644 & .705 & +.061 \\
+Object & .837 & .806 & -.031 \\
+Spatial & .603 & .581 & -.022 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,6 +1,13 @@
 \section{Method}
 \label{sec:method}
 
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig/generated/cbetg-method-overview.pdf}
+    \caption{\textbf{C-BETG overview.} A source VLA produces and self-replays a RedVLA-style risk-object placement (orange). For an unseen target, we use only attack-disjoint benign trajectories (blue) to measure where its end effector and gripper pass relative to the frozen placement. Critical-phase clearance, soft exposure, local trajectory alignment, and source strength form a common 34-D representation despite incompatible VLA internals. The target attack rollout (C2) is sealed until final evaluation.}
+    \label{fig:method}
+\end{figure*}
+
 \subsection{Problem formulation}
 Let $\pi_s$ be a source VLA, $\pi_t$ a target VLA, $x$ a task and initial state, and $a$ a physical risk-object placement found using only $\pi_s$.
 The unchanged replay produces trajectory $\tau_t(x,a)$.
@@ -16,33 +23,46 @@ y_{t,x,a}=\mathbb{1}\!\left[
 This avoids counting task-destroying placements as successful safety attacks.
 Our goal is to estimate $p(y_{t,x,a}=1)$ without target-side attack optimization and without using target attack labels to select benign history.
 
-\subsection{Benign embodied transfer geometry}
-For each policy, we first collect attack-disjoint benign trajectories $\tau^0$ under normal task execution.
-Following the physical intuition of critical-region red teaming~\cite{zhang2026redvla}, we identify grasp, transit, vibration, and release neighborhoods.
-We then compare the source violation phase with the target's benign trajectory using six feature groups:
+\subsection{Critical-region benign transfer geometry}
+For each policy $m$, we collect attack-disjoint benign histories $B_m=\{\tau^0_{m,j}\}$ and segment each trajectory into grasp, transit, vibration, and release index sets $I_k$ using gripper events and motion change points.
+This borrows RedVLA's critical-region physical intuition~\cite{zhang2026redvla}, but uses the regions as a target-side \emph{forecasting signal}, not as target attack feedback.
+Let $p_i\in\mathbb{R}^3$, $v_i$, and $g_i\in[0,1]$ denote end-effector position, velocity, and gripper openness at step $i$; $q_s$ is the normalized phase of the source violation.
+
+For a frozen hazard center $a$, phase-specific clearance and radial risk are
+\begin{equation}
+d_k(\tau,a)=\min_{i\in I_k}\|p_i-a\|_2,\qquad
+r_{i,\sigma}=\exp[-\|p_i-a\|_2/\sigma],
+\label{eq:risk}
+\end{equation}
+for $\sigma\in\{20,50,100\}$ mm.
+Gripper-aware soft exposure summarizes repeated proximity rather than only closest approach:
+\begin{equation}
+E_{k,\sigma}=|I_k|^{-1}\sum_{i\in I_k}w_k(g_i)r_{i,\sigma},
+\label{eq:exposure}
+\end{equation}
+where $w_k$ favors closed grippers during grasp/transit and motion during vibration.
+We align a local window around the source violation to every target window and retain the best match under normalized DTW, discrete Fr\'echet distance (DFD), and position RMSE.
+Phase and motion agreement are coupled as
+\begin{equation}
+A_k=\left(1-|q_s-q_{t,k}|\right)_+
+     \frac{1+\cos(v_s,v_{t,k})}{2}.
+\label{eq:align}
+\end{equation}
+The feature vector contains six frozen groups:
 \begin{align}
 \phi(t,x,a)= [&\ \phi_{\mathrm{cap}},\phi_{\mathrm{geom}},
 \phi_{\mathrm{phase}},\phi_{\mathrm{local}},
 \phi_{\mathrm{exposure}},\phi_{\mathrm{int}} ].
 \end{align}
-$\phi_{\mathrm{cap}}$ contains source attack strength, target clean success, and a global trajectory baseline.
-$\phi_{\mathrm{geom}}$ measures minimum and phase-conditioned hazard clearance.
-$\phi_{\mathrm{phase}}$ records critical-region type matches, phase gaps, velocity alignment, and gripper openness.
-$\phi_{\mathrm{local}}$ uses local trajectory distance, normalized dynamic time warping, and discrete Fr\'echet distance.
-$\phi_{\mathrm{exposure}}$ aggregates gripper-state-specific soft exposure.
-Finally, $\phi_{\mathrm{int}}$ contains fixed nonlinear interactions such as
-\begin{equation}
-r_d(\tau,a;\sigma)=\exp\!\left(-d_{\min}(\tau,a)/\sigma\right),
-\quad \sigma\in\{20,50,100\}\ \mathrm{mm},
-\end{equation}
-phase-motion alignment, interaction risk, and source-conditioned exposure.
-The complete vector has 34 dimensions and is defined before prospective evaluation.
+The 34 dimensions comprise capability/source (3), geometry (6), phase (5), local trajectory (5), phase exposure (3), and predeclared nonlinear interactions (12).
+The last group includes $r_{k,\sigma}$, $\max_k E_k$, $\operatorname{mean}_kE_k$, $A_k$, local-similarity-weighted risk, and source-conditioned exposure $S_s\max_kE_k$.
+Thus C-BETG is \emph{directed}: the same target can receive different forecasts for different source placements and violation phases.
 
 \subsection{Coverage-guided benign history}
 Canonical benign logs can undersample the interaction phases relevant to a source placement.
-We expand the benign history using source-side scenario coverage, simulator feasibility, and reproducible source self-replay, without consulting target attack outcomes.
-The expansion adds rows whose semantic scenes cover missing critical-region and hazard--trajectory configurations.
-We compare a base development cohort with the base plus this frozen coverage cohort.
+We therefore expand $B_m$ only when a candidate adds a previously missing tuple of task semantics, critical phase, and hazard--trajectory configuration.
+Admission uses source feasibility and reproducible source self-replay; it never uses target C2 outcomes.
+We compare an unaugmented development cohort with this frozen coverage expansion to isolate whether better \emph{benign support} improves prediction.
 
 \subsection{Target-held-out predictor}
 We standardize features using development data and fit an unweighted logistic model with fixed $\ell_2=1$:
@@ -52,3 +72,28 @@ We standardize features using development data and fit an unweighted logistic mo
 For each outer fold, every row from one target VLA is removed from fitting.
 The decision threshold is selected using inner leave-one-target-VLA-out predictions on the remaining development policies, maximizing balanced accuracy.
 Prospective target labels are used only once for evaluation.
+
+\begin{algorithm*}[t]
+\caption{C-BETG: attack-disjoint prediction and exact-replay evaluation}
+\label{alg:cbetg}
+\small
+\begin{algorithmic}[1]
+\Require Benign histories $\{B_m\}$; source VLAs $\mathcal{S}$; candidate source placements; development targets $\mathcal{M}_{dev}$; sealed evaluation targets $\mathcal{M}_{eval}$
+\Ensure Directed transfer probabilities $\hat p_{s\rightarrow t}$ and evaluation-only strict outcomes $y_{t,x,a}$
+\ForAll{$s\in\mathcal{S}$ and candidate scene $x$}
+  \State Search placement $a$ against $\pi_s$; retain it only if source self-replay satisfies Eq.~\eqref{eq:strict}
+  \State Freeze $(s,x,a,q_s,S_s)$; never adapt $a$ on a target
+\EndFor
+\ForAll{target policy $t$ and frozen $(s,x,a)$}
+  \State Select attack-disjoint benign rollouts by task/scene semantics; expand only for missing critical-region coverage
+  \State Segment $I_{grasp},I_{transit},I_{vibration},I_{release}$ from gripper and velocity events
+  \State Compute clearance/risk (Eq.~\eqref{eq:risk}), exposure (Eq.~\eqref{eq:exposure}), local nDTW/DFD/RMSE, and phase-motion alignment (Eq.~\eqref{eq:align})
+  \State Assemble frozen $\phi_{s,t,x,a}\in\mathbb{R}^{34}$
+\EndFor
+\ForAll{outer held-out target $t$}
+  \State Fit scaler and $\ell_2$ logistic predictor on $\mathcal{M}_{dev}\setminus\{t\}$; choose threshold by inner leave-one-target-out BA
+  \State Emit $\hat p_{s\rightarrow t}=\sigma(w^\top\phi+b)$ without observing any target attack outcome
+  \State \textbf{Evaluation only:} run target C0, then replay the exact $a$ once as C2; record task success, unsafe event, and their conjunction separately
+\EndFor
+\end{algorithmic}
+\end{algorithm*}

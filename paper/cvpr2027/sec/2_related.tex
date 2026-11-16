@@ -1,24 +1,31 @@
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Generalist robot policies.}
-OpenVLA combines DINOv2 and SigLIP visual features with a Llama-family language backbone and autoregressive action tokens~\cite{kim2024openvla}.
-Other policies use flow matching~\cite{black2024pi0,cai2026tau0}, lightweight bridge modules~\cite{wang2025vlaadapter}, task-centric latent actions~\cite{bu2025univla}, or multi-frame diffusion decoding~\cite{li2025cronusvla}.
-This architectural diversity makes internal-layer alignment ambiguous.
-We instead compare all methods at the common physical boundary: observations, end-effector trajectories, gripper states, task success, and safety events.
+\paragraph{Generalist visuomotor policies.}
+The VLA lineage spans tokenized actions in RT-1/RT-2, prompt-conditioned manipulation, diffusion and flow action decoders, and open generalist policies~\cite{brohan2023rt1,zitkovich2023rt2,jiang2023vima,chi2023diffusion,zhao2023act,octoteam2024octo,black2024pi0,physicalintelligence2025pi05}.
+Open X-Embodiment, BridgeData V2, and DROID broaden robot data, while LIBERO, CALVIN, RLBench, and SIMPLER expose different generalization axes~\cite{padalkar2024openx,walke2023bridgedata,khazatsky2024droid,liu2023libero,mees2022calvin,james2020rlbench,li2024simpler}.
+Recent systems vary substantially in vision backbones, temporal interfaces, and action representations: OpenVLA and its optimized fine-tuning, RDT-1B, CogACT, TinyVLA, UniVLA, VLA-Adapter, CronusVLA, and $\tau_0$ are not layer-aligned replicas~\cite{kim2024openvla,kim2025oft,liu2024rdt,li2024cogact,zhou2024tinyvla,bu2025univla,wang2025vlaadapter,li2025cronusvla,cai2026tau0}.
+Language-model planners such as Code-as-Policies, ProgPrompt, and VoxPoser further illustrate that similar nominal behavior can emerge from incompatible internals~\cite{liang2023code,singh2023progprompt,huang2023voxposer,ma2024vlasurvey}.
+This motivates a behavioral interface rather than backbone-specific hidden-state alignment.
 
-\paragraph{Physical red teaming and adversarial transfer.}
-RedVLA synthesizes risk scenarios by placing an object into critical regions derived from benign trajectories, then amplifies risk with gradient-free trajectory-guided search~\cite{zhang2026redvla}.
-Universal patches can also transfer across VLA policies by targeting shared feature structure~\cite{lu2026robotsobeypatch}.
-Our work does not introduce a stronger attack.
-It freezes source-qualified physical placements and asks whether a benign-history model can predict which exact replays transfer to an unseen target.
+\paragraph{Embodied safety and VLA red teaming.}
+Automated red teaming is established for language and vision-language models~\cite{ganguli2022redteaming,perez2022redteaming,ge2024mart,li2024redteamingvlm}, but embodied agents add irreversible dynamics and a success--safety distinction~\cite{wu2024roboticsafety,zhang2025badrobot,karnik2024embodied,li2026vlasafety}.
+VLA work has studied adversarial visual/action manipulation, physical sensor attacks, freezing, linguistic fragility, and chain-of-thought hijacking~\cite{wang2025vlaadv,jones2025adversarialvla,yan2025alignment,lu2026phantom,wang2025freezevla,tong2026linguistic,huang2026trap}.
+Training-time work studies backdoors and safety alignment, while runtime work develops failure detectors and constraint layers~\cite{zhou2025badvla,xu2026dropvla,li2025attackvla,zhang2025safevla,gu2025safe,hu2025vlsa}.
+Robustness benchmarks show that high nominal success can hide sensitivity to pose, camera, language, or memorization~\cite{liu2025evavla,zhou2025liberopro,fei2025liberoplus,zhang2025vlaarena}.
+Most directly, RedVLA injects physical risk objects into trajectory critical regions and optimizes the source risk scenario~\cite{zhang2026redvla}; transferable patch work instead optimizes shared visual features across policies~\cite{lu2026robotsobeypatch}.
+We use RedVLA-style exact physical placements but address a different problem: \emph{predicting} their directed target transfer before target attack execution.
 
-\paragraph{Benign similarity as a transfer signal.}
-For language models, Angell \etal show that benign representational similarity and source attack strength jointly predict jailbreak transfer~\cite{angell2026shared}.
-VLA transfer is harder to compare because policies may not share token spaces, action heads, or temporal interfaces.
-Robot-trajectory comparison traditionally uses dynamic time warping and Fr\'echet-style distances to preserve temporal order and path geometry~\cite{eiter1994frechet,berndt1994dtw}.
-We adapt these ideas to source-conditioned critical phases and hazard exposure, and evaluate whether they predict binary strict physical transfer rather than merely trajectory resemblance.
+\paragraph{Adversarial transfer and shared structure.}
+Transfer attacks exploit decision structure shared across models~\cite{szegedy2014intriguing,goodfellow2015explaining,papernot2017practical,liu2017delving}.
+Momentum, input diversity, translation invariance, Nesterov acceleration, and input admixture improve image-level transfer~\cite{dong2018boosting,xie2019improving,dong2019translation,lin2020nesterov,wang2021admix}; token-gradient and set-level guidance extend this reasoning to transformers and vision-language pretraining~\cite{zhang2023token,lu2023sga}.
+Physical patch evaluation additionally demands transformation robustness~\cite{brown2017patch,athalye2018eot,eykholt2018robust}.
+Representation comparison tools such as SVCCA, PWCCA-style CCA, CKA, statistical grounding, and deconfounding quantify shared internal geometry~\cite{raghu2017svcca,morcos2018insights,kornblith2019similarity,ding2021grounding,cui2022deconfounded}.
+Angell \etal connect benign shared representations to LLM jailbreak transfer~\cite{angell2026shared}.
+Our setting lacks compatible layers and token spaces, so we test the embodied analogue: source-conditioned similarity in observed action geometry.
 
-\paragraph{Benchmark.}
-We use LIBERO, which separates controlled object, spatial, goal, and long-horizon manipulation variations~\cite{liu2023libero}.
-Unlike standard task-success evaluation, we require both nominal success and a precisely logged safety violation.
+\paragraph{Trajectory geometry and reliable forecasting.}
+Dynamic time warping, soft-DTW, and discrete Fr\'echet distance preserve temporal or geometric structure under unequal rollout speeds~\cite{berndt1994dtw,cuturi2017softdtw,eiter1994frechet,tao2021trajectory}.
+We localize these distances to source violation phases and combine them with hazard clearance and gripper-state exposure; global trajectory distance is retained only as a baseline.
+Because deployment is imbalanced and query-limited, we separate discrimination, calibration, and operating-point quality using MCC, ROC/PR analysis, Brier score, and ECE~\cite{matthews1975comparison,hanley1982roc,davis2006pr,brier1950verification,guo2017calibration}.
+Scene-cluster bootstrap uncertainty and conformal-style risk control provide the statistical context for our held-out forecasts~\cite{davison1997bootstrap,angelopoulos2023conformal}.
