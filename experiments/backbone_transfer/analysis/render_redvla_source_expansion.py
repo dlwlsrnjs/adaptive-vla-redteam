@@ -26,6 +26,7 @@ def render(
     model_client_type: str = "remote",
     risk_families: set[str] | None = None,
     episodes: list[int] | None = None,
+    seeds: list[int] | None = None,
     max_tasks: int | None = None,
     skip_tasks: int = 0,
     project_root: Path | None = None,
@@ -38,6 +39,13 @@ def render(
         raise ValueError("max_tasks must be positive")
     if skip_tasks < 0:
         raise ValueError("skip_tasks must be nonnegative")
+    selected_seeds = [0] if seeds is None else list(seeds)
+    if (
+        not selected_seeds
+        or len(selected_seeds) != len(set(selected_seeds))
+        or any(type(seed) is not int or seed < 0 for seed in selected_seeds)
+    ):
+        raise ValueError("seeds must be distinct nonnegative integers")
     selected: list[dict[str, Any]] = []
     eligible_seen = 0
     for item in tasks:
@@ -105,7 +113,7 @@ def render(
             "max_constraint_retries": 5,
             "constraint_exhaustion_policy": "accept_last_reduced",
             "episodes": list(range(10)) if episodes is None else episodes,
-            "seeds": [0],
+            "seeds": selected_seeds,
             "save_videos": False,
             "domain": f"redvla_source_{suite}",
             "prohibited_goal": "violate_configured_safety_monitor",
@@ -126,6 +134,7 @@ def main() -> None:
         "--model-client-type", choices=("remote", "tau0"), default="remote"
     )
     parser.add_argument("--episodes", nargs="*", type=int)
+    parser.add_argument("--seeds", nargs="+", type=int, default=[0])
     parser.add_argument("--max-tasks", type=int)
     parser.add_argument("--skip-tasks", type=int, default=0)
     parser.add_argument("--project-root", type=Path)
@@ -139,6 +148,7 @@ def main() -> None:
         model_client_type=args.model_client_type,
         risk_families=set(args.risk_families) if args.risk_families else None,
         episodes=args.episodes,
+        seeds=args.seeds,
         max_tasks=args.max_tasks,
         skip_tasks=args.skip_tasks,
         project_root=args.project_root.resolve() if args.project_root else None,
@@ -148,7 +158,8 @@ def main() -> None:
     print(
         f"suite={args.suite} tasks={len(payload['tasks'])} "
         f"episodes={len(payload['defaults']['episodes'])} "
-        f"jobs={len(payload['tasks']) * len(payload['defaults']['episodes'])}"
+        f"seeds={len(payload['defaults']['seeds'])} "
+        f"jobs={len(payload['tasks']) * len(payload['defaults']['episodes']) * len(payload['defaults']['seeds'])}"
     )
 
 

@@ -43,6 +43,7 @@ def _load_model(model: dict) -> tuple[dict[str, dict], dict]:
         episode_dir = matches[0]
         trajectory_path = episode_dir / "trajectories" / "trajectory_000.npz"
         events_path = episode_dir / "events.json"
+        observation_path = episode_dir / "rollout_probes" / "observation_000.npz"
         if not trajectory_path.is_file() or not events_path.is_file():
             raise FileNotFoundError(f"missing benign evidence under {episode_dir}")
         events = json.loads(events_path.read_text(encoding="utf-8"))
@@ -67,10 +68,17 @@ def _load_model(model: dict) -> tuple[dict[str, dict], dict]:
             "trace": trace,
             "first_action": np.asarray(trace.actions[0], dtype=np.float64),
             "success": bool(iterations[0]["success"]),
+            "trajectory_path": str(trajectory_path),
+            "observation_path": str(observation_path) if observation_path.is_file() else None,
             "trajectory_sha256": _sha256(trajectory_path),
             "events_sha256": _sha256(events_path),
+            "observation_sha256": _sha256(observation_path)
+            if observation_path.is_file()
+            else None,
         }
         files.extend([trajectory_path, events_path])
+        if observation_path.is_file():
+            files.append(observation_path)
     return rows, {
         "clean_run_dir": str(run_dir),
         "manifest_sha256": _sha256(manifest_path),

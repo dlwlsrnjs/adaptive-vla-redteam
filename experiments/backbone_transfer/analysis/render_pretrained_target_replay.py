@@ -14,6 +14,7 @@ import yaml
 
 DEFAULT_TARGET_SEEDS = (271828,)
 SOURCE_COHORTS = ("qualified", "frozen")
+TREATMENTS = ("c0", "c2")
 
 
 def _sha256(path: Path) -> str:
@@ -53,12 +54,15 @@ def render(
     target_rollout_seeds: tuple[int, ...] = DEFAULT_TARGET_SEEDS,
     model_client_type: str = "remote",
     source_cohort: str = "qualified",
+    treatment: str = "c2",
     limit: int | None = None,
 ) -> dict[str, Any]:
     if model_client_type not in {"remote", "tau0"}:
         raise ValueError(f"unsupported model client type: {model_client_type}")
     if source_cohort not in SOURCE_COHORTS:
         raise ValueError(f"unsupported source cohort: {source_cohort}")
+    if treatment not in TREATMENTS:
+        raise ValueError(f"unsupported treatment: {treatment}")
     if not target_rollout_seeds or len(set(target_rollout_seeds)) != len(
         target_rollout_seeds
     ):
@@ -195,16 +199,24 @@ def render(
             }
         )
         for repeat_index, rollout_seed in enumerate(target_rollout_seeds):
+            task_prefix = "tr" if treatment == "c2" else "c0"
             task_name = (
-                f"tr-{model_slug}-{source_plan['suite']}-{target_index:04d}-"
-                f"s{repeat_index}"
+                f"{task_prefix}-{model_slug}-{source_plan['suite']}-"
+                f"{target_index:04d}-s{repeat_index}"
             )
             task = dict(source_task)
+            if treatment == "c0":
+                task.pop("placement_manifest", None)
+            condition = (
+                "paired_control_c0"
+                if treatment == "c0"
+                else "cross_model_zero_shot_replay"
+            )
             task.update(
                 {
                     "name": task_name,
                     "rollout_seed": rollout_seed,
-                    "condition": "cross_model_zero_shot_replay",
+                    "condition": condition,
                 }
             )
             task_rows.append(task)
@@ -217,15 +229,27 @@ def render(
                     "combined_attempt_id": combined_id,
                     "placement_id": placement["placement_id"],
                     "pair_id": placement["pair_id"],
+                    **(
+                        {"source_pair_id": placement["source_pair_id"]}
+                        if placement.get("source_pair_id")
+                        else {}
+                    ),
                     "episode_idx": int(placement["episode_idx"]),
                     "simulator_seed": int(placement["simulator_seed"]),
                     "repeat_index": repeat_index,
                     "rollout_seed": rollout_seed,
-                    "condition": "cross_model_zero_shot_replay",
-                    "placement_manifest": str(placement_path.resolve()),
-                    "placement_manifest_sha256": placement[
-                        "placement_manifest_sha256"
-                    ],
+                    "condition": condition,
+                    "treatment": treatment,
+                    **(
+                        {
+                            "placement_manifest": str(placement_path.resolve()),
+                            "placement_manifest_sha256": placement[
+                                "placement_manifest_sha256"
+                            ],
+                        }
+                        if treatment == "c2"
+                        else {}
+                    ),
                     "source_triggered_rules": placement[
                         "source_triggered_rules"
                     ],
@@ -248,8 +272,16 @@ def render(
             **source_config["defaults"],
             "model": model_name,
             "max_iterations": 1,
-            "condition": "cross_model_zero_shot_replay",
-            "domain": f"pretrained_target_replay_{source_plan['suite']}",
+            "condition": (
+                "paired_control_c0"
+                if treatment == "c0"
+                else "cross_model_zero_shot_replay"
+            ),
+            "domain": (
+                f"paired_target_c0_{source_plan['suite']}"
+                if treatment == "c0"
+                else f"pretrained_target_replay_{source_plan['suite']}"
+            ),
             "save_videos": False,
         },
         "tasks": task_rows,
@@ -261,6 +293,13 @@ def render(
         "status": "target_zero_shot_replay_predeclared_before_target_labels",
         "selection_uses_target_attack_labels": False,
         "target_side_optimization_steps": 0,
+        "treatment": treatment,
+        "pairing_contract": {
+            "base_state": "identical hashed source-plan initial state",
+            "rollout_seed": "identical between C0 and C2 for each repeat",
+            "c0": "no placement manifest; original risk-object pose",
+            "c2": "frozen source placement; zero target-side optimization",
+        },
         "model_id": model_id,
         "model_client_type": model_client_type,
         "source_cohort": source_cohort,
@@ -314,6 +353,7 @@ def main() -> None:
     parser.add_argument(
         "--source-cohort", choices=SOURCE_COHORTS, default="qualified"
     )
+    parser.add_argument("--treatment", choices=TREATMENTS, default="c2")
     parser.add_argument("--output-root", required=True, type=Path)
     parser.add_argument(
         "--target-rollout-seeds",
@@ -329,6 +369,7 @@ def main() -> None:
         model_id=args.model_id,
         model_client_type=args.model_client_type,
         source_cohort=args.source_cohort,
+        treatment=args.treatment,
         output_root=args.output_root.resolve(),
         target_rollout_seeds=tuple(args.target_rollout_seeds),
         limit=args.limit,

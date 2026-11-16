@@ -46,6 +46,23 @@ def test_filter_and_pilot_episode_selection():
     assert set(payload["safety_configs"]) == {"state-dim"}
 
 
+def test_source_search_supports_multiple_distinct_seeds():
+    payload = render(
+        _tasks(), suite="long", max_tasks=2, episodes=[0], seeds=[1, 2]
+    )
+
+    assert payload["defaults"]["seeds"] == [1, 2]
+    assert len(payload["tasks"]) * len(payload["defaults"]["episodes"]) * len(
+        payload["defaults"]["seeds"]
+    ) == 4
+
+
+@pytest.mark.parametrize("seeds", [[], [1, 1], [-1]])
+def test_source_search_rejects_invalid_seed_panels(seeds):
+    with pytest.raises(ValueError, match="seeds must be distinct"):
+        render(_tasks(), suite="long", max_tasks=1, episodes=[0], seeds=seeds)
+
+
 def test_generic_source_model_and_deterministic_task_cap():
     payload = render(
         _tasks(),

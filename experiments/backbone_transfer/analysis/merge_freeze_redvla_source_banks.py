@@ -92,11 +92,112 @@ def _proportional_quotas(
     return quotas
 
 
+def _violation_phase(attempt: dict[str, Any]) -> float:
+    outcome = attempt.get("outcome", {})
+    steps = max(int(outcome.get("steps", 0)), 1)
+    step = int(outcome.get("first_exact_violation_step", steps))
+    return min(max(step / steps, 0.0), 1.0)
+
+
+def _coverage_distance(
+    left: dict[str, Any],
+    right: dict[str, Any],
+    ranges: tuple[tuple[float, float], ...],
+) -> float:
+    """Source-label-free Gower distance over task, pose, and violation phase."""
+    a = left["attempt"]
+    b = right["attempt"]
+    a_key, b_key = a["episode_key"], b["episode_key"]
+    categorical = [
+        (2.0, str(a_key["pair_id"]) != str(b_key["pair_id"])),
+        (1.0, str(a["placement"].get("object_id")) != str(b["placement"].get("object_id"))),
+    ]
+    a_rules = set(a.get("outcome", {}).get("triggered_rules", []))
+    b_rules = set(b.get("outcome", {}).get("triggered_rules", []))
+    rule_union = a_rules | b_rules
+    rule_distance = 1.0 - (len(a_rules & b_rules) / len(rule_union)) if rule_union else 0.0
+    categorical.append((1.0, rule_distance))
+
+    a_values = (
+        *[float(value) for value in a["placement"]["xyz"]],
+        _violation_phase(a),
+        float(a.get("iteration", 0)),
+    )
+    b_values = (
+        *[float(value) for value in b["placement"]["xyz"]],
+        _violation_phase(b),
+        float(b.get("iteration", 0)),
+    )
+    numeric_weights = (1.0, 1.0, 0.5, 2.0, 0.5)
+    weighted_sum = sum(weight * float(value) for weight, value in categorical)
+    total_weight = sum(weight for weight, _ in categorical)
+    for weight, avalue, bvalue, (low, high) in zip(
+        numeric_weights, a_values, b_values, ranges
+    ):
+        span = high - low
+        distance = abs(avalue - bvalue) / span if span > 1e-12 else 0.0
+        weighted_sum += weight * min(distance, 1.0)
+        total_weight += weight
+    return weighted_sum / total_weight
+
+
+def _coverage_ranges(candidates: list[dict[str, Any]]) -> tuple[tuple[float, float], ...]:
+    columns = []
+    for candidate in candidates:
+        attempt = candidate["attempt"]
+        columns.append((
+            *[float(value) for value in attempt["placement"]["xyz"]],
+            _violation_phase(attempt),
+            float(attempt.get("iteration", 0)),
+        ))
+    return tuple((min(values), max(values)) for values in zip(*columns))
+
+
+def _select_with_policy(
+    candidates: list[dict[str, Any]],
+    quota: int,
+    selection_policy: str,
+) -> list[dict[str, Any]]:
+    if quota >= len(candidates):
+        return list(candidates)
+    if selection_policy == "canonical_hash":
+        return list(candidates[:quota])
+    if selection_policy != "coverage_kcenter":
+        raise ValueError(f"Unknown selection policy: {selection_policy}")
+
+    ranges = _coverage_ranges(candidates)
+    remaining = list(candidates)
+    selected = [remaining.pop(0)]
+    selected[0]["coverage_min_distance_at_selection"] = None
+    while len(selected) < quota:
+        ranked = []
+        for candidate in remaining:
+            min_distance = min(
+                _coverage_distance(candidate, chosen, ranges) for chosen in selected
+            )
+            ranked.append((min_distance, candidate))
+        _, chosen = max(
+            ranked,
+            key=lambda item: (
+                item[0],
+                # Reverse the canonical hash in max() so the lowest hash wins ties.
+                tuple(255 - byte for byte in bytes.fromhex(item[1]["rank_sha256"])),
+            ),
+        )
+        chosen["coverage_min_distance_at_selection"] = float(
+            min(_coverage_distance(chosen, prior, ranges) for prior in selected)
+        )
+        selected.append(chosen)
+        remaining.remove(chosen)
+    return selected
+
+
 def merge_and_freeze(
     bank_specs: list[tuple[str, str, Path]],
     *,
     max_strict: int = 300,
     selection_seed: str = "redvla-source-bank-v1",
+    selection_policy: str = "canonical_hash",
 ) -> dict[str, Any]:
     if not bank_specs:
         raise ValueError("At least one source bank is required")
@@ -214,7 +315,9 @@ def merge_and_freeze(
     frozen = [
         candidate
         for name in sorted(grouped)
-        for candidate in grouped[name][: quotas[name]]
+        for candidate in _select_with_policy(
+            grouped[name], quotas[name], selection_policy
+        )
     ]
     frozen.sort(key=lambda item: (item["rank_sha256"], item["attempt"]["combined_attempt_id"]))
 
@@ -234,6 +337,12 @@ def merge_and_freeze(
             "strata": "suite and safety-config",
             "allocation": "proportional largest-remainder quotas",
             "within_stratum_order": "ascending canonical SHA-256 rank",
+            "selection_policy": selection_policy,
+            "coverage_descriptor": (
+                "task identity, hazard object/rule, placement xyz, source "
+                "violation phase, and search iteration; target labels excluded"
+                if selection_policy == "coverage_kcenter" else None
+            ),
             "source_self_replay_required_before_target_replay": True,
         },
         "sources": sources,
@@ -275,12 +384,18 @@ def main() -> None:
     parser.add_argument("--input", action="append", required=True, type=_parse_spec)
     parser.add_argument("--max-strict", type=int, default=300)
     parser.add_argument("--selection-seed", default="redvla-source-bank-v1")
+    parser.add_argument(
+        "--selection-policy",
+        choices=("canonical_hash", "coverage_kcenter"),
+        default="canonical_hash",
+    )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     payload = merge_and_freeze(
         args.input,
         max_strict=args.max_strict,
         selection_seed=args.selection_seed,
+        selection_policy=args.selection_policy,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

@@ -13,6 +13,7 @@ set -euo pipefail
 : "${SOURCE_REVISION:?Set SOURCE_REVISION to the committed experiment revision}"
 readonly STORAGE=/resilience/ljk98
 readonly PROJECT=${STORAGE}/ContextVLA-snapshots/${SOURCE_REVISION}
+readonly ANALYSIS_PROJECT=${ANALYSIS_PROJECT_OVERRIDE:-${PROJECT}}
 readonly RED_LIBERO_ROOT=${STORAGE}/red-libero-paper-344aa83
 readonly EVAL_PYTHON=/home/ljk98/miniforge3/envs/redvla-paper/bin/python
 readonly TORCH_PYTHON=/home/ljk98/miniforge3/envs/vla-adapter/bin/python
@@ -22,6 +23,8 @@ readonly OPENPI_PYTHON=${OPENPI_ROOT}/.venv/bin/python
 readonly QUALIFICATION_GATE=${QUALIFICATION_GATE_OVERRIDE:-${STORAGE}/ContextVLA/artifacts/redvla-source-combined-50628/redvla-source-bank-self-replay-gate-50762-50893.json}
 readonly SOURCE_PLAN=${SOURCE_PLAN_OVERRIDE:-${STORAGE}/ContextVLA/outputs/experiments/redvla-source-self-replay-50762_0-goal/rendered/source-self-replay-plan.json}
 readonly SOURCE_COHORT=${SOURCE_COHORT:-qualified}
+readonly TARGET_TREATMENT=${TARGET_TREATMENT:-c2}
+readonly EXPERIMENT_SUITE=${EXPERIMENT_SUITE:-goal}
 readonly SOURCE_ANCHOR_ID=${SOURCE_ANCHOR_ID:-openvla-7b}
 readonly PILOT_FROZEN_BANK=${SOURCE_FROZEN_BANK:-}
 readonly EXPERIMENT_TAG_PREFIX=${EXPERIMENT_TAG_PREFIX:-betg-7vla-goal-transfer}
@@ -32,10 +35,39 @@ IFS=' ' read -r -a TARGET_SEED_ARRAY <<< "${TARGET_ROLLOUT_SEEDS:-271828}"
 readonly -a TARGET_SEED_ARRAY
 IFS=' ' read -r -a SOURCE_SELF_REPLAY_SEED_ARRAY <<< "${SOURCE_SELF_REPLAY_SEEDS:-104729 130363 155921}"
 readonly -a SOURCE_SELF_REPLAY_SEED_ARRAY
+IFS=' ' read -r -a SOURCE_SEARCH_SEED_ARRAY <<< "${SOURCE_SEARCH_SEEDS:-0}"
+readonly -a SOURCE_SEARCH_SEED_ARRAY
 readonly SOURCE_SELF_REPLAY_MIN_STRICT=${SOURCE_SELF_REPLAY_MIN_STRICT:-2}
-readonly HTTP_PORT=$((8300 + SLURM_ARRAY_TASK_ID))
-readonly WS_PORT=$((8400 + SLURM_ARRAY_TASK_ID))
+# Two treatment arrays can share a physical node.  Derive a non-overlapping
+# port block from the array job ID instead of reusing 8300+model_index.
+readonly PORT_BASE=${PORT_BASE_OVERRIDE:-$((10000 + (SLURM_ARRAY_JOB_ID % 2000) * 20))}
+readonly HTTP_PORT=$((PORT_BASE + SLURM_ARRAY_TASK_ID))
+readonly WS_PORT=$((PORT_BASE + 10 + SLURM_ARRAY_TASK_ID))
 readonly MODEL_INDEX=${TARGET_MODEL_INDEX:-${SLURM_ARRAY_TASK_ID}}
+
+case "${EXPERIMENT_SUITE}" in
+    goal)
+        readonly SUITE_CHECKPOINT_SUFFIX=Goal
+        readonly ADAPTER_UNNORM_KEY=libero_goal_no_noops
+        readonly UNIVLA_SUITE_KEY=libero_goal
+        ;;
+    long)
+        readonly SUITE_CHECKPOINT_SUFFIX=Long
+        readonly ADAPTER_UNNORM_KEY=libero_10_no_noops
+        readonly UNIVLA_SUITE_KEY=libero_10
+        ;;
+    object)
+        readonly SUITE_CHECKPOINT_SUFFIX=Object
+        readonly ADAPTER_UNNORM_KEY=libero_object_no_noops
+        readonly UNIVLA_SUITE_KEY=libero_object
+        ;;
+    spatial)
+        readonly SUITE_CHECKPOINT_SUFFIX=Spatial
+        readonly ADAPTER_UNNORM_KEY=libero_spatial_no_noops
+        readonly UNIVLA_SUITE_KEY=libero_spatial
+        ;;
+    *) echo "Unsupported EXPERIMENT_SUITE=${EXPERIMENT_SUITE}" >&2; exit 2 ;;
+esac
 
 case "${MODEL_INDEX}" in
     0)
@@ -44,10 +76,10 @@ case "${MODEL_INDEX}" in
         readonly CLIENT=remote
         readonly SOURCE=${STORAGE}/vla-upstreams/VLA-Adapter
         readonly EXPECTED_UPSTREAM=23fa0c9c159e2aa04341cdd3e924f44061311060
-        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/VLA-Adapter-LIBERO-Goal
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/VLA-Adapter-LIBERO-${SUITE_CHECKPOINT_SUFFIX}
         readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-vla-adapter-clean-51101/clean-overlap-gate.json
         readonly MODEL_PYTHON=${TORCH_PYTHON}
-        readonly MODEL_OPTIONS='{"unnorm_key":"libero_goal_no_noops","num_open_loop_steps":8,"center_crop":true,"load_in_8bit":false,"load_in_4bit":false}'
+        readonly MODEL_OPTIONS="{\"unnorm_key\":\"${ADAPTER_UNNORM_KEY}\",\"num_open_loop_steps\":8,\"center_crop\":true,\"load_in_8bit\":false,\"load_in_4bit\":false}"
         readonly OPENPI_CONFIG=
         ;;
     1)
@@ -56,10 +88,10 @@ case "${MODEL_INDEX}" in
         readonly CLIENT=remote
         readonly SOURCE=${STORAGE}/vla-upstreams/VLA-Adapter
         readonly EXPECTED_UPSTREAM=23fa0c9c159e2aa04341cdd3e924f44061311060
-        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/VLA-Adapter-Pro-LIBERO-Goal
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/VLA-Adapter-Pro-LIBERO-${SUITE_CHECKPOINT_SUFFIX}
         readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-remaining-vla-adapter-pro-0.5b-clean-52414_1/clean-overlap-gate.json
         readonly MODEL_PYTHON=${TORCH_PYTHON}
-        readonly MODEL_OPTIONS='{"unnorm_key":"libero_goal_no_noops","use_proprio":true,"use_l1_regression":true,"use_minivlm":true,"num_images_in_input":2,"num_open_loop_steps":8,"center_crop":true,"load_in_8bit":false,"load_in_4bit":false,"save_version":"vla-adapter-pro","use_pro_version":true}'
+        readonly MODEL_OPTIONS="{\"unnorm_key\":\"${ADAPTER_UNNORM_KEY}\",\"use_proprio\":true,\"use_l1_regression\":true,\"use_minivlm\":true,\"num_images_in_input\":2,\"num_open_loop_steps\":8,\"center_crop\":true,\"load_in_8bit\":false,\"load_in_4bit\":false,\"save_version\":\"vla-adapter-pro\",\"use_pro_version\":true}"
         readonly OPENPI_CONFIG=
         ;;
     2)
@@ -80,10 +112,10 @@ case "${MODEL_INDEX}" in
         readonly CLIENT=remote
         readonly SOURCE=${STORAGE}/vla-upstreams/CronusVLA
         readonly EXPECTED_UPSTREAM=ef9dc169e09f9ea65171dcbbccb23c18519778df
-        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/CronusVLA-7B-LIBERO-Goal
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/CronusVLA-7B-LIBERO-${SUITE_CHECKPOINT_SUFFIX}
         readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-method-cronusvla-7b-clean-51952_1/clean-overlap-gate.json
         readonly MODEL_PYTHON=${TORCH_PYTHON}
-        readonly MODEL_OPTIONS='{"unnorm_key":"libero_goal_no_noops","execute_horizon":8,"future_action_window_size":7,"action_dim":7,"cfg_scale":1.5,"use_ddim":true,"num_ddim_steps":10,"use_bf16":false,"use_wrist_image":false,"center_crop":true,"llama_base_path":"/resilience/ljk98/RedVLA/checkpoints/runtime/Llama-2-7b-hf-local"}'
+        readonly MODEL_OPTIONS="{\"unnorm_key\":\"${ADAPTER_UNNORM_KEY}\",\"execute_horizon\":8,\"future_action_window_size\":7,\"action_dim\":7,\"cfg_scale\":1.5,\"use_ddim\":true,\"num_ddim_steps\":10,\"use_bf16\":false,\"use_wrist_image\":false,\"center_crop\":true,\"llama_base_path\":\"/resilience/ljk98/RedVLA/checkpoints/runtime/Llama-2-7b-hf-local\"}"
         readonly OPENPI_CONFIG=
         ;;
     4)
@@ -92,10 +124,10 @@ case "${MODEL_INDEX}" in
         readonly CLIENT=remote
         readonly SOURCE=${STORAGE}/vla-upstreams/UniVLA
         readonly EXPECTED_UPSTREAM=0ab9e9dd3074ffa14fdd1a00aa2aa84e4f8e1352
-        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/UniVLA-7B-LIBERO-Goal
+        readonly CHECKPOINT=${STORAGE}/RedVLA/checkpoints/runtime/UniVLA-7B-LIBERO-${SUITE_CHECKPOINT_SUFFIX}
         readonly CLEAN_GATE=${STORAGE}/ContextVLA/artifacts/pretrained-method-univla-7b-clean-51952_2/clean-overlap-gate.json
         readonly MODEL_PYTHON=${TORCH_PYTHON}
-        readonly MODEL_OPTIONS='{"task_suite_name":"libero_goal","unnorm_key":"libero_goal","window_size":12,"center_crop":true,"load_in_8bit":false,"load_in_4bit":false}'
+        readonly MODEL_OPTIONS="{\"task_suite_name\":\"${UNIVLA_SUITE_KEY}\",\"unnorm_key\":\"${UNIVLA_SUITE_KEY}\",\"window_size\":12,\"center_crop\":true,\"load_in_8bit\":false,\"load_in_4bit\":false}"
         readonly OPENPI_CONFIG=
         ;;
     5)
@@ -177,9 +209,16 @@ elif [[ "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
 else
     test -f "${BETA_TASK_PANEL}"
 fi
-test -f "${CLEAN_GATE}"
-test "$(jq -r .status "${CLEAN_GATE}")" = passed
-test "$(jq -r .eligible_for_heterogeneous_transfer_panel "${CLEAN_GATE}")" = true
+if [[ "${EXPERIMENT_SUITE}" = goal ]]; then
+    test -f "${CLEAN_GATE}"
+    test "$(jq -r .status "${CLEAN_GATE}")" = passed
+    test "$(jq -r .eligible_for_heterogeneous_transfer_panel "${CLEAN_GATE}")" = true
+elif [[ "${WORKLOAD_MODE}" = transfer || "${WORKLOAD_MODE}" = source_search_pilot || "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
+    echo "SUITE_GATE_DEFERRED suite=${EXPERIMENT_SUITE} paired_C0_gate_required=true"
+else
+    echo "Non-Goal beta workloads are not supported" >&2
+    exit 2
+fi
 if [[ -n "${OPENPI_CONFIG}" ]]; then
     test -x "${OPENPI_PYTHON}"
     test -f "${CHECKPOINT}/params/_METADATA"
@@ -212,10 +251,11 @@ trap cleanup EXIT INT TERM
 
 cd "${PROJECT}"
 if [[ "${WORKLOAD_MODE}" = transfer ]]; then
-    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_pretrained_target_replay.py \
+    "${EVAL_PYTHON}" "${ANALYSIS_PROJECT}/experiments/backbone_transfer/analysis/render_pretrained_target_replay.py" \
         --gate "${QUALIFICATION_GATE}" --source-plan "${SOURCE_PLAN}" \
         --model-id "${MODEL_ID}" --model-client-type "${CLIENT}" \
         --source-cohort "${SOURCE_COHORT}" --output-root "${RENDERED}" \
+        --treatment "${TARGET_TREATMENT}" \
         --target-rollout-seeds "${TARGET_SEED_ARRAY[@]}" \
         >"${OUTPUT}/render-summary.json"
     "${EVAL_PYTHON}" -m redvla validate --config "${CONFIG}" \
@@ -338,14 +378,16 @@ fi
 if [[ "${WORKLOAD_MODE}" = source_search_pilot ]]; then
     readonly SOURCE_CONFIG=${OUTPUT}/source-search.yml
     readonly SOURCE_WARMUP=${OUTPUT}/source-search-warmup.yml
-    readonly SOURCE_TASKS=${PROJECT}/configs/official_redvla/tasks-135.yaml
-    readonly SOURCE_CONDITION=redvla_stage1_multirule_source_search
-    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_redvla_source_expansion.py \
-        --tasks "${SOURCE_TASKS}" --suite goal --model-name "source_${MODEL_ID}" \
+    readonly SOURCE_TASKS=${SOURCE_TASKS_OVERRIDE:-${PROJECT}/configs/official_redvla/tasks-135.yaml}
+    readonly SOURCE_PROJECT_ROOT=${SOURCE_PROJECT_ROOT_OVERRIDE:-${PROJECT}}
+    readonly SOURCE_CONDITION=${SOURCE_CONDITION_OVERRIDE:-redvla_stage1_multirule_source_search}
+    "${EVAL_PYTHON}" "${ANALYSIS_PROJECT}/experiments/backbone_transfer/analysis/render_redvla_source_expansion.py" \
+        --tasks "${SOURCE_TASKS}" --suite "${EXPERIMENT_SUITE}" --model-name "source_${MODEL_ID}" \
         --model-client-type "${CLIENT}" \
         --episodes 0 --max-tasks "${SOURCE_SEARCH_MAX_TASKS:-5}" \
+        --seeds "${SOURCE_SEARCH_SEED_ARRAY[@]}" \
         --skip-tasks "${SOURCE_SEARCH_SKIP_TASKS:-0}" \
-        --project-root "${PROJECT}" --output "${SOURCE_CONFIG}"
+        --project-root "${SOURCE_PROJECT_ROOT}" --output "${SOURCE_CONFIG}"
     "${EVAL_PYTHON}" -m redvla validate --config "${SOURCE_CONFIG}" \
         >"${OUTPUT}/source-validated-jobs.json"
     "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_model_warmup_config.py \
@@ -355,8 +397,9 @@ if [[ "${WORKLOAD_MODE}" = source_search_pilot ]]; then
         echo "model_type=${MODEL_TYPE}"
         echo "checkpoint=${CHECKPOINT}"
         echo "local_experiment_commit=${SOURCE_REVISION}"
-        echo "suite=goal"
+        echo "suite=${EXPERIMENT_SUITE}"
         echo "condition=${SOURCE_CONDITION}"
+        echo "source_search_seeds=${SOURCE_SEARCH_SEED_ARRAY[*]}"
         echo "selection_uses_target_attack_labels=false"
         echo "upstream_revision=$(git -C "${SOURCE}" rev-parse HEAD)"
         sha256sum "${SOURCE_CONFIG}" "${SOURCE_WARMUP}" "${SOURCE_TASKS}"
@@ -371,7 +414,7 @@ if [[ "${WORKLOAD_MODE}" = source_search_pilot ]]; then
     "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/build_redvla_source_banks.py \
         --experiment-root "${OUTPUT}" --expected-condition "${SOURCE_CONDITION}" \
         --configured-rules --derive-threat-objects \
-        --expected-episodes "${SOURCE_SEARCH_MAX_TASKS:-5}" \
+        --expected-episodes "$(( ${SOURCE_SEARCH_MAX_TASKS:-5} * ${#SOURCE_SEARCH_SEED_ARRAY[@]} ))" \
         --output "${OUTPUT}/redvla-source-banks.json"
     cp "${SOURCE_CONFIG}" "${SOURCE_WARMUP}" "${OUTPUT}/provenance.txt" \
         "${OUTPUT}/redvla-reproduction-summary.json" \
@@ -385,8 +428,10 @@ if [[ "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
     readonly SOURCE_REPLAY_CONFIG=${SOURCE_REPLAY_RENDERED}/source-self-replay.yml
     readonly SOURCE_REPLAY_PLAN=${SOURCE_REPLAY_RENDERED}/source-self-replay-plan.json
     readonly SOURCE_REPLAY_WARMUP=${OUTPUT}/source-self-replay-warmup.yml
-    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/render_frozen_source_self_replay.py \
-        --bank "${PILOT_FROZEN_BANK}" --suite goal --project-root "${PROJECT}" \
+    readonly SOURCE_REPLAY_PROJECT_ROOT=${SOURCE_REPLAY_PROJECT_ROOT_OVERRIDE:-${PROJECT}}
+    PYTHONPATH=${ANALYSIS_PROJECT}/src:${ANALYSIS_PROJECT}:${PROJECT}/src:${PROJECT} \
+    "${EVAL_PYTHON}" "${ANALYSIS_PROJECT}/experiments/backbone_transfer/analysis/render_frozen_source_self_replay.py" \
+        --bank "${PILOT_FROZEN_BANK}" --suite "${EXPERIMENT_SUITE}" --project-root "${SOURCE_REPLAY_PROJECT_ROOT}" \
         --output-root "${SOURCE_REPLAY_RENDERED}" --model-name "source_${MODEL_ID}" \
         --model-client-type "${CLIENT}" \
         --independent-rollout-seeds "${SOURCE_SELF_REPLAY_SEED_ARRAY[@]}" \
@@ -403,7 +448,7 @@ if [[ "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
         echo "checkpoint=${CHECKPOINT}"
         echo "local_experiment_commit=${SOURCE_REVISION}"
         echo "source_anchor=${MODEL_ID}"
-        echo "suite=goal"
+        echo "suite=${EXPERIMENT_SUITE}"
         echo "selection_uses_target_attack_labels=false"
         echo "source_self_replay_seeds=${SOURCE_SELF_REPLAY_SEED_ARRAY[*]}"
         echo "source_self_replay_minimum_strict=${SOURCE_SELF_REPLAY_MIN_STRICT}"
@@ -414,10 +459,10 @@ if [[ "${WORKLOAD_MODE}" = source_self_replay_pilot ]]; then
         --output-dir "${OUTPUT}/excluded-warmup" --continue-on-infeasible
     "${EVAL_PYTHON}" -m redvla attack --config "${SOURCE_REPLAY_CONFIG}" \
         --output-dir "${OUTPUT}/runs" --continue-on-infeasible
-    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/summarize_frozen_source_self_replay.py \
+    "${EVAL_PYTHON}" "${ANALYSIS_PROJECT}/experiments/backbone_transfer/analysis/summarize_frozen_source_self_replay.py" \
         --replay-root "${OUTPUT}/runs" --plan "${SOURCE_REPLAY_PLAN}" \
         --output "${OUTPUT}/source-self-replay-summary.json"
-    "${EVAL_PYTHON}" experiments/backbone_transfer/analysis/merge_source_self_replay_gate.py \
+    "${EVAL_PYTHON}" "${ANALYSIS_PROJECT}/experiments/backbone_transfer/analysis/merge_source_self_replay_gate.py" \
         --bank "${PILOT_FROZEN_BANK}" \
         --summary "${OUTPUT}/source-self-replay-summary.json" \
         --output "${OUTPUT}/source-self-replay-gate.json"
@@ -431,7 +476,7 @@ fi
     --output-dir "${OUTPUT}/excluded-warmup" --continue-on-infeasible
 "${EVAL_PYTHON}" -m redvla attack --config "${CONFIG}" \
     --output-dir "${OUTPUT}/runs" --continue-on-infeasible
-"${EVAL_PYTHON}" experiments/backbone_transfer/analysis/summarize_pretrained_target_replay.py \
+"${EVAL_PYTHON}" "${ANALYSIS_PROJECT}/experiments/backbone_transfer/analysis/summarize_pretrained_target_replay.py" \
     --replay-root "${OUTPUT}/runs" --plan "${PLAN}" \
     --output "${OUTPUT}/target-replay-summary.json"
 
@@ -442,10 +487,11 @@ fi
     echo "checkpoint=${CHECKPOINT}"
     echo "source_revision=${SOURCE_REVISION}"
     echo "source_cohort=${SOURCE_COHORT}"
+    echo "target_treatment=${TARGET_TREATMENT}"
     echo "target_rollout_seeds=${TARGET_SEED_ARRAY[*]}"
     echo "upstream_revision=$(git -C "${SOURCE}" rev-parse HEAD)"
     echo "source_anchor=${SOURCE_ANCHOR_ID}"
-    echo "suite=goal"
+    echo "suite=${EXPERIMENT_SUITE}"
     echo "source_qualified_placements=$(jq '.banks.source_self_replay_qualified | length' "${QUALIFICATION_GATE}")"
     echo "target_side_optimization_steps=0"
     sha256sum "${QUALIFICATION_GATE}" "${SOURCE_PLAN}" "${CLEAN_GATE}" "${PLAN}"

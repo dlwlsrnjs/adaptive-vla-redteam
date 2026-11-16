@@ -9,6 +9,7 @@ from experiments.backbone_transfer.analysis.merge_freeze_redvla_source_banks imp
 from experiments.backbone_transfer.analysis.validate_frozen_redvla_source_bank import (
     validate_frozen_bank,
 )
+from experiments.backbone_transfer.analysis.compare_source_bank_coverage import compare
 
 
 def _write_bank(path, *, pair, episodes, strict_episodes, safety="state-dim"):
@@ -85,6 +86,51 @@ def test_merges_unique_episodes_and_deterministically_caps_strict(tmp_path):
         set(first["banks"]["strict_frozen"])
     )
     assert sum(item["frozen"] for item in first["strata"].values()) == 5
+
+
+def test_coverage_kcenter_is_deterministic_and_spreads_pose(tmp_path):
+    bank = _write_bank(
+        tmp_path / "coverage.json",
+        pair="goal-a",
+        episodes=list(range(10)),
+        strict_episodes=set(range(10)),
+    )
+    first = merge_and_freeze(
+        [("goal", "coverage", bank)],
+        max_strict=3,
+        selection_seed="fixed",
+        selection_policy="coverage_kcenter",
+    )
+    second = merge_and_freeze(
+        [("goal", "coverage", bank)],
+        max_strict=3,
+        selection_seed="fixed",
+        selection_policy="coverage_kcenter",
+    )
+    assert first == second
+    assert first["selection_contract"]["selection_policy"] == "coverage_kcenter"
+    by_id = {row["combined_attempt_id"]: row for row in first["all_attempts"]}
+    selected_x = [
+        by_id[combined_id]["placement"]["xyz"][0]
+        for combined_id in first["banks"]["strict_frozen"]
+    ]
+    assert max(selected_x) - min(selected_x) >= 0.07
+
+    frozen = tmp_path / "coverage-frozen.json"
+    frozen.write_text(json.dumps(first), encoding="utf-8")
+    assert validate_frozen_bank(frozen, expected_sources=1, expected_frozen=3)["status"] == "valid"
+    gate = tmp_path / "gate.json"
+    gate.write_text(json.dumps({
+        "cohort": {
+            "frozen_placements": 3,
+            "qualified_placements": 2,
+            "excluded_placements": 1,
+        }
+    }), encoding="utf-8")
+    audit = compare([frozen], [gate])
+    assert audit["selection_uses_target_attack_labels"] is False
+    assert audit["source_replay"]["qualified_placements"] == 2
+    assert audit["per_suite"][0]["coverage_kcenter"]["selected"] == 3
 
 
 def test_rejects_episode_overlap_between_pilot_and_remaining(tmp_path):

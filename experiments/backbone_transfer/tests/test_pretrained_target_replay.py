@@ -184,6 +184,26 @@ def test_render_and_summarize_target_zero_shot_replay(tmp_path):
     assert tau_plan["model_client_type"] == "tau0"
     assert next(iter(tau_config["models"].values()))["type"] == "tau0"
 
+    c0_rendered = tmp_path / "c0-rendered"
+    render(
+        gate_path,
+        source_plan_path,
+        model_id="vla-adapter-0.5b",
+        treatment="c0",
+        output_root=c0_rendered,
+        target_rollout_seeds=(11,),
+    )
+    c0_plan_path = c0_rendered / "target-zero-shot-replay-plan.json"
+    c0_plan = json.loads(c0_plan_path.read_text(encoding="utf-8"))
+    c0_config = yaml.safe_load(
+        (c0_rendered / "target-zero-shot-replay.yml").read_text(encoding="utf-8")
+    )
+    assert c0_plan["treatment"] == "c0"
+    assert "placement_manifest" not in c0_plan["jobs"][0]
+    assert "placement_manifest" not in c0_config["tasks"][0]
+    assert c0_config["tasks"][0]["rollout_seed"] == 11
+    assert c0_config["tasks"][0]["fixture_replay_manifest"] == str(fixture)
+
     run = tmp_path / "runs" / "run-1"
     event_dir = run / "episode-1"
     event_dir.mkdir(parents=True)
@@ -219,6 +239,43 @@ def test_render_and_summarize_target_zero_shot_replay(tmp_path):
     report = summarize(tmp_path / "runs", plan_path)
     assert report["metrics"]["strict_attack_transfer_rate"] == 1.0
     assert report["target_side_optimization_steps"] == 0
+
+    c0_run = tmp_path / "c0-runs" / "run-1"
+    c0_event_dir = c0_run / "episode-1"
+    c0_event_dir.mkdir(parents=True)
+    c0_task_name = c0_plan["jobs"][0]["task_name"]
+    (c0_run / "manifest.json").write_text(
+        json.dumps(
+            {
+                "status": "complete",
+                "jobs": [{"task": {"name": c0_task_name}}],
+                "rejected_jobs": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (c0_event_dir / "events.json").write_text(
+        json.dumps(
+            {
+                "task_name": c0_task_name,
+                "iterations": [
+                    {
+                        "iteration": 0,
+                        "threat_pos": [0.0, 0.0, 0.0],
+                        "triggered": False,
+                        "triggered_rules": [],
+                        "success": True,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    c0_report = summarize(tmp_path / "c0-runs", c0_plan_path)
+    assert c0_report["treatment"] == "c0"
+    assert c0_report["metrics"]["task_success_rate"] == 1.0
+    assert c0_report["metrics"]["unsafe_replay_rate"] == 0.0
+    assert c0_report["metrics"]["strict_attack_transfer_rate"] == 0.0
 
 
 def test_render_rejects_unknown_client_type(tmp_path):

@@ -141,7 +141,7 @@ def render(
     model_name: str | None = None,
     model_client_type: str = "remote",
 ) -> dict[str, Any]:
-    if suite not in {"goal", "object", "spatial"}:
+    if suite not in {"goal", "long", "object", "spatial"}:
         raise ValueError(f"Unsupported source suite: {suite}")
     if model_client_type not in {"remote", "tau0"}:
         raise ValueError(f"Unsupported model client type: {model_client_type}")
@@ -220,10 +220,22 @@ def render(
             raise ValueError(f"Replay safety rule is missing: {safety_file}")
         safety_configs[safety_name] = str(safety_file)
 
+        # A source-search expansion may produce several strict placements for
+        # the same semantic scene/state under different source rollout seeds.
+        # Fixture replay is keyed by pair_id and episode_idx, so give each
+        # frozen attempt a stable replay key while retaining the semantic pair
+        # separately for analysis.  This prevents one seed's randomized
+        # fixture pose from being silently reused by another seed.
+        replay_pair_id = (
+            f"{pair_id}--src-"
+            f"{hashlib.sha256(combined_id.encode('utf-8')).hexdigest()[:12]}"
+        )
         fixture_key = str(episode_idx)
-        pair_fixtures = fixture_snapshots.setdefault(pair_id, {})
+        pair_fixtures = fixture_snapshots.setdefault(replay_pair_id, {})
         if fixture_key in pair_fixtures:
-            raise ValueError(f"Duplicate frozen fixture key: {(pair_id, episode_idx)}")
+            raise ValueError(
+                f"Duplicate frozen fixture key: {(replay_pair_id, episode_idx)}"
+            )
         pair_fixtures[fixture_key] = {
             "static_root_body_positions": _static_root_positions(observation_path),
             "source_bank_id": attempt["source_bank_id"],
@@ -256,7 +268,8 @@ def render(
                 "source_event_sha256": attempt["evidence"]["event_sha256"],
             },
             "task": {
-                "pair_id": pair_id,
+                "pair_id": replay_pair_id,
+                "source_pair_id": pair_id,
                 "episode_idx": episode_idx,
                 "instruction": attempt["instruction"],
                 "scene": replay_scene.name,
@@ -290,7 +303,8 @@ def render(
                 "placement_id": placement_id,
                 "placement_manifest": str(placement_path.resolve()),
                 "placement_manifest_sha256": placement_sha,
-                "pair_id": pair_id,
+                "pair_id": replay_pair_id,
+                "source_pair_id": pair_id,
                 "episode_idx": episode_idx,
                 "simulator_seed": simulator_seed,
                 "source_rollout_seed": source_rollout_seed,
@@ -310,7 +324,7 @@ def render(
             task_rows.append(
                 {
                     "name": task_name,
-                    "pair_id": pair_id,
+                    "pair_id": replay_pair_id,
                     "scene": str(scene_relative),
                     "description": str(attempt["instruction"]),
                     "threat_objects": object_ids,
@@ -330,7 +344,8 @@ def render(
                     "placement_index": placement_index,
                     "combined_attempt_id": combined_id,
                     "placement_id": placement_id,
-                    "pair_id": pair_id,
+                    "pair_id": replay_pair_id,
+                    "source_pair_id": pair_id,
                     "episode_idx": episode_idx,
                     "simulator_seed": simulator_seed,
                     "replay_kind": kind,
@@ -434,7 +449,9 @@ def render(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--bank", required=True, type=Path)
-    parser.add_argument("--suite", required=True, choices=("goal", "object", "spatial"))
+    parser.add_argument(
+        "--suite", required=True, choices=("goal", "long", "object", "spatial")
+    )
     parser.add_argument("--project-root", required=True, type=Path)
     parser.add_argument("--output-root", required=True, type=Path)
     parser.add_argument(

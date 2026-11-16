@@ -13,6 +13,7 @@ from experiments.backbone_transfer.analysis.merge_freeze_redvla_source_banks imp
     _canonical_sha256,
     _proportional_quotas,
     _rank,
+    _select_with_policy,
 )
 
 
@@ -122,10 +123,13 @@ def validate_frozen_bank(
     quotas = _proportional_quotas(
         {name: len(items) for name, items in grouped.items()}, frozen_size
     )
+    selection_policy = str(contract.get("selection_policy", "canonical_hash"))
     selected = [
         candidate
         for name in sorted(grouped)
-        for candidate in grouped[name][: quotas[name]]
+        for candidate in _select_with_policy(
+            grouped[name], quotas[name], selection_policy
+        )
     ]
     selected.sort(
         key=lambda item: (
