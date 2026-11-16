@@ -1,0 +1,67 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Prospective multi-seed confirmation}
+
+\begin{table}[t]
+\centering
+\caption{Prospective seed 10--12 results. Coverage-guided benign history improves both preregistered primary metrics. Intervals are paired semantic-scene bootstrap intervals for the difference.}
+\label{tab:primary}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Metric & Base & Coverage & $\Delta$ & 95\% CI \\
+\midrule
+Balanced accuracy & .627 & .718 & +.091 & [.035, .147] \\
+MCC               & .193 & .330 & +.138 & [.054, .222] \\
+Non-robust recall & .571 & .725 & +.154 & [.036, .270] \\
+Robust recall     & .683 & .712 & +.028 & [-.011, .063] \\
+Brier score       & .128 & .119 & -.009 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:primary} and Fig.~\ref{fig:teaser} show that coverage-guided history passes the frozen directional gate.
+BA improves by $0.091$ with $P(\Delta>0)=0.9991$, while MCC improves by $0.138$ with $P(\Delta>0)=0.9996$.
+The gain primarily comes from recognizing non-robust transfer: its recall increases by $0.154$ without sacrificing robust-transfer recall.
+
+The effect is not uniform across seeds.
+The BA/MCC deltas are $(+.169,+.256)$ for seed 10, $(-.003,-.005)$ for seed 11, and $(+.099,+.157)$ for seed 12.
+Thus the pooled result is statistically stable at the semantic-scene level, but one seed is neutral.
+On the strict scene-novel secondary subset (32 rows, four clusters), BA and MCC deltas are only $+.017$ and $+.024$ and their intervals include zero.
+We therefore claim generalization to new source and rollout randomness, not yet broad generalization to unseen scene families.
+
+\subsection{What benign signals matter?}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{../../cluster_multiseed_confirmation/cvpr-followup-56241/cvpr-feature-ablation.png}
+    \caption{Exploratory group ablation on the prospective outcomes. Removing the predeclared engineered interaction group causes the largest degradation. Some other removals improve the score, revealing redundancy and motivating a separately frozen compact-model confirmation.}
+    \label{fig:ablation}
+\end{figure}
+
+The full 34-feature model reaches BA $0.718$ and MCC $0.330$.
+The clearest exploratory result is that removing the fixed interaction features reduces BA by $0.125$ and MCC by $0.193$ (Fig.~\ref{fig:ablation}).
+Those features couple trajectory clearance to source strength, phase, and local interaction similarity.
+Conversely, removing some raw groups slightly improves the score, and the 12 interaction features alone reach BA $0.733$ and MCC $0.356$ on these same outcomes.
+Because this compact form was identified after viewing confirmation outcomes, it is an ablation finding rather than a new confirmatory model; an independent seed set is required before promoting it.
+
+\subsection{Calibration and red-team query ordering}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{../../cluster_multiseed_confirmation/cvpr-followup-56241/cvpr-query-efficiency.png}
+    \caption{Exploratory query ordering. Strict transfers are common, so all methods find them quickly. The larger operational gain is identifying non-transfer cases: at a 20\% query budget, coverage-guided ranking retrieves 41.8\% of them versus a 21.4\% random expectation.}
+    \label{fig:queries}
+\end{figure}
+
+Coverage expansion improves threshold-free discrimination (AUROC $.734\rightarrow.792$; average precision $.942\rightarrow.958$), calibration (ECE $.089\rightarrow.056$), and Brier score.
+At 20\% of candidate queries, high-risk ranking retrieves 25.0\% of all strict transfers with 98.4\% precision; random expectation retrieves 21.5\%.
+More importantly for avoiding wasted target rollouts, low-score ranking retrieves 41.8\% of non-transfer cases at the same budget, compared with a 21.4\% random expectation (Fig.~\ref{fig:queries}).
+The mean number of queries to the first non-transfer case falls from a random expectation of $5.14$ to $2.83$.
+
+\subsection{Cross-suite stress test}
+When the evaluation suite is removed from development entirely, coverage improves BA on long-horizon tasks by $+0.061$, but changes object and spatial BA by $-0.031$ and $-0.022$, respectively.
+This negative result bounds the current contribution: pooled prospective transfer prediction is supported, whereas universal task-family extrapolation is not.
+It also motivates a second benchmark or held-out rule family before a strong cross-domain claim.

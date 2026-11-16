@@ -1,0 +1,31 @@
+\section{Experimental Setup}
+\label{sec:experiments}
+
+\paragraph{Models and environment.}
+We evaluate seven clean-gated pretrained VLA entries spanning lightweight bridge policies, flow-matching policies, latent-action policies, and multi-frame diffusion-style policies: VLA-Adapter, VLA-Adapter-Pro, $\tau_0$-VLA, CronusVLA, UniVLA, $\pi_0$, and $\pi_{0.5}$~\cite{wang2025vlaadapter,cai2026tau0,li2025cronusvla,bu2025univla,black2024pi0}.
+Each is run through its released observation, normalization, chunking, and action interface; we do not swap only an LLM backbone.
+Evaluation uses matched LIBERO task/state fixtures from long-horizon, object, and spatial suites~\cite{liu2023libero}.
+
+\paragraph{Exact-replay protocol.}
+The source search places one physical risk object and optimizes only against the source policy.
+A placement enters the frozen bank only after source self-replay qualification.
+For a target, C0 measures clean task success and C2 replays the exact source placement with no target optimization.
+Task success, unsafe-event occurrence, and their conjunction in Eq.~\eqref{eq:strict} are stored separately.
+Infeasible cases are excluded before outcome analysis.
+
+\paragraph{Splits.}
+Development comprises 593 base rows plus a target-label-free coverage expansion of 487 rows.
+The prospective confirmation uses new source-search and rollout seeds 10, 11, and 12, yielding 587 target outcomes, including 91 non-robust outcomes, across 45 semantic-scene clusters.
+Forty-one scenes overlap development semantics and four are strictly scene-novel; the latter is a small secondary diagnostic.
+
+\paragraph{Metrics and uncertainty.}
+Because strict transfer is prevalent, accuracy alone is misleading.
+The preregistered primary metrics are balanced accuracy (BA) and Matthews correlation coefficient (MCC).
+We also report robust and non-robust recall, Brier score, AUROC, average precision, and 10-bin expected calibration error (ECE).
+Uncertainty uses 20,000 paired bootstrap draws clustered by semantic scene and pooling repeat source seeds within the scene.
+The primary directional gate requires both $\Delta$BA and $\Delta$MCC to be positive.
+
+\paragraph{Baselines.}
+The main comparison is the identical frozen 34-feature predictor trained on (i) unaugmented benign history or (ii) coverage-guided benign history.
+Global benign distance was tested during development and did not explain transfer.
+Paper-facing follow-ups include feature-group removal, leave-one-suite-out training, calibration, and ranking against random-query expectation; these are explicitly exploratory and do not modify the primary gate.

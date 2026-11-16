@@ -1,0 +1,10 @@
+\begin{abstract}
+Physical attacks found on one vision-language-action (VLA) policy can transfer to another, but existing work largely asks how to \emph{create} transferable attacks rather than whether transfer can be forecast before querying a target policy.
+We study a complementary question: can attack-disjoint benign robot behavior predict whether an unchanged physical risk-object placement will cause strict unsafe transfer on an unseen VLA?
+We introduce Coverage-Guided Benign Embodied Transfer Geometry (\method), a 34-dimensional representation of clean capability, critical-region geometry, trajectory alignment, phase-specific exposure, and their interactions.
+The predictor is trained with every target VLA held out and is evaluated on frozen exact replays without target-side optimization.
+Across seven heterogeneous pretrained VLA entries, three prospective source/rollout seeds, 45 semantic scenes, and 587 model--scene outcomes, coverage-guided benign history raises balanced accuracy from 0.627 to 0.718 and MCC from 0.193 to 0.330.
+Paired semantic-scene bootstrap intervals exclude zero for both improvements.
+Exploratory follow-ups show improved calibration and query ranking, while also exposing substantial seed and suite heterogeneity.
+These results support benign embodied behavior as a low-cost signal for prioritizing physical red-team queries, not as a substitute for direct safety evaluation.
+\end{abstract}

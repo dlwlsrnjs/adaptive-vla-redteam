@@ -1,0 +1,26 @@
+\section{Introduction}
+\label{sec:intro}
+
+Vision-language-action models map visual observations and language instructions directly to robot control, enabling broad manipulation from heterogeneous policy architectures~\cite{kim2024openvla,black2024pi0,wang2025vlaadapter,bu2025univla}.
+This generality also creates a physical safety problem: a policy can complete the nominal task while entering an unsafe interaction with an added object.
+Recent work constructs such attacks through trajectory-guided risk-object placement~\cite{zhang2026redvla} or transferable visual patches~\cite{lu2026robotsobeypatch}.
+These studies establish that physical attack transfer exists, but do not answer an operational question faced by a red-team practitioner: \emph{given a new target VLA, which already-found physical attacks are likely to transfer?}
+
+Testing every source attack on every target policy is expensive and can itself be unsafe.
+The standard alternative is to infer transfer from architecture labels, source attack strength, or a global distance between models.
+Those summaries ignore how a robot actually approaches, grasps, transports, and releases objects.
+Our hypothesis is that the relevant common structure is behavioral: two policies that expose similar critical trajectory regions under ordinary, attack-disjoint tasks should respond similarly when a physical risk factor is placed into those regions.
+This embodied hypothesis parallels evidence in language models that benign representational similarity predicts jailbreak transfer~\cite{angell2026shared}, but requires a common representation across policies whose vision stacks, action decoders, chunking, and training data differ.
+
+We therefore propose \method, a target-label-free procedure that summarizes benign trajectories around critical interaction regions and predicts directed physical transfer.
+For a source placement $a$, target policy $m$, and semantic scene $s$, the outcome is positive only when the target both completes the nominal task and triggers the exact safety predicate in the same rollout.
+The attack is optimized only on the source and replayed on the target without modification.
+Every outer evaluation fold holds out the target VLA entirely, and all feature, regularization, threshold, and seed choices are frozen before prospective target outcomes are observed.
+
+Our contributions are:
+\begin{itemize}
+    \item We formulate \textbf{benign-to-adversarial transfer prediction} for heterogeneous VLAs: forecast exact-replay physical attack transfer using only attack-disjoint target behavior and source-qualified attack metadata.
+    \item We introduce a common \textbf{critical-region hazard--trajectory representation} that combines trajectory geometry, interaction phase, gripper-state exposure, source strength, and clean capability across incompatible VLA internals.
+    \item We provide a \textbf{prospective multi-seed evaluation} over seven pretrained VLA entries and 587 outcomes. Coverage-guided benign history improves balanced accuracy by $0.091$ (95\% CI $[0.035,0.147]$) and MCC by $0.138$ (95\% CI $[0.054,0.222]$).
+    \item We provide an auditable exact-replay protocol with clean denominators, frozen placements, scene-clustered uncertainty, per-seed diagnostics, and paper-facing query-efficiency, calibration, and ablation analyses.
+\end{itemize}

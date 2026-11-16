@@ -1,0 +1,10 @@
+dc8d9d9bb3b6871b1c2cf1568158dd03ff484d90f103fc88c2671776ccb3dd38  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/artifact-manifest.json
+a8a77464616ade330fe886aa1c3cae9328371a99ed93a8d16c02657eb6cb9b6f  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-calibration.png
+a611707b667ff1587febda85e80d270910e6d65d0286a26cd0aaac975d82fb05  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-feature-ablation.png
+c2cf707509e7bafe6175a8c8fa80cf9400930fb8cdd4267bebeb7c2226f0a9a9  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-followup-analysis.json
+4cd51fe11b4033c8adbd03310127953d30ab720d1b0a1e0a878383ff39e5e8ae  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-leave-one-suite-out.png
+5edc896ceb26ab92ce58bf60113d6592f2985d3ca95d29a1089ca8f46afdf939  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-query-efficiency.png
+8b462158205663116b6e0f5608c0e6f078a3ac3ab4870f29227309a40931b94e  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/feature-ablation.csv
+095d69358aa4578f8de4b51f954539b9e98503329191eb359784085a1539185f  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/leave-one-suite-out.csv
+2692bb3bdb223b120eaec66f14aa55306a523ad1b59ee87f7124afbc4ee4e959  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/query-efficiency.csv
+06eb53a0c56f473d6dbdd7a96abb50da9124ae610f2631cb8b5f48c457c0ba07  /resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/results_macros.tex

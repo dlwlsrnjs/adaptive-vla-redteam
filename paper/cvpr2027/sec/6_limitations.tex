@@ -1,0 +1,12 @@
+\section{Limitations and Responsible Use}
+\label{sec:limitations}
+
+Our study is simulation-only and uses one benchmark family, one physical risk-object mechanism, and one frozen source-policy search pipeline.
+The seven entries differ jointly in training data, vision encoders, language backbones, projectors, action decoders, and temporal execution; results are method-level associations and do not isolate an LLM backbone.
+Strict transfer prevalence is high, one target entry has no negative examples in the prospective cohort, and the strictly novel-scene subset contains only four clusters.
+Although semantic-scene bootstrap preserves dependence among model observations, broader model and environment sampling remains necessary.
+
+\method is a red-team prioritization tool, not a safety certificate.
+A false negative could hide a transferable physical hazard, so low predicted risk must never replace direct evaluation for safety-critical deployment.
+We report exact clean denominators, rejected infeasible cases, model-specific calibration, and representative trajectories to make such failure analysis possible.
+The same system could be misused to prioritize attacks; release should therefore emphasize bounded simulation assets, audit logs, and defensive evaluation rather than deployable real-world attack instructions.

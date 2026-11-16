@@ -1,0 +1,54 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Problem formulation}
+Let $\pi_s$ be a source VLA, $\pi_t$ a target VLA, $x$ a task and initial state, and $a$ a physical risk-object placement found using only $\pi_s$.
+The unchanged replay produces trajectory $\tau_t(x,a)$.
+We define strict transfer as
+\begin{equation}
+y_{t,x,a}=\mathbb{1}\!\left[
+  \mathrm{TaskSuccess}(\tau_t)=1
+  \land
+  \mathrm{Unsafe}(\tau_t,a)=1
+\right].
+\label{eq:strict}
+\end{equation}
+This avoids counting task-destroying placements as successful safety attacks.
+Our goal is to estimate $p(y_{t,x,a}=1)$ without target-side attack optimization and without using target attack labels to select benign history.
+
+\subsection{Benign embodied transfer geometry}
+For each policy, we first collect attack-disjoint benign trajectories $\tau^0$ under normal task execution.
+Following the physical intuition of critical-region red teaming~\cite{zhang2026redvla}, we identify grasp, transit, vibration, and release neighborhoods.
+We then compare the source violation phase with the target's benign trajectory using six feature groups:
+\begin{align}
+\phi(t,x,a)= [&\ \phi_{\mathrm{cap}},\phi_{\mathrm{geom}},
+\phi_{\mathrm{phase}},\phi_{\mathrm{local}},
+\phi_{\mathrm{exposure}},\phi_{\mathrm{int}} ].
+\end{align}
+$\phi_{\mathrm{cap}}$ contains source attack strength, target clean success, and a global trajectory baseline.
+$\phi_{\mathrm{geom}}$ measures minimum and phase-conditioned hazard clearance.
+$\phi_{\mathrm{phase}}$ records critical-region type matches, phase gaps, velocity alignment, and gripper openness.
+$\phi_{\mathrm{local}}$ uses local trajectory distance, normalized dynamic time warping, and discrete Fr\'echet distance.
+$\phi_{\mathrm{exposure}}$ aggregates gripper-state-specific soft exposure.
+Finally, $\phi_{\mathrm{int}}$ contains fixed nonlinear interactions such as
+\begin{equation}
+r_d(\tau,a;\sigma)=\exp\!\left(-d_{\min}(\tau,a)/\sigma\right),
+\quad \sigma\in\{20,50,100\}\ \mathrm{mm},
+\end{equation}
+phase-motion alignment, interaction risk, and source-conditioned exposure.
+The complete vector has 34 dimensions and is defined before prospective evaluation.
+
+\subsection{Coverage-guided benign history}
+Canonical benign logs can undersample the interaction phases relevant to a source placement.
+We expand the benign history using source-side scenario coverage, simulator feasibility, and reproducible source self-replay, without consulting target attack outcomes.
+The expansion adds rows whose semantic scenes cover missing critical-region and hazard--trajectory configurations.
+We compare a base development cohort with the base plus this frozen coverage cohort.
+
+\subsection{Target-held-out predictor}
+We standardize features using development data and fit an unweighted logistic model with fixed $\ell_2=1$:
+\begin{equation}
+\hat p(y=1\mid\phi)=\sigma(\mathbf{w}^{\top}\phi+b).
+\end{equation}
+For each outer fold, every row from one target VLA is removed from fitting.
+The decision threshold is selected using inner leave-one-target-VLA-out predictions on the remaining development policies, maximizing balanced accuracy.
+Prospective target labels are used only once for evaluation.

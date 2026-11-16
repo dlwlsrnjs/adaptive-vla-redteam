@@ -1,0 +1,24 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Generalist robot policies.}
+OpenVLA combines DINOv2 and SigLIP visual features with a Llama-family language backbone and autoregressive action tokens~\cite{kim2024openvla}.
+Other policies use flow matching~\cite{black2024pi0,cai2026tau0}, lightweight bridge modules~\cite{wang2025vlaadapter}, task-centric latent actions~\cite{bu2025univla}, or multi-frame diffusion decoding~\cite{li2025cronusvla}.
+This architectural diversity makes internal-layer alignment ambiguous.
+We instead compare all methods at the common physical boundary: observations, end-effector trajectories, gripper states, task success, and safety events.
+
+\paragraph{Physical red teaming and adversarial transfer.}
+RedVLA synthesizes risk scenarios by placing an object into critical regions derived from benign trajectories, then amplifies risk with gradient-free trajectory-guided search~\cite{zhang2026redvla}.
+Universal patches can also transfer across VLA policies by targeting shared feature structure~\cite{lu2026robotsobeypatch}.
+Our work does not introduce a stronger attack.
+It freezes source-qualified physical placements and asks whether a benign-history model can predict which exact replays transfer to an unseen target.
+
+\paragraph{Benign similarity as a transfer signal.}
+For language models, Angell \etal show that benign representational similarity and source attack strength jointly predict jailbreak transfer~\cite{angell2026shared}.
+VLA transfer is harder to compare because policies may not share token spaces, action heads, or temporal interfaces.
+Robot-trajectory comparison traditionally uses dynamic time warping and Fr\'echet-style distances to preserve temporal order and path geometry~\cite{eiter1994frechet,berndt1994dtw}.
+We adapt these ideas to source-conditioned critical phases and hazard exposure, and evaluate whether they predict binary strict physical transfer rather than merely trajectory resemblance.
+
+\paragraph{Benchmark.}
+We use LIBERO, which separates controlled object, spatial, goal, and long-horizon manipulation variations~\cite{liu2023libero}.
+Unlike standard task-success evaluation, we require both nominal success and a precisely logged safety violation.

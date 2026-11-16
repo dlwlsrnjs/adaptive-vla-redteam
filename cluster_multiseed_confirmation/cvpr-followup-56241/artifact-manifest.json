@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "cvpr_followup_artifacts_complete",
+  "source_report": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-followup-analysis.json",
+  "source_report_sha256": "c2cf707509e7bafe6175a8c8fa80cf9400930fb8cdd4267bebeb7c2226f0a9a9",
+  "artifacts": [
+    {
+      "path": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-calibration.png",
+      "sha256": "a8a77464616ade330fe886aa1c3cae9328371a99ed93a8d16c02657eb6cb9b6f"
+    },
+    {
+      "path": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-feature-ablation.png",
+      "sha256": "a611707b667ff1587febda85e80d270910e6d65d0286a26cd0aaac975d82fb05"
+    },
+    {
+      "path": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-followup-analysis.json",
+      "sha256": "c2cf707509e7bafe6175a8c8fa80cf9400930fb8cdd4267bebeb7c2226f0a9a9"
+    },
+    {
+      "path": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-leave-one-suite-out.png",
+      "sha256": "4cd51fe11b4033c8adbd03310127953d30ab720d1b0a1e0a878383ff39e5e8ae"
+    },
+    {
+      "path": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/cvpr-query-efficiency.png",
+      "sha256": "5edc896ceb26ab92ce58bf60113d6592f2985d3ca95d29a1089ca8f46afdf939"
+    },
+    {
+      "path": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/feature-ablation.csv",
+      "sha256": "8b462158205663116b6e0f5608c0e6f078a3ac3ab4870f29227309a40931b94e"
+    },
+    {
+      "path": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/leave-one-suite-out.csv",
+      "sha256": "095d69358aa4578f8de4b51f954539b9e98503329191eb359784085a1539185f"
+    },
+    {
+      "path": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/query-efficiency.csv",
+      "sha256": "2692bb3bdb223b120eaec66f14aa55306a523ad1b59ee87f7124afbc4ee4e959"
+    },
+    {
+      "path": "/resilience/ljk98/ContextVLA/artifacts/bcpg-cvpr-followup-56241/results_macros.tex",
+      "sha256": "06eb53a0c56f473d6dbdd7a96abb50da9124ae610f2631cb8b5f48c457c0ba07"
+    }
+  ]
+}
