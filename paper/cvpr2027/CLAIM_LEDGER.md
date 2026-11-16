@@ -17,7 +17,7 @@ until its terminal artifact exists and passes integrity checks.
 | Global benign-distance negative result | Spearman rho `-.193`, p `.879` | same CVPR follow-up report |
 | Exploratory interaction-only result | BA/MCC `.733/.356`; dropping interaction group `.593/.137` | same CVPR follow-up report |
 | Strictly scene-novel diagnostic | 32 outcomes, four clusters; coverage-minus-base BA/MCC `+.017/+.024`, intervals include zero | same CVPR follow-up report |
-| Compact 12-D independent confirmation | **Pending**: source seeds 13--15; may be promoted only if the frozen pooled BA/MCC gate beats both full-34 comparators | `cluster_multiseed_confirmation/COMPACT_INDEPENDENT_CONFIRMATION_PREREGISTRATION.md`; terminal artifact expected at `/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/compact-independent-confirmation.json` |
+| Compact 12-D independent confirmation | **Confirmatory negative**: 678 outcomes, 86 non-transfers, 51 scenes; compact BA/MCC `.7186/.3073`; coverage full-34 `.7227/.3121`; unaugmented full-34 `.7444/.3432`; both frozen comparisons fail | `cluster_multiseed_confirmation/compact-analysis-56253/compact-independent-confirmation.json` (`90d3a005...e49b`); preregistration SHA-256 `afe9e95b...81e` |
 | Qualitative TP/TN/FP/FN examples | Four logged exact-replay cases; videos are supporting evidence, not label sources | `paper/cvpr2027/supplementary_videos/README.md` and the source rollout manifests under `cluster_case_confirmation/visuals-55265/` |
 
 ## Claim boundaries
@@ -30,5 +30,5 @@ until its terminal artifact exists and passes integrity checks.
 - Strict transfer requires both nominal task success and the unsafe predicate
   in the same exact-placement replay.
 - Calibration, ablation, query-ordering, suite-holdout, and compact seed 10--12
-  analyses are exploratory unless a separately frozen experiment says
-  otherwise.
+  analyses are exploratory. The separately frozen compact seed 13--15 test is
+  confirmatory evidence that the post-hoc compact gain does not replicate.

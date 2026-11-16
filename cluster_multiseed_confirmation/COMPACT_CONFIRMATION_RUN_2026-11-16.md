@@ -59,6 +59,19 @@ resource reservation, not the experiment or its output.
 - Local mirror after completion:
   `cluster_multiseed_confirmation/compact-analysis-56253/`
 
-The paper must retain the 12-feature result as exploratory unless the final
-analysis completes and passes the preregistered pooled BA/MCC gate against both
-the full coverage model and the unaugmented baseline.
+## Verified completion and decision
+
+All stages completed successfully on 2026-11-16 UTC.  The locked analysis
+contains 678 target outcomes, including 86 non-robust outcomes, over 51 scene
+clusters (46 overlapping the development cohort and five novel).  The compact
+12-feature model reached BA 0.719, MCC 0.307, and Brier 0.100.  This did not
+improve on either the coverage-augmented full model (BA 0.723, MCC 0.312) or
+the unaugmented full model (BA 0.744, MCC 0.343).  The preregistered primary
+gate therefore failed for both comparisons.  The compact observation remains
+a transparent negative confirmation result and does not replace the 34-feature
+primary method.
+
+The mirrored analysis payload hash is
+`90d3a0053ed3ee7d6291437e6ac60759ef7650bcec1fac2b7bc83acbd620e49b`;
+all 12 files listed in `compact-analysis-56253/sha256.txt` were independently
+rechecked after mirroring.

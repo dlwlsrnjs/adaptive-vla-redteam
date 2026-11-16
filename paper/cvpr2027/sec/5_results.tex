@@ -1,6 +1,13 @@
 \section{Results}
 \label{sec:results}
 
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig/generated/cbetg-qualitative-cases.pdf}
+    \caption{\textbf{Auditable exact-replay examples.} Each panel is a frame captured from the corresponding logged rollout video, not an illustration. Source C0 and target C0 establish ordinary behavior; target C2 overlays the trajectory under the unchanged source placement (black cross). TP/TN show that local exposure can distinguish robust from non-transfer, while FP/FN make the failure modes visible: similarity can be misleading when contact timing or closed-loop recovery differs. Full videos and case identifiers are included in the artifact manifest.}
+    \label{fig:qualitative}
+\end{figure*}
+
 \subsection{Prospective multi-seed confirmation}
 \paragraph{RQ1: benign history predicts strict transfer.}
 
@@ -66,14 +73,10 @@ The full 34-feature model reaches BA $0.718$ and MCC $0.330$.
 The clearest exploratory result is that removing the fixed interaction features reduces BA by $0.125$ and MCC by $0.193$ (Fig.~\ref{fig:ablation}).
 Those features couple trajectory clearance to source strength, phase, and local interaction similarity.
 Conversely, removing some raw groups slightly improves the score, and the 12 interaction features alone reach BA $0.733$ and MCC $0.356$ on these same outcomes.
-Because this compact form was identified after viewing confirmation outcomes, it is an ablation finding rather than a new confirmatory model; an independent seed set is required before promoting it.
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{fig/generated/cbetg-qualitative-cases.pdf}
-    \caption{\textbf{Auditable exact-replay examples.} Each panel is a frame captured from the corresponding logged rollout video, not an illustration. Source C0 and target C0 establish ordinary behavior; target C2 overlays the trajectory under the unchanged source placement (black cross). TP/TN show that local exposure can distinguish robust from non-transfer, while FP/FN make the failure modes visible: similarity can be misleading when contact timing or closed-loop recovery differs. Full videos and case identifiers are included in the artifact manifest.}
-    \label{fig:qualitative}
-\end{figure*}
+We therefore froze that compact form and tested it once on disjoint source/rollout seeds 13--15 (678 outcomes, 86 non-transfers, 51 scenes).
+It does not replicate: BA/MCC are $.719/.307$, below coverage full-34 ($.723/.312$) and unaugmented full-34 ($.744/.343$).
+The preregistered gate fails for both comparisons; compact-minus-coverage deltas are $-.004$ BA and $-.005$ MCC.
+We retain the 34-D model and report the compact result as a transparent negative finding (full intervals in the supplement).
 
 \subsection{Calibration and red-team query ordering}
 \paragraph{RQ3: calibrated, query-efficient forecasts.}

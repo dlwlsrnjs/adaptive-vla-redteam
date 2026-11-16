@@ -20,7 +20,7 @@ Confirmatory & Is the strict outcome more than task disruption? & Task success a
 Exploratory & Which feature groups matter? & Drop-one-group and single-group analysis on the prospective outcomes & Interaction terms are promising; no new confirmatory method claim \\
 Exploratory & Does coverage extrapolate across task families? & Leave-one-suite-out stress test & Mixed evidence; no universal suite-shift claim \\
 Secondary & Does the result hold for strictly novel semantic scenes? & 32 rows from four scene clusters & Underpowered diagnostic; intervals include zero \\
-Pending & Does the 12-D compact interaction model replicate? & Preregistered disjoint source/rollout seeds 13--15 & Omitted from headline claims until the frozen job chain completes \\
+Confirmatory negative & Does the 12-D compact interaction model replicate? & 678 outcomes on preregistered disjoint source/rollout seeds 13--15 & No: it loses BA and MCC to both frozen full-34 comparators; no compact-model claim \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -120,6 +120,7 @@ OpenVLA-style token policies, flow matching policies, and temporally chunked act
 \caption{Cohort accounting. NR denotes non-robust (strict-transfer negative) outcomes.}
 \label{tab:cohorts}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrr}
 \toprule
 Cohort & Rows & NR & Scene clusters \\
@@ -128,9 +129,11 @@ Base development & 593 & 69 & 45 \\
 Coverage addition & 487 & 75 & 7 new \\
 Coverage development total & 1080 & 144 & 52 \\
 Prospective seeds 10--12 & 587 & 91 & 45 \\
+Independent compact seeds 13--15 & 678 & 86 & 51 \\
 Strictly scene-novel subset & 32 & 20 & 4 \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 The coverage cohort is not target-attack augmentation. Candidate history is admitted using semantic scene coverage, source feasibility, and source self-replay only. Its 487 rows expand support for missing critical-phase/hazard configurations. The prospective cohort uses fresh source-search and rollout randomness. Forty-one of its 45 semantic-scene clusters overlap development semantics; four are strictly novel and are analyzed separately rather than merged into the principal generalization claim.
@@ -172,7 +175,7 @@ BA weights robust and non-robust recall equally despite 84.5\% positive prevalen
 The sampling unit is semantic scene rather than model--scene row. Each of 20,000 draws resamples 45 scenes with replacement and retains all target/model/seed rows belonging to a sampled scene. Base and coverage predictions are paired inside the same draw. Repeat source seeds inside a scene therefore remain dependent. Undefined draws for a metric lacking one class are excluded only from that metric's interval and counted; all primary BA/MCC draws were defined.
 
 \paragraph{Decision rule.}
-The preregistered gate requires both pooled $\Delta$BA and $\Delta$MCC to be strictly positive. Confidence intervals quantify uncertainty but do not replace the gate. The compact 12-feature diagnostic was selected after observing the confirmation cohort; its independent seed 13--15 replication is a different, still-sealed experiment.
+The preregistered gate requires both pooled $\Delta$BA and $\Delta$MCC to be strictly positive. Confidence intervals quantify uncertainty but do not replace the gate. The compact 12-feature diagnostic was selected after observing the seed 10--12 cohort and was therefore retested once on independently frozen seeds 13--15. It fails both directional comparisons and is not promoted.
 
 \section{Expanded Confirmatory Results}
 \label{app:results}
@@ -263,6 +266,43 @@ Drop engineered interactions & 22 & .593 & .137 & Engineered interactions only &
 \end{table*}
 
 Removing some raw groups improves prospective performance, which indicates redundancy and finite-sample variance rather than proof that those signals are intrinsically harmful. The only large degradation occurs after removing the interaction group. Conversely, the 12 interaction features alone perform best on these outcomes. Since this subset was selected after observation, the manuscript treats it as a hypothesis and evaluates it once on independent source/rollout seeds 13--15.
+
+\subsection{Independent compact-feature confirmation}
+The compact hypothesis was frozen before any seed 13--15 target outcome was observed: the 12 features, two full-34 comparators, outer leave-one-target-VLA-out split, unweighted logistic model, $\ell_2=1$, threshold objective, source seeds, and pooled BA/MCC gate were preregistered. The independent cohort contains 678 outcomes (86 non-transfers) over 51 semantic scenes and the same seven target entries.
+
+\begin{table*}[t]
+\centering
+\caption{Independent seed 13--15 compact confirmation. The compact model fails the frozen requirement to beat both full-34 comparators on BA and MCC. NR/robust are class recalls.}
+\label{tab:compact-independent}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Dim. & BA & MCC & NR recall & Robust recall & Brier \\
+\midrule
+Unaugmented full & 34 & .7444 & .3432 & .7674 & .7213 & .1049 \\
+Coverage full & 34 & .7227 & .3121 & .7326 & .7128 & .1023 \\
+Coverage compact & 12 & .7186 & .3073 & .7209 & .7162 & .0995 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Compact-minus-comparator deltas with 20,000 semantic-scene cluster-bootstrap draws. Intervals include zero, but the preregistered directional gate already fails because both observed BA and MCC deltas are negative.}
+\label{tab:compact-deltas}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & $\Delta$BA & BA 95\% CI & $\Delta$MCC & MCC 95\% CI \\
+\midrule
+Compact $-$ coverage full & -.0041 & [-.0765,.0506] & -.0048 & [-.0965,.0759] \\
+Compact $-$ unaugmented full & -.0258 & [-.1103,.0405] & -.0359 & [-.1396,.0579] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The compact model has the lowest Brier score, but that secondary probability metric cannot override the frozen BA/MCC decision rule. The negative replication separates a useful interaction-group diagnostic from a validated compressed predictor and supports retaining the preregistered 34-D C-BETG representation.
 
 \begin{figure*}[t]
 \centering
@@ -391,6 +431,6 @@ The analysis is deterministic given these records. Figure-generation scripts con
 
 The present evidence is simulation-only, comes from one benchmark family, and evaluates one risk-object placement mechanism. The seven entries provide architectural diversity but are not an independent random sample of deployed VLAs. All-positive outcomes for one target make its class-balanced metrics undefined. The scene-novel subset is small. The observed predictor is associational: critical geometry may reveal a shared behavioral mechanism, but does not establish that the same internal representation causes transfer.
 
-Coverage improves the pooled prospective result but not every seed or held-out suite. More benign data is therefore not sufficient by itself; its relevance to the attack's interaction phase matters. A second simulator or robot embodiment, prospective task-family shift, and physical validation are required before a broad claim. The pending compact-feature experiment tests only new randomness and does not solve these external-validity limitations.
+Coverage improves the pooled prospective result but not every seed or held-out suite. More benign data is therefore not sufficient by itself; its relevance to the attack's interaction phase matters. A second simulator or robot embodiment, prospective task-family shift, and physical validation are required before a broad claim. The completed compact-feature experiment tests only new randomness and fails its frozen gate; it neither changes the primary 34-D finding nor solves these external-validity limitations.
 
 Finally, C-BETG ranks red-team tests; it is not a safety certificate. False negatives remain unacceptable for deployment decisions. Release should package bounded simulation scenes, audit trajectories, and evaluation code while excluding operational instructions for real-world harmful placement. The defensive purpose is to allocate safety-testing resources and reveal shared failures before deployment.

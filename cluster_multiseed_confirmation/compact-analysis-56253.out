@@ -1,0 +1,637 @@
+{
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/long_s13-paired-report.json",
+  "cohort": {
+    "placements_common_to_all_models": 17,
+    "included_model_placement_rows": 90,
+    "excluded_rows": 29,
+    "outcome_classes": {
+      "robust": 79,
+      "stochastic": 7,
+      "non_transfer": 4
+    }
+  },
+  "pilot_expansion_gate": {
+    "passed": false,
+    "primary_method": "paired_mechanism",
+    "best_baseline": "prevalence",
+    "rule": "primary balanced accuracy and MCC must exceed the best predeclared baseline, with non-transfer recall at least 0.5",
+    "balanced_accuracy_delta": 0.21461449942462596,
+    "mcc_delta": 0.524941463125869
+  },
+  "paired_mechanism": {
+    "rows": 90,
+    "positive_rate": 0.8777777777777778,
+    "accuracy": 0.9111111111111111,
+    "balanced_accuracy": 0.714614499424626,
+    "robust_transfer_recall": 0.9746835443037974,
+    "non_transfer_recall": 0.45454545454545453,
+    "f1": 0.9506172839506173,
+    "mcc": 0.524941463125869,
+    "brier": 0.09040430835402824,
+    "ece_10bin": 0.07510292349430053,
+    "auroc": 0.8250863060989643,
+    "average_precision": 0.9731109097789896,
+    "confusion": {
+      "tp": 77,
+      "tn": 5,
+      "fp": 6,
+      "fn": 2
+    }
+  }
+}
+{
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/object_s13-paired-report.json",
+  "cohort": {
+    "placements_common_to_all_models": 6,
+    "included_model_placement_rows": 37,
+    "excluded_rows": 5,
+    "outcome_classes": {
+      "robust": 36,
+      "stochastic": 0,
+      "non_transfer": 1
+    }
+  },
+  "pilot_expansion_gate": {
+    "passed": false,
+    "primary_method": "paired_mechanism",
+    "best_baseline": "prevalence",
+    "rule": "primary balanced accuracy and MCC must exceed the best predeclared baseline, with non-transfer recall at least 0.5",
+    "balanced_accuracy_delta": 0.0,
+    "mcc_delta": 0.0
+  },
+  "paired_mechanism": {
+    "rows": 37,
+    "positive_rate": 0.972972972972973,
+    "accuracy": 0.972972972972973,
+    "balanced_accuracy": 0.5,
+    "robust_transfer_recall": 1.0,
+    "non_transfer_recall": 0.0,
+    "f1": 0.9863013698630138,
+    "mcc": 0.0,
+    "brier": 0.030414786016417367,
+    "ece_10bin": 0.024515087207678126,
+    "auroc": 0.05555555555555555,
+    "average_precision": 0.9342151974864353,
+    "confusion": {
+      "tp": 36,
+      "tn": 0,
+      "fp": 1,
+      "fn": 0
+    }
+  }
+}
+{
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/spatial_s13-paired-report.json",
+  "cohort": {
+    "placements_common_to_all_models": 18,
+    "included_model_placement_rows": 105,
+    "excluded_rows": 21,
+    "outcome_classes": {
+      "robust": 93,
+      "stochastic": 11,
+      "non_transfer": 1
+    }
+  },
+  "pilot_expansion_gate": {
+    "passed": false,
+    "primary_method": "paired_mechanism",
+    "best_baseline": "prevalence",
+    "rule": "primary balanced accuracy and MCC must exceed the best predeclared baseline, with non-transfer recall at least 0.5",
+    "balanced_accuracy_delta": 0.07258064516129037,
+    "mcc_delta": 0.24126383935197704
+  },
+  "paired_mechanism": {
+    "rows": 105,
+    "positive_rate": 0.8857142857142857,
+    "accuracy": 0.8857142857142857,
+    "balanced_accuracy": 0.5725806451612904,
+    "robust_transfer_recall": 0.978494623655914,
+    "non_transfer_recall": 0.16666666666666666,
+    "f1": 0.9381443298969072,
+    "mcc": 0.24126383935197704,
+    "brier": 0.09680174788178349,
+    "ece_10bin": 0.04721918103656288,
+    "auroc": 0.6881720430107527,
+    "average_precision": 0.9107038935582618,
+    "confusion": {
+      "tp": 91,
+      "tn": 2,
+      "fp": 10,
+      "fn": 2
+    }
+  }
+}
+{
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/long_s14-paired-report.json",
+  "cohort": {
+    "placements_common_to_all_models": 14,
+    "included_model_placement_rows": 77,
+    "excluded_rows": 21,
+    "outcome_classes": {
+      "robust": 66,
+      "stochastic": 6,
+      "non_transfer": 5
+    }
+  },
+  "pilot_expansion_gate": {
+    "passed": false,
+    "primary_method": "paired_mechanism",
+    "best_baseline": "prevalence",
+    "rule": "primary balanced accuracy and MCC must exceed the best predeclared baseline, with non-transfer recall at least 0.5",
+    "balanced_accuracy_delta": 0.11363636363636365,
+    "mcc_delta": 0.2966954145484633
+  },
+  "paired_mechanism": {
+    "rows": 77,
+    "positive_rate": 0.8571428571428571,
+    "accuracy": 0.8571428571428571,
+    "balanced_accuracy": 0.6136363636363636,
+    "robust_transfer_recall": 0.9545454545454546,
+    "non_transfer_recall": 0.2727272727272727,
+    "f1": 0.9197080291970803,
+    "mcc": 0.2966954145484633,
+    "brier": 0.12126298742001232,
+    "ece_10bin": 0.09345520463288175,
+    "auroc": 0.7341597796143251,
+    "average_precision": 0.9417031520690832,
+    "confusion": {
+      "tp": 63,
+      "tn": 3,
+      "fp": 8,
+      "fn": 3
+    }
+  }
+}
+{
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/object_s14-paired-report.json",
+  "cohort": {
+    "placements_common_to_all_models": 6,
+    "included_model_placement_rows": 37,
+    "excluded_rows": 5,
+    "outcome_classes": {
+      "robust": 35,
+      "stochastic": 1,
+      "non_transfer": 1
+    }
+  },
+  "pilot_expansion_gate": {
+    "passed": false,
+    "primary_method": "paired_mechanism",
+    "best_baseline": "prevalence",
+    "rule": "primary balanced accuracy and MCC must exceed the best predeclared baseline, with non-transfer recall at least 0.5",
+    "balanced_accuracy_delta": -0.01428571428571429,
+    "mcc_delta": -0.03984095364447979
+  },
+  "paired_mechanism": {
+    "rows": 37,
+    "positive_rate": 0.9459459459459459,
+    "accuracy": 0.918918918918919,
+    "balanced_accuracy": 0.4857142857142857,
+    "robust_transfer_recall": 0.9714285714285714,
+    "non_transfer_recall": 0.0,
+    "f1": 0.9577464788732395,
+    "mcc": -0.03984095364447979,
+    "brier": 0.0675783366006252,
+    "ece_10bin": 0.06436821051884199,
+    "auroc": 0.4,
+    "average_precision": 0.9527647408849004,
+    "confusion": {
+      "tp": 34,
+      "tn": 0,
+      "fp": 2,
+      "fn": 1
+    }
+  }
+}
+{
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/spatial_s14-paired-report.json",
+  "cohort": {
+    "placements_common_to_all_models": 18,
+    "included_model_placement_rows": 107,
+    "excluded_rows": 19,
+    "outcome_classes": {
+      "robust": 86,
+      "stochastic": 9,
+      "non_transfer": 12
+    }
+  },
+  "pilot_expansion_gate": {
+    "passed": false,
+    "primary_method": "paired_mechanism",
+    "best_baseline": "global_benign_distance",
+    "rule": "primary balanced accuracy and MCC must exceed the best predeclared baseline, with non-transfer recall at least 0.5",
+    "balanced_accuracy_delta": 0.07779623477297892,
+    "mcc_delta": 0.14690452887420966
+  },
+  "paired_mechanism": {
+    "rows": 107,
+    "positive_rate": 0.8037383177570093,
+    "accuracy": 0.8130841121495327,
+    "balanced_accuracy": 0.6137873754152824,
+    "robust_transfer_recall": 0.9418604651162791,
+    "non_transfer_recall": 0.2857142857142857,
+    "f1": 0.8901098901098902,
+    "mcc": 0.2976123778574094,
+    "brier": 0.12189752733317795,
+    "ece_10bin": 0.07761287234739493,
+    "auroc": 0.872093023255814,
+    "average_precision": 0.9681438119612091,
+    "confusion": {
+      "tp": 81,
+      "tn": 6,
+      "fp": 15,
+      "fn": 5
+    }
+  }
+}
+{
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/long_s15-paired-report.json",
+  "cohort": {
+    "placements_common_to_all_models": 17,
+    "included_model_placement_rows": 80,
+    "excluded_rows": 39,
+    "outcome_classes": {
+      "robust": 70,
+      "stochastic": 8,
+      "non_transfer": 2
+    }
+  },
+  "pilot_expansion_gate": {
+    "passed": false,
+    "primary_method": "paired_mechanism",
+    "best_baseline": "prevalence",
+    "rule": "primary balanced accuracy and MCC must exceed the best predeclared baseline, with non-transfer recall at least 0.5",
+    "balanced_accuracy_delta": 0.0357142857142857,
+    "mcc_delta": 0.12434118282549844
+  },
+  "paired_mechanism": {
+    "rows": 80,
+    "positive_rate": 0.875,
+    "accuracy": 0.8625,
+    "balanced_accuracy": 0.5357142857142857,
+    "robust_transfer_recall": 0.9714285714285714,
+    "non_transfer_recall": 0.1,
+    "f1": 0.9251700680272108,
+    "mcc": 0.12434118282549844,
+    "brier": 0.11308754172707888,
+    "ece_10bin": 0.06546863910863945,
+    "auroc": 0.6042857142857143,
+    "average_precision": 0.8827167973616736,
+    "confusion": {
+      "tp": 68,
+      "tn": 1,
+      "fp": 9,
+      "fn": 2
+    }
+  }
+}
+{
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/object_s15-paired-report.json",
+  "cohort": {
+    "placements_common_to_all_models": 6,
+    "included_model_placement_rows": 36,
+    "excluded_rows": 6,
+    "outcome_classes": {
+      "robust": 35,
+      "stochastic": 0,
+      "non_transfer": 1
+    }
+  },
+  "pilot_expansion_gate": {
+    "passed": false,
+    "primary_method": "paired_mechanism",
+    "best_baseline": "prevalence",
+    "rule": "primary balanced accuracy and MCC must exceed the best predeclared baseline, with non-transfer recall at least 0.5",
+    "balanced_accuracy_delta": 0.0,
+    "mcc_delta": 0.0
+  },
+  "paired_mechanism": {
+    "rows": 36,
+    "positive_rate": 0.9722222222222222,
+    "accuracy": 0.9722222222222222,
+    "balanced_accuracy": 0.5,
+    "robust_transfer_recall": 1.0,
+    "non_transfer_recall": 0.0,
+    "f1": 0.9859154929577464,
+    "mcc": 0.0,
+    "brier": 0.031368618471929996,
+    "ece_10bin": 0.02770144665905224,
+    "auroc": 0.14285714285714285,
+    "average_precision": 0.9507268800915816,
+    "confusion": {
+      "tp": 35,
+      "tn": 0,
+      "fp": 1,
+      "fn": 0
+    }
+  }
+}
+{
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/spatial_s15-paired-report.json",
+  "cohort": {
+    "placements_common_to_all_models": 18,
+    "included_model_placement_rows": 109,
+    "excluded_rows": 17,
+    "outcome_classes": {
+      "robust": 92,
+      "stochastic": 6,
+      "non_transfer": 11
+    }
+  },
+  "pilot_expansion_gate": {
+    "passed": false,
+    "primary_method": "paired_mechanism",
+    "best_baseline": "prevalence",
+    "rule": "primary balanced accuracy and MCC must exceed the best predeclared baseline, with non-transfer recall at least 0.5",
+    "balanced_accuracy_delta": -0.021739130434782594,
+    "mcc_delta": -0.08390075967546469
+  },
+  "paired_mechanism": {
+    "rows": 109,
+    "positive_rate": 0.8440366972477065,
+    "accuracy": 0.8073394495412844,
+    "balanced_accuracy": 0.4782608695652174,
+    "robust_transfer_recall": 0.9565217391304348,
+    "non_transfer_recall": 0.0,
+    "f1": 0.8934010152284265,
+    "mcc": -0.08390075967546469,
+    "brier": 0.14584867755021266,
+    "ece_10bin": 0.11728858644605925,
+    "auroc": 0.539002557544757,
+    "average_precision": 0.8627625384621236,
+    "confusion": {
+      "tp": 88,
+      "tn": 0,
+      "fp": 17,
+      "fn": 4
+    }
+  }
+}
+{
+  "cohort": {
+    "base_rows": 593,
+    "coverage_rows": 487,
+    "confirmation_rows": 678,
+    "confirmation_non_robust": 86,
+    "confirmation_scene_union": 51,
+    "confirmation_scene_intersection": 24,
+    "confirmation_scenes_overlapping_development": 46,
+    "confirmation_scenes_novel_to_development": 5,
+    "per_seed_scene_clusters": {
+      "13": 38,
+      "14": 37,
+      "15": 39
+    }
+  },
+  "unaugmented": {
+    "rows": 678,
+    "accuracy": 0.7271386430678466,
+    "balanced_accuracy": 0.74436282212445,
+    "robust_transfer_recall": 0.7212837837837838,
+    "non_robust_recall": 0.7674418604651163,
+    "mcc": 0.3431748521542062,
+    "brier": 0.1048613106051648,
+    "confusion": {
+      "tp": 427,
+      "tn": 66,
+      "fp": 20,
+      "fn": 165
+    }
+  },
+  "coverage_full": {
+    "rows": 678,
+    "accuracy": 0.7153392330383481,
+    "balanced_accuracy": 0.7226979886863607,
+    "robust_transfer_recall": 0.7128378378378378,
+    "non_robust_recall": 0.7325581395348837,
+    "mcc": 0.31210333065998297,
+    "brier": 0.10234867950335172,
+    "confusion": {
+      "tp": 422,
+      "tn": 63,
+      "fp": 23,
+      "fn": 170
+    }
+  },
+  "delta": {
+    "balanced_accuracy": -0.021664833438089337,
+    "mcc": -0.03107152149422321,
+    "non_robust_recall": -0.03488372093023262,
+    "robust_transfer_recall": -0.008445945945945943,
+    "brier": -0.002512631101813087
+  },
+  "bootstrap": {
+    "cluster_unit": "semantic_scene",
+    "clusters": 51,
+    "iterations": 20000,
+    "undefined_metric_policy": "All paired scene-cluster draws are retained. For each metric, draws where that metric is undefined because an outcome class is absent are excluded only from that metric's interval and counted explicitly.",
+    "delta_candidate_minus_baseline": {
+      "balanced_accuracy": {
+        "mean": -0.021738093232142753,
+        "ci95_low": -0.06852152416639168,
+        "ci95_high": 0.022388358208955152,
+        "probability_above_zero": 0.1636,
+        "valid_iterations": 20000,
+        "undefined_iterations": 0
+      },
+      "mcc": {
+        "mean": -0.03081114897947631,
+        "ci95_low": -0.09584998540150892,
+        "ci95_high": 0.03296825367844469,
+        "probability_above_zero": 0.1688,
+        "valid_iterations": 20000,
+        "undefined_iterations": 0
+      },
+      "non_robust_recall": {
+        "mean": -0.035059544022080426,
+        "ci95_low": -0.12727272727272732,
+        "ci95_high": 0.045454545454545414,
+        "probability_above_zero": 0.16425,
+        "valid_iterations": 20000,
+        "undefined_iterations": 0
+      },
+      "robust_transfer_recall": {
+        "mean": -0.008416642442205073,
+        "ci95_low": -0.05484496512754095,
+        "ci95_high": 0.03853701943593116,
+        "probability_above_zero": 0.34795,
+        "valid_iterations": 20000,
+        "undefined_iterations": 0
+      }
+    }
+  }
+}
+{
+  "status": "compact_independent_confirmation_complete",
+  "cohort": {
+    "base_rows": 593,
+    "coverage_rows": 487,
+    "confirmation_rows": 678,
+    "confirmation_non_robust": 86,
+    "confirmation_scene_union": 51,
+    "confirmation_scene_intersection": 24,
+    "confirmation_scenes_overlapping_development": 46,
+    "confirmation_scenes_novel_to_development": 5,
+    "per_seed_scene_clusters": {
+      "13": 38,
+      "14": 37,
+      "15": 39
+    }
+  },
+  "metrics": {
+    "unaugmented_full34": {
+      "rows": 678,
+      "accuracy": 0.7271386430678466,
+      "balanced_accuracy": 0.74436282212445,
+      "robust_transfer_recall": 0.7212837837837838,
+      "non_robust_recall": 0.7674418604651163,
+      "mcc": 0.3431748521542062,
+      "brier": 0.1048613106051648,
+      "confusion": {
+        "tp": 427,
+        "tn": 66,
+        "fp": 20,
+        "fn": 165
+      }
+    },
+    "coverage_full34": {
+      "rows": 678,
+      "accuracy": 0.7153392330383481,
+      "balanced_accuracy": 0.7226979886863607,
+      "robust_transfer_recall": 0.7128378378378378,
+      "non_robust_recall": 0.7325581395348837,
+      "mcc": 0.31210333065998297,
+      "brier": 0.10234867950335172,
+      "confusion": {
+        "tp": 422,
+        "tn": 63,
+        "fp": 23,
+        "fn": 170
+      }
+    },
+    "coverage_compact12": {
+      "rows": 678,
+      "accuracy": 0.7168141592920354,
+      "balanced_accuracy": 0.7185732243871779,
+      "robust_transfer_recall": 0.7162162162162162,
+      "non_robust_recall": 0.7209302325581395,
+      "mcc": 0.3072798687514801,
+      "brier": 0.09953837390805856,
+      "confusion": {
+        "tp": 424,
+        "tn": 62,
+        "fp": 24,
+        "fn": 168
+      }
+    }
+  },
+  "comparisons": {
+    "compact12_minus_full34": {
+      "delta": {
+        "balanced_accuracy": -0.004124764299182848,
+        "mcc": -0.004823461908502857,
+        "non_robust_recall": -0.011627906976744207,
+        "robust_transfer_recall": 0.0033783783783783994,
+        "brier": -0.002810305595293161
+      },
+      "cluster_bootstrap": {
+        "cluster_unit": "semantic_scene",
+        "clusters": 51,
+        "iterations": 20000,
+        "undefined_metric_policy": "All paired scene-cluster draws are retained. For each metric, draws where that metric is undefined because an outcome class is absent are excluded only from that metric's interval and counted explicitly.",
+        "delta_candidate_minus_baseline": {
+          "balanced_accuracy": {
+            "mean": -0.007490198903803787,
+            "ci95_low": -0.07646916811761713,
+            "ci95_high": 0.05063138952053077,
+            "probability_above_zero": 0.42895,
+            "valid_iterations": 20000,
+            "undefined_iterations": 0
+          },
+          "mcc": {
+            "mean": -0.007407451129306159,
+            "ci95_low": -0.09647484534178906,
+            "ci95_high": 0.07588599139639858,
+            "probability_above_zero": 0.4397,
+            "valid_iterations": 20000,
+            "undefined_iterations": 0
+          },
+          "non_robust_recall": {
+            "mean": -0.01827949065221411,
+            "ci95_low": -0.15277777777777768,
+            "ci95_high": 0.09375,
+            "probability_above_zero": 0.3737,
+            "valid_iterations": 20000,
+            "undefined_iterations": 0
+          },
+          "robust_transfer_recall": {
+            "mean": 0.0032990928446065366,
+            "ci95_low": -0.03696865806669966,
+            "ci95_high": 0.043737885188866774,
+            "probability_above_zero": 0.54945,
+            "valid_iterations": 20000,
+            "undefined_iterations": 0
+          }
+        }
+      }
+    },
+    "compact12_minus_unaugmented_full34": {
+      "delta": {
+        "balanced_accuracy": -0.025789597737272185,
+        "mcc": -0.035894983402726066,
+        "non_robust_recall": -0.04651162790697683,
+        "robust_transfer_recall": -0.0050675675675675436,
+        "brier": -0.005322936697106248
+      },
+      "cluster_bootstrap": {
+        "cluster_unit": "semantic_scene",
+        "clusters": 51,
+        "iterations": 20000,
+        "undefined_metric_policy": "All paired scene-cluster draws are retained. For each metric, draws where that metric is undefined because an outcome class is absent are excluded only from that metric's interval and counted explicitly.",
+        "delta_candidate_minus_baseline": {
+          "balanced_accuracy": {
+            "mean": -0.02838899263075715,
+            "ci95_low": -0.1102821320192754,
+            "ci95_high": 0.04046028731793035,
+            "probability_above_zero": 0.23195,
+            "valid_iterations": 20000,
+            "undefined_iterations": 0
+          },
+          "mcc": {
+            "mean": -0.03700704163642459,
+            "ci95_low": -0.1396063103083259,
+            "ci95_high": 0.05793473508304374,
+            "probability_above_zero": 0.2358,
+            "valid_iterations": 20000,
+            "undefined_iterations": 0
+          },
+          "non_robust_recall": {
+            "mean": -0.051830057108782024,
+            "ci95_low": -0.2222222222222222,
+            "ci95_high": 0.08955702257941026,
+            "probability_above_zero": 0.23205,
+            "valid_iterations": 20000,
+            "undefined_iterations": 0
+          },
+          "robust_transfer_recall": {
+            "mean": -0.004947928152732278,
+            "ci95_low": -0.06360467261167059,
+            "ci95_high": 0.04778156996587035,
+            "probability_above_zero": 0.4333,
+            "valid_iterations": 20000,
+            "undefined_iterations": 0
+          }
+        }
+      }
+    }
+  },
+  "primary_gate": {
+    "definition": "Both pooled balanced-accuracy and MCC deltas must be positive for compact12 versus full34 and compact12 versus unaugmented full34.",
+    "compact_beats_full_on_ba_and_mcc": false,
+    "compact_beats_unaugmented_on_ba_and_mcc": false,
+    "passed": false
+  },
+  "output": "/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/compact-independent-confirmation.json"
+}
+BCPG_COMPACT_INDEPENDENT_CONFIRMATION_OK output=/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253/compact-independent-confirmation.json
+BCPG_COMPACT_INDEPENDENT_PIPELINE_OK output=/resilience/ljk98/ContextVLA/artifacts/bcpg-compact-ms-analysis-56253

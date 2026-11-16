@@ -20,7 +20,7 @@ We organize evaluation around four research questions:
 RQ & Comparison & Split / leakage control & Primary evidence & Permitted conclusion \\
 \midrule
 RQ1 & Base vs. coverage-guided benign history & Prospective seeds 10--12; outer LOTO; target C2 sealed & BA, MCC, class recall; paired scene bootstrap & Benign coverage predicts exact-replay transfer beyond the base history \\
-RQ2 & Frozen 34-D model; group removals; 12-D interaction-only diagnostic & Same held-out targets; ablations are explicitly post-hoc & $\Delta$BA/MCC; global-distance failure & Local critical geometry matters; compact model remains exploratory \\
+RQ2 & Frozen 34-D model; group removals; 12-D interaction-only diagnostic & Same held-out targets; compact form retested on disjoint seeds 13--15 & $\Delta$BA/MCC; global-distance and compact-replication failures & Local critical geometry matters; post-hoc compression does not replicate \\
 RQ3 & Coverage vs. base probability/ranking & Labels used only after ranking & Brier, ECE, AUROC/AP, recall at 20\% budget & Forecasts can reduce low-value target trials \\
 RQ4 & Per-seed, per-target, leave-one-suite-out, scene-novel subset & No target VLA in training; suite and scene stress tests & Heterogeneity and negative results & Seed generalization supported; universal suite/scene generalization not claimed \\
 \bottomrule
@@ -83,4 +83,4 @@ Per-target AUROC/ECE, per-seed effects, and leave-one-suite-out results expose h
 The main comparison is the identical frozen 34-feature predictor trained on (i) unaugmented benign history or (ii) coverage-guided benign history.
 Global benign distance was tested during development and did not explain transfer.
 Paper-facing follow-ups include feature-group removal, leave-one-suite-out training, calibration, and ranking against random-query expectation; these are explicitly exploratory and do not modify the primary gate.
-The 12-D interaction-only model is not compared as if preregistered: it was selected after the primary outcomes and must pass the independent compact confirmation before becoming a headline result.
+The 12-D interaction-only model is not compared as if it were part of the primary preregistration: it was selected after the primary outcomes and was tested once on a separately frozen seed 13--15 cohort.
